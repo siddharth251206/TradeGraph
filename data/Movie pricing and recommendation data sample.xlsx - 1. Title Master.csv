@@ -1,0 +1,34 @@
+Title Master,,,,,,,,,
+"30 real titles. All fields Confirmed-Public (box office/budget figures are standard trade-press estimates, rounded).",,,,,,,,,
+,,,,,,,,,
+Title ID,Title Name,Release Year,Language(s),Genre,Director,Lead Cast,Reported Budget (₹ Cr),Reported Worldwide Box Office (₹ Cr),Censor Class
+T01,Kalki 2898 AD,"2,024",Telugu (multi),Sci-Fi/Mythological,Nag Ashwin,"Prabhas, Deepika Padukone, Amitabh Bachchan, Kamal Haasan",600,"1,050",U/A
+T02,RRR,"2,022",Telugu (multi),Period Action,S.S. Rajamouli,"N.T. Rama Rao Jr., Ram Charan, Alia Bhatt",550,"1,200",U/A
+T03,KGF: Chapter 2,"2,022",Kannada (multi),Action,Prashanth Neel,"Yash, Sanjay Dutt, Raveena Tandon, Srinidhi Shetty",100,"1,215",U/A
+T04,Pushpa 2: The Rule,"2,024",Telugu (multi),Action,Sukumar,"Allu Arjun, Rashmika Mandanna, Fahadh Faasil",350,"1,825",U/A
+T05,Adipurush,"2,023",Hindi/Telugu,Mythological,Om Raut,"Prabhas, Kriti Sanon, Saif Ali Khan",500,392,U/A
+T06,Salaar: Part 1 - Ceasefire,"2,023",Telugu (multi),Action,Prashanth Neel,"Prabhas, Prithviraj Sukumaran, Shruti Haasan",400,615,U/A
+T07,Devara: Part 1,"2,024",Telugu (multi),Action,Koratala Siva,"N.T. Rama Rao Jr., Janhvi Kapoor, Saif Ali Khan",400,395,U/A
+T08,Dhurandhar 2,"2,026",Hindi,Spy Thriller,Aditya Dhar,"Ranveer Singh, Sara Arjun",,,TBD
+T09,Singham Again,"2,024",Hindi,Action,Rohit Shetty,"Ajay Devgn, Ranveer Singh, Akshay Kumar, Kareena Kapoor",175,340,U/A
+T10,Dhurandhar,"2,025",Hindi,Spy Thriller,Aditya Dhar,"Ranveer Singh, R. Madhavan, Arjun Rampal",180,702,U/A
+T11,Kantara: Chapter 1,"2,025",Kannada (multi),Action/Mythological,Rishab Shetty,"Rishab Shetty, Rukmini Vasanth",125,500,U/A
+T12,Leo,"2,023",Tamil (multi),Action,Lokesh Kanagaraj,"Thalapathy Vijay, Trisha, Sanjay Dutt",250,620,U/A
+T13,Coolie,"2,025",Tamil (multi),Action,Lokesh Kanagaraj,"Rajinikanth, Nagarjuna, Upendra",350,370,U/A
+T14,Jawan,"2,023",Hindi (multi),Action,Atlee,"Shah Rukh Khan, Nayanthara, Vijay Sethupathi",300,"1,148",U/A
+T15,Thug Life,"2,025",Tamil,Crime Drama,Mani Ratnam,"Kamal Haasan, Silambarasan, Trisha",300,170,U/A
+T16,The Greatest of All Time (GOAT),"2,024",Tamil,Action Sci-Fi,Venkat Prabhu,"Thalapathy Vijay, Prashanth, Trisha",300,320,U/A
+T17,Game Changer,"2,025",Telugu (multi),Political Action,S. Shankar,"Ram Charan, Kiara Advani",400,250,U/A
+T18,Pathaan,"2,023",Hindi (multi),Action,Siddharth Anand,"Shah Rukh Khan, Deepika Padukone, John Abraham",250,"1,050",U/A
+T19,2.0,"2,018",Tamil (multi),Sci-Fi Action,S. Shankar,"Rajinikanth, Akshay Kumar, Amy Jackson",570,800,U/A
+T20,AA22xA6 (Working Title),"2,027",Telugu,Action,Atlee,Allu Arjun,800,,TBD
+T21,Munjya,"2,024",Hindi,Horror Comedy,Aditya Sarpotdar,"Sharvari Wagh, Abhay Verma, Mona Singh",25,155,U/A
+T22,Stree 2,"2,024",Hindi,Horror Comedy,Amar Kaushik,"Shraddha Kapoor, Rajkummar Rao, Pankaj Tripathi",50,884,U/A
+T23,Gadar 2,"2,023",Hindi,Action Drama,Anil Sharma,"Sunny Deol, Ameesha Patel, Utkarsh Sharma",150,691,U/A
+T24,Animal,"2,023",Hindi,Action Drama,Sandeep Reddy Vanga,"Ranbir Kapoor, Rashmika Mandanna, Anil Kapoor, Bobby Deol",100,917,A
+T25,Fighter,"2,024",Hindi,Action,Siddharth Anand,"Hrithik Roshan, Deepika Padukone, Anil Kapoor",250,344,U/A
+T26,Baahubali 2: The Conclusion,"2,017",Telugu (multi),Epic Action,S.S. Rajamouli,"Prabhas, Rana Daggubati, Anushka Shetty",250,"1,810",U/A
+T27,War,"2,019",Hindi,Action,Siddharth Anand,"Hrithik Roshan, Tiger Shroff, Vaani Kapoor",170,475,U/A
+T28,Tiger 3,"2,023",Hindi,Action,Maneesh Sharma,"Salman Khan, Katrina Kaif, Emraan Hashmi",250,466,U/A
+T29,Sam Bahadur,"2,023",Hindi,Biopic,Meghna Gulzar,"Vicky Kaushal, Sanya Malhotra, Fatima Sana Shaikh",90,92,U
+T30,Vikram Vedha (Hindi remake),"2,022",Hindi,Action Thriller,Pushkar-Gayatri,"Hrithik Roshan, Saif Ali Khan",175,114,U/A

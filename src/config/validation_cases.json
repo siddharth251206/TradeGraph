@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "case_id": "VAL-001",
+      "description": "Standard action/thriller request for India, strong buyer fit",
+      "brief": {
+        "territory": "IN",
+        "platform": "SVOD",
+        "genres": ["Action", "Thriller"],
+        "budget_max": 100000.0,
+        "budget_currency": "USD",
+        "budget_type": "soft_budget_target",
+        "language": "Hindi"
+      },
+      "buyer_account_id": 1,
+      "expected_hard_constraints": [],
+      "expected_rejections": [
+        {
+          "title_id": 105,
+          "reason_contains": "rights"
+        }
+      ]
+    }
+  ]
+}

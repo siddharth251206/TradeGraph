@@ -1,0 +1,34 @@
+Summary by Title,,,,,,,
+Formula rollup blending confirmed + estimated deal value against box office. Recalculates if Sheet 3 is edited.,,,,,,,
+,,,,,,,
+Title ID,Title Name,Genre,Reported Box Office (₹ Cr),"Highest Deal Value (₹ Cr, any type)",Total Deal Value Across All Windows (₹ Cr),# Deal Rows (5-15 per title),Total Deal Value as % of Box Office
+T01,Kalki 2898 AD,Sci-Fi/Mythological,"1,050",200,745,15,71.0%
+T02,RRR,Period Action,"1,200",325,680,15,56.7%
+T03,KGF: Chapter 2,Action,"1,215",320,766,15,63.0%
+T04,Pushpa 2: The Rule,Action,"1,825",275,924,15,50.6%
+T05,Adipurush,Mythological,392,200,272,13,69.3%
+T06,Salaar: Part 1 - Ceasefire,Action,615,161,344,13,56.0%
+T07,Devara: Part 1,Action,395,152,277,13,70.1%
+T08,Dhurandhar 2,Spy Thriller,,150,170,7,
+T09,Singham Again,Action,340,130,192,10,56.4%
+T10,Dhurandhar,Spy Thriller,702,130,290,13,41.4%
+T11,Kantara: Chapter 1,Action/Mythological,500,125,280,13,55.9%
+T12,Leo,Action,620,120,268,13,43.3%
+T13,Coolie,Action,370,120,222,13,59.9%
+T14,Jawan,Action,"1,148",120,399,14,34.8%
+T15,Thug Life,Crime Drama,170,130,172,13,101.2%
+T16,The Greatest of All Time (GOAT),Action Sci-Fi,320,110,189,13,58.9%
+T17,Game Changer,Political Action,250,105,168,13,67.4%
+T18,Pathaan,Action,"1,050",100,438,15,41.7%
+T19,2.0,Sci-Fi Action,800,140,454,13,56.8%
+T20,AA22xA6 (Working Title),Action,,600,"1,160",14,
+T21,Munjya,Horror Comedy,155,33,69,10,44.4%
+T22,Stree 2,Horror Comedy,884,150,463,13,52.4%
+T23,Gadar 2,Action Drama,691,100,313,13,45.3%
+T24,Animal,Action Drama,917,160,495,15,53.9%
+T25,Fighter,Action,344,60,112,10,32.4%
+T26,Baahubali 2: The Conclusion,Epic Action,"1,810",190,747,15,41.3%
+T27,War,Action,475,60,163,13,34.3%
+T28,Tiger 3,Action,466,70,168,13,36.0%
+T29,Sam Bahadur,Biopic,92,12,21,7,23.0%
+T30,Vikram Vedha (Hindi remake),Action Thriller,114,23,47,10,41.4%

@@ -1,0 +1,263 @@
+Rights Registry,,,,,,,,,,,
+Full territory x platform x window grant map per title — each asset licensed multiple times across regions and rights types.,,,,,,,,,,,
+GREEN = confirmed public deal price for that exact territory/platform.  AMBER = deal/window type is real but price is a benchmark estimate (see README for method).,,,,,,,,,,,
+,,,,,,,,,,,
+Rights ID,Title ID,Title Name,Territory,Platform / Rights Type,Window,Exclusivity,Duration (yrs),Holdback (days),Buyer / Licensee,Price (₹ Cr),Data Type
+RR-0001,T01,Kalki 2898 AD,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0002,T01,Kalki 2898 AD,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,0,Netflix,175.0,Confirmed - Public
+RR-0003,T01,Kalki 2898 AD,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,60,Undisclosed,90.0,Estimated - Industry Benchmark
+RR-0004,T01,Kalki 2898 AD,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,45,TBD / Regional Distributor,10.5,Estimated - Industry Benchmark
+RR-0005,T01,Kalki 2898 AD,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,45,TBD / Regional Distributor,15.8,Estimated - Industry Benchmark
+RR-0006,T01,Kalki 2898 AD,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),31.1,Estimated - Industry Benchmark
+RR-0007,T01,Kalki 2898 AD,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),11.0,Estimated - Industry Benchmark
+RR-0008,T01,Kalki 2898 AD,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),11.6,Estimated - Industry Benchmark
+RR-0009,T02,RRR,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0010,T02,RRR,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,0,Zee group (ZEE5/Zee Network) + Netflix (Intl.),325.0,Confirmed - Public
+RR-0011,T02,RRR,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,45,Zee group (ZEE5/Zee Network) + Netflix (Intl.),325.0,Confirmed - Public
+RR-0012,T02,RRR,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,30,TBD / Regional Distributor,12.0,Estimated - Industry Benchmark
+RR-0013,T02,RRR,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,45,TBD / Regional Distributor,18.0,Estimated - Industry Benchmark
+RR-0014,T02,RRR,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),33.3,Estimated - Industry Benchmark
+RR-0015,T02,RRR,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),20.4,Estimated - Industry Benchmark
+RR-0016,T02,RRR,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),12.2,Estimated - Industry Benchmark
+RR-0017,T03,KGF: Chapter 2,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0018,T03,KGF: Chapter 2,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,30,Amazon Prime Video,320.0,Confirmed - Public
+RR-0019,T03,KGF: Chapter 2,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,45,TBD / Regional Distributor,121.5,Estimated - Industry Benchmark
+RR-0020,T03,KGF: Chapter 2,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,60,TBD / Regional Distributor,12.2,Estimated - Industry Benchmark
+RR-0021,T03,KGF: Chapter 2,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,0,TBD / Regional Distributor,18.2,Estimated - Industry Benchmark
+RR-0022,T03,KGF: Chapter 2,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),37.9,Estimated - Industry Benchmark
+RR-0023,T03,KGF: Chapter 2,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),30.8,Estimated - Industry Benchmark
+RR-0024,T04,Pushpa 2: The Rule,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0025,T04,Pushpa 2: The Rule,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,60,Netflix,275.0,Confirmed - Public
+RR-0026,T04,Pushpa 2: The Rule,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,0,TBD / Regional Distributor,182.5,Estimated - Industry Benchmark
+RR-0027,T04,Pushpa 2: The Rule,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,45,TBD / Regional Distributor,18.2,Estimated - Industry Benchmark
+RR-0028,T04,Pushpa 2: The Rule,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,0,TBD / Regional Distributor,27.4,Estimated - Industry Benchmark
+RR-0029,T04,Pushpa 2: The Rule,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),64.6,Estimated - Industry Benchmark
+RR-0030,T04,Pushpa 2: The Rule,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),70.7,Estimated - Industry Benchmark
+RR-0031,T04,Pushpa 2: The Rule,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),29.7,Estimated - Industry Benchmark
+RR-0032,T05,Adipurush,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0033,T05,Adipurush,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,45,Netflix + Amazon Prime Video,200.0,Confirmed - Public
+RR-0034,T05,Adipurush,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,45,TBD / Regional Distributor,39.2,Estimated - Industry Benchmark
+RR-0035,T05,Adipurush,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,45,TBD / Regional Distributor,3.9,Estimated - Industry Benchmark
+RR-0036,T05,Adipurush,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,0,TBD / Regional Distributor,5.9,Estimated - Industry Benchmark
+RR-0037,T05,Adipurush,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),10.6,Estimated - Industry Benchmark
+RR-0038,T05,Adipurush,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),7.1,Estimated - Industry Benchmark
+RR-0039,T05,Adipurush,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),7.8,Estimated - Industry Benchmark
+RR-0040,T05,Adipurush,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),5.5,Estimated - Industry Benchmark
+RR-0041,T06,Salaar: Part 1 - Ceasefire,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0042,T06,Salaar: Part 1 - Ceasefire,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,0,Netflix / Disney+ Hotstar,161.0,Confirmed - Public
+RR-0043,T06,Salaar: Part 1 - Ceasefire,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,45,TBD / Regional Distributor,61.5,Estimated - Industry Benchmark
+RR-0044,T06,Salaar: Part 1 - Ceasefire,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,45,TBD / Regional Distributor,6.2,Estimated - Industry Benchmark
+RR-0045,T06,Salaar: Part 1 - Ceasefire,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,15,TBD / Regional Distributor,9.2,Estimated - Industry Benchmark
+RR-0046,T06,Salaar: Part 1 - Ceasefire,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),18.7,Estimated - Industry Benchmark
+RR-0047,T06,Salaar: Part 1 - Ceasefire,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),15.5,Estimated - Industry Benchmark
+RR-0048,T06,Salaar: Part 1 - Ceasefire,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),18.0,Estimated - Industry Benchmark
+RR-0049,T07,Devara: Part 1,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0050,T07,Devara: Part 1,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,45,Netflix,152.0,Confirmed - Public
+RR-0051,T07,Devara: Part 1,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,15,TBD / Regional Distributor,39.5,Estimated - Industry Benchmark
+RR-0052,T07,Devara: Part 1,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,0,TBD / Regional Distributor,4.0,Estimated - Industry Benchmark
+RR-0053,T07,Devara: Part 1,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,30,TBD / Regional Distributor,5.9,Estimated - Industry Benchmark
+RR-0054,T07,Devara: Part 1,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),14.2,Estimated - Industry Benchmark
+RR-0055,T07,Devara: Part 1,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,5,30,Regional International Distributor (est.),6.4,Estimated - Industry Benchmark
+RR-0056,T07,Devara: Part 1,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),11.6,Estimated - Industry Benchmark
+RR-0057,T08,Dhurandhar 2,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0058,T08,Dhurandhar 2,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,15,JioHotstar (Jio Studios),150.0,Confirmed - Public
+RR-0059,T08,Dhurandhar 2,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,15,TBD / Regional Distributor,5.0,Estimated - Industry Benchmark
+RR-0060,T08,Dhurandhar 2,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,45,TBD / Regional Distributor,0.5,Estimated - Industry Benchmark
+RR-0061,T08,Dhurandhar 2,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,30,TBD / Regional Distributor,0.8,Estimated - Industry Benchmark
+RR-0062,T08,Dhurandhar 2,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),0.5,Estimated - Industry Benchmark
+RR-0063,T08,Dhurandhar 2,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),1.1,Estimated - Industry Benchmark
+RR-0064,T08,Dhurandhar 2,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),0.8,Estimated - Industry Benchmark
+RR-0065,T08,Dhurandhar 2,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,30,Regional International Distributor (est.),1.4,Estimated - Industry Benchmark
+RR-0066,T09,Singham Again,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0067,T09,Singham Again,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,45,Amazon Prime Video,130.0,Confirmed - Public
+RR-0068,T09,Singham Again,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,15,TBD / Regional Distributor,34.0,Estimated - Industry Benchmark
+RR-0069,T09,Singham Again,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,60,TBD / Regional Distributor,3.4,Estimated - Industry Benchmark
+RR-0070,T09,Singham Again,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,45,TBD / Regional Distributor,5.1,Estimated - Industry Benchmark
+RR-0071,T09,Singham Again,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),11.9,Estimated - Industry Benchmark
+RR-0072,T09,Singham Again,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),5.3,Estimated - Industry Benchmark
+RR-0073,T09,Singham Again,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),12.7,Estimated - Industry Benchmark
+RR-0074,T09,Singham Again,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),5.3,Estimated - Industry Benchmark
+RR-0075,T10,Dhurandhar,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0076,T10,Dhurandhar,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,45,Netflix,130.0,Confirmed - Public
+RR-0077,T10,Dhurandhar,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,45,TBD / Regional Distributor,70.2,Estimated - Industry Benchmark
+RR-0078,T10,Dhurandhar,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,60,TBD / Regional Distributor,7.0,Estimated - Industry Benchmark
+RR-0079,T10,Dhurandhar,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,0,TBD / Regional Distributor,10.5,Estimated - Industry Benchmark
+RR-0080,T10,Dhurandhar,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),15.9,Estimated - Industry Benchmark
+RR-0081,T10,Dhurandhar,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),7.8,Estimated - Industry Benchmark
+RR-0082,T10,Dhurandhar,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),22.6,Estimated - Industry Benchmark
+RR-0083,T10,Dhurandhar,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),15.9,Estimated - Industry Benchmark
+RR-0084,T11,Kantara: Chapter 1,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0085,T11,Kantara: Chapter 1,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,60,Amazon Prime Video,125.0,Confirmed - Public
+RR-0086,T11,Kantara: Chapter 1,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,15,TBD / Regional Distributor,50.0,Estimated - Industry Benchmark
+RR-0087,T11,Kantara: Chapter 1,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,0,TBD / Regional Distributor,5.0,Estimated - Industry Benchmark
+RR-0088,T11,Kantara: Chapter 1,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,15,TBD / Regional Distributor,7.5,Estimated - Industry Benchmark
+RR-0089,T11,Kantara: Chapter 1,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),8.4,Estimated - Industry Benchmark
+RR-0090,T11,Kantara: Chapter 1,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),8.2,Estimated - Industry Benchmark
+RR-0091,T12,Leo,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0092,T12,Leo,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,0,Netflix,120.0,Confirmed - Public
+RR-0093,T12,Leo,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,0,Netflix,120.0,Confirmed - Public
+RR-0094,T12,Leo,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,30,TBD / Regional Distributor,6.2,Estimated - Industry Benchmark
+RR-0095,T12,Leo,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,45,TBD / Regional Distributor,9.3,Estimated - Industry Benchmark
+RR-0096,T12,Leo,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),14.5,Estimated - Industry Benchmark
+RR-0097,T12,Leo,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,5,30,Regional International Distributor (est.),9.5,Estimated - Industry Benchmark
+RR-0098,T12,Leo,SEA (Singapore/Malaysia),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),16.8,Estimated - Industry Benchmark
+RR-0099,T12,Leo,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),12.9,Estimated - Industry Benchmark
+RR-0100,T13,Coolie,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0101,T13,Coolie,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,60,Amazon Prime Video,120.0,Confirmed - Public
+RR-0102,T13,Coolie,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,60,TBD / Regional Distributor,37.0,Estimated - Industry Benchmark
+RR-0103,T13,Coolie,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,15,TBD / Regional Distributor,3.7,Estimated - Industry Benchmark
+RR-0104,T13,Coolie,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,60,TBD / Regional Distributor,5.5,Estimated - Industry Benchmark
+RR-0105,T13,Coolie,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),4.1,Estimated - Industry Benchmark
+RR-0106,T13,Coolie,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),13.8,Estimated - Industry Benchmark
+RR-0107,T13,Coolie,SEA (Singapore/Malaysia),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),3.9,Estimated - Industry Benchmark
+RR-0108,T13,Coolie,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),4.4,Estimated - Industry Benchmark
+RR-0109,T14,Jawan,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0110,T14,Jawan,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,15,Netflix,120.0,Confirmed - Public
+RR-0111,T14,Jawan,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,0,TBD / Regional Distributor,114.8,Estimated - Industry Benchmark
+RR-0112,T14,Jawan,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,0,TBD / Regional Distributor,11.5,Estimated - Industry Benchmark
+RR-0113,T14,Jawan,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,45,TBD / Regional Distributor,17.2,Estimated - Industry Benchmark
+RR-0114,T14,Jawan,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),30.3,Estimated - Industry Benchmark
+RR-0115,T14,Jawan,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),36.9,Estimated - Industry Benchmark
+RR-0116,T14,Jawan,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),23.6,Estimated - Industry Benchmark
+RR-0117,T14,Jawan,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),41.5,Estimated - Industry Benchmark
+RR-0118,T15,Thug Life,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0119,T15,Thug Life,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,45,Netflix,130.0,Confirmed - Public
+RR-0120,T15,Thug Life,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,60,TBD / Regional Distributor,17.0,Estimated - Industry Benchmark
+RR-0121,T15,Thug Life,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,0,TBD / Regional Distributor,1.7,Estimated - Industry Benchmark
+RR-0122,T15,Thug Life,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,60,TBD / Regional Distributor,2.5,Estimated - Industry Benchmark
+RR-0123,T15,Thug Life,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,30,Regional International Distributor (est.),5.1,Estimated - Industry Benchmark
+RR-0124,T15,Thug Life,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),1.8,Estimated - Industry Benchmark
+RR-0125,T15,Thug Life,SEA (Singapore/Malaysia),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),2.2,Estimated - Industry Benchmark
+RR-0126,T15,Thug Life,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),6.2,Estimated - Industry Benchmark
+RR-0127,T16,The Greatest of All Time (GOAT),India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0128,T16,The Greatest of All Time (GOAT),India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,60,Netflix,110.0,Confirmed - Public
+RR-0129,T16,The Greatest of All Time (GOAT),India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,45,TBD / Regional Distributor,32.0,Estimated - Industry Benchmark
+RR-0130,T16,The Greatest of All Time (GOAT),India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,45,TBD / Regional Distributor,3.2,Estimated - Industry Benchmark
+RR-0131,T16,The Greatest of All Time (GOAT),India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,45,TBD / Regional Distributor,4.8,Estimated - Industry Benchmark
+RR-0132,T16,The Greatest of All Time (GOAT),USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),11.2,Estimated - Industry Benchmark
+RR-0133,T16,The Greatest of All Time (GOAT),Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),10.4,Estimated - Industry Benchmark
+RR-0134,T16,The Greatest of All Time (GOAT),SEA (Singapore/Malaysia),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),9.0,Estimated - Industry Benchmark
+RR-0135,T16,The Greatest of All Time (GOAT),Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),5.4,Estimated - Industry Benchmark
+RR-0136,T17,Game Changer,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0137,T17,Game Changer,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,60,Amazon Prime Video / ZEE5,105.0,Confirmed - Public
+RR-0138,T17,Game Changer,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,45,TBD / Regional Distributor,25.0,Estimated - Industry Benchmark
+RR-0139,T17,Game Changer,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,30,TBD / Regional Distributor,2.5,Estimated - Industry Benchmark
+RR-0140,T17,Game Changer,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,0,TBD / Regional Distributor,3.8,Estimated - Industry Benchmark
+RR-0141,T17,Game Changer,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),5.3,Estimated - Industry Benchmark
+RR-0142,T17,Game Changer,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),7.1,Estimated - Industry Benchmark
+RR-0143,T17,Game Changer,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),7.4,Estimated - Industry Benchmark
+RR-0144,T18,Pathaan,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0145,T18,Pathaan,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,15,Amazon Prime Video,100.0,Confirmed - Public
+RR-0146,T18,Pathaan,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,30,TBD / Regional Distributor,105.0,Estimated - Industry Benchmark
+RR-0147,T18,Pathaan,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,45,TBD / Regional Distributor,10.5,Estimated - Industry Benchmark
+RR-0148,T18,Pathaan,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,30,TBD / Regional Distributor,15.8,Estimated - Industry Benchmark
+RR-0149,T18,Pathaan,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),16.8,Estimated - Industry Benchmark
+RR-0150,T18,Pathaan,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),38.2,Estimated - Industry Benchmark
+RR-0151,T18,Pathaan,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),28.9,Estimated - Industry Benchmark
+RR-0152,T18,Pathaan,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),14.8,Estimated - Industry Benchmark
+RR-0153,T19,2.0,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0154,T19,2.0,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,0,Undisclosed streaming partner,140.0,Estimated - Industry Benchmark
+RR-0155,T19,2.0,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,0,Zee Network,110.0,Confirmed - Public
+RR-0156,T19,2.0,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,30,TBD / Regional Distributor,8.0,Estimated - Industry Benchmark
+RR-0157,T19,2.0,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,15,TBD / Regional Distributor,12.0,Estimated - Industry Benchmark
+RR-0158,T19,2.0,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),10.7,Estimated - Industry Benchmark
+RR-0159,T19,2.0,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),30.2,Estimated - Industry Benchmark
+RR-0160,T19,2.0,SEA (Singapore/Malaysia),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,30,Regional International Distributor (est.),23.0,Estimated - Industry Benchmark
+RR-0161,T19,2.0,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),15.6,Estimated - Industry Benchmark
+RR-0162,T20,AA22xA6 (Working Title),India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0163,T20,AA22xA6 (Working Title),India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,0,Netflix,600.0,Confirmed - Public
+RR-0164,T20,AA22xA6 (Working Title),India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,0,TBD / Regional Distributor,80.0,Estimated - Industry Benchmark
+RR-0165,T20,AA22xA6 (Working Title),India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,30,TBD / Regional Distributor,8.0,Estimated - Industry Benchmark
+RR-0166,T20,AA22xA6 (Working Title),India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,60,TBD / Regional Distributor,12.0,Estimated - Industry Benchmark
+RR-0167,T20,AA22xA6 (Working Title),USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,30,Regional International Distributor (est.),9.0,Estimated - Industry Benchmark
+RR-0168,T20,AA22xA6 (Working Title),Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),16.5,Estimated - Industry Benchmark
+RR-0169,T20,AA22xA6 (Working Title),Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),11.3,Estimated - Industry Benchmark
+RR-0170,T21,Munjya,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0171,T21,Munjya,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,0,Disney+ Hotstar,33.0,Estimated - Industry Benchmark
+RR-0172,T21,Munjya,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,30,Star Gold,14.0,Estimated - Industry Benchmark
+RR-0173,T21,Munjya,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,15,TBD / Regional Distributor,1.6,Estimated - Industry Benchmark
+RR-0174,T21,Munjya,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,15,TBD / Regional Distributor,2.3,Estimated - Industry Benchmark
+RR-0175,T21,Munjya,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),5.3,Estimated - Industry Benchmark
+RR-0176,T21,Munjya,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),2.1,Estimated - Industry Benchmark
+RR-0177,T21,Munjya,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),4.7,Estimated - Industry Benchmark
+RR-0178,T21,Munjya,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),2.7,Estimated - Industry Benchmark
+RR-0179,T22,Stree 2,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0180,T22,Stree 2,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,60,Netflix,150.0,Estimated - Industry Benchmark
+RR-0181,T22,Stree 2,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,0,Star Gold,80.0,Estimated - Industry Benchmark
+RR-0182,T22,Stree 2,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,15,TBD / Regional Distributor,8.8,Estimated - Industry Benchmark
+RR-0183,T22,Stree 2,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,15,TBD / Regional Distributor,13.3,Estimated - Industry Benchmark
+RR-0184,T22,Stree 2,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,30,Regional International Distributor (est.),16.1,Estimated - Industry Benchmark
+RR-0185,T22,Stree 2,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),27.3,Estimated - Industry Benchmark
+RR-0186,T22,Stree 2,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),31.3,Estimated - Industry Benchmark
+RR-0187,T22,Stree 2,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),19.7,Estimated - Industry Benchmark
+RR-0188,T23,Gadar 2,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0189,T23,Gadar 2,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,45,ZEE5,100.0,Estimated - Industry Benchmark
+RR-0190,T23,Gadar 2,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,45,TBD / Regional Distributor,69.1,Estimated - Industry Benchmark
+RR-0191,T23,Gadar 2,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,15,TBD / Regional Distributor,6.9,Estimated - Industry Benchmark
+RR-0192,T23,Gadar 2,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,0,TBD / Regional Distributor,10.4,Estimated - Industry Benchmark
+RR-0193,T23,Gadar 2,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),14.7,Estimated - Industry Benchmark
+RR-0194,T23,Gadar 2,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),13.7,Estimated - Industry Benchmark
+RR-0195,T23,Gadar 2,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),21.9,Estimated - Industry Benchmark
+RR-0196,T23,Gadar 2,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),11.9,Estimated - Industry Benchmark
+RR-0197,T24,Animal,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0198,T24,Animal,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,30,Netflix,160.0,Estimated - Industry Benchmark
+RR-0199,T24,Animal,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,60,TBD / Regional Distributor,91.7,Estimated - Industry Benchmark
+RR-0200,T24,Animal,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,30,TBD / Regional Distributor,9.2,Estimated - Industry Benchmark
+RR-0201,T24,Animal,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,30,TBD / Regional Distributor,13.8,Estimated - Industry Benchmark
+RR-0202,T24,Animal,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),34.2,Estimated - Industry Benchmark
+RR-0203,T24,Animal,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),23.1,Estimated - Industry Benchmark
+RR-0204,T24,Animal,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),18.6,Estimated - Industry Benchmark
+RR-0205,T24,Animal,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),22.6,Estimated - Industry Benchmark
+RR-0206,T25,Fighter,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0207,T25,Fighter,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,0,Amazon Prime Video,60.0,Estimated - Industry Benchmark
+RR-0208,T25,Fighter,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,45,TBD / Regional Distributor,34.4,Estimated - Industry Benchmark
+RR-0209,T25,Fighter,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,0,TBD / Regional Distributor,3.4,Estimated - Industry Benchmark
+RR-0210,T25,Fighter,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,15,TBD / Regional Distributor,5.2,Estimated - Industry Benchmark
+RR-0211,T25,Fighter,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),8.9,Estimated - Industry Benchmark
+RR-0212,T25,Fighter,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),5.0,Estimated - Industry Benchmark
+RR-0213,T25,Fighter,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),9.4,Estimated - Industry Benchmark
+RR-0214,T25,Fighter,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,30,Regional International Distributor (est.),8.0,Estimated - Industry Benchmark
+RR-0215,T26,Baahubali 2: The Conclusion,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0216,T26,Baahubali 2: The Conclusion,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,60,TBD / Regional Distributor,181.0,Estimated - Industry Benchmark
+RR-0217,T26,Baahubali 2: The Conclusion,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,15,Star Network,190.0,Estimated - Industry Benchmark
+RR-0218,T26,Baahubali 2: The Conclusion,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,60,TBD / Regional Distributor,18.1,Estimated - Industry Benchmark
+RR-0219,T26,Baahubali 2: The Conclusion,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,60,TBD / Regional Distributor,27.1,Estimated - Industry Benchmark
+RR-0220,T26,Baahubali 2: The Conclusion,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),63.9,Estimated - Industry Benchmark
+RR-0221,T26,Baahubali 2: The Conclusion,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),54.6,Estimated - Industry Benchmark
+RR-0222,T26,Baahubali 2: The Conclusion,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,30,Regional International Distributor (est.),64.3,Estimated - Industry Benchmark
+RR-0223,T27,War,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0224,T27,War,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,45,Amazon Prime Video,60.0,Estimated - Industry Benchmark
+RR-0225,T27,War,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,15,TBD / Regional Distributor,47.5,Estimated - Industry Benchmark
+RR-0226,T27,War,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,45,TBD / Regional Distributor,4.8,Estimated - Industry Benchmark
+RR-0227,T27,War,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,60,TBD / Regional Distributor,7.1,Estimated - Industry Benchmark
+RR-0228,T27,War,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),6.4,Estimated - Industry Benchmark
+RR-0229,T27,War,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),10.1,Estimated - Industry Benchmark
+RR-0230,T27,War,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),17.8,Estimated - Industry Benchmark
+RR-0231,T27,War,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),6.1,Estimated - Industry Benchmark
+RR-0232,T28,Tiger 3,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0233,T28,Tiger 3,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,60,Amazon Prime Video,70.0,Estimated - Industry Benchmark
+RR-0234,T28,Tiger 3,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,45,TBD / Regional Distributor,46.6,Estimated - Industry Benchmark
+RR-0235,T28,Tiger 3,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,45,TBD / Regional Distributor,4.7,Estimated - Industry Benchmark
+RR-0236,T28,Tiger 3,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,45,TBD / Regional Distributor,7.0,Estimated - Industry Benchmark
+RR-0237,T28,Tiger 3,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),8.4,Estimated - Industry Benchmark
+RR-0238,T28,Tiger 3,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,15,Regional International Distributor (est.),6.4,Estimated - Industry Benchmark
+RR-0239,T28,Tiger 3,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),12.0,Estimated - Industry Benchmark
+RR-0240,T28,Tiger 3,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),10.5,Estimated - Industry Benchmark
+RR-0241,T29,Sam Bahadur,India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0242,T29,Sam Bahadur,India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,15,ZEE5,12.0,Estimated - Industry Benchmark
+RR-0243,T29,Sam Bahadur,India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,0,TBD / Regional Distributor,9.2,Estimated - Industry Benchmark
+RR-0244,T29,Sam Bahadur,India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,0,TBD / Regional Distributor,0.9,Estimated - Industry Benchmark
+RR-0245,T29,Sam Bahadur,India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,15,TBD / Regional Distributor,1.4,Estimated - Industry Benchmark
+RR-0246,T29,Sam Bahadur,USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),1.3,Estimated - Industry Benchmark
+RR-0247,T29,Sam Bahadur,UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,5,0,Regional International Distributor (est.),1.7,Estimated - Industry Benchmark
+RR-0248,T29,Sam Bahadur,Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),2.6,Estimated - Industry Benchmark
+RR-0249,T29,Sam Bahadur,Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),2.9,Estimated - Industry Benchmark
+RR-0250,T30,Vikram Vedha (Hindi remake),India (Domestic),Theatrical,Pay-0 (Theatrical),Exclusive,N/A,0,TBD / Regional Distributor,,Confirmed - Public
+RR-0251,T30,Vikram Vedha (Hindi remake),India (Domestic),SVOD - Domestic OTT,Pay-1 Digital,Exclusive,3,60,Disney+ Hotstar,23.0,Estimated - Industry Benchmark
+RR-0252,T30,Vikram Vedha (Hindi remake),India (Domestic),Free TV / Satellite,Pay-2 (post-digital),Exclusive,7,30,TBD / Regional Distributor,11.4,Estimated - Industry Benchmark
+RR-0253,T30,Vikram Vedha (Hindi remake),India (Domestic),Airline/Non-theatrical,Non-theatrical window,Non-Exclusive,2,15,TBD / Regional Distributor,1.1,Estimated - Industry Benchmark
+RR-0254,T30,Vikram Vedha (Hindi remake),India (Domestic),Home Video,Perpetuity (bundled),Non-Exclusive,10,60,TBD / Regional Distributor,1.7,Estimated - Industry Benchmark
+RR-0255,T30,Vikram Vedha (Hindi remake),USA/Canada (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,15,Regional International Distributor (est.),4.1,Estimated - Industry Benchmark
+RR-0256,T30,Vikram Vedha (Hindi remake),UK (NRI),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),3.3,Estimated - Industry Benchmark
+RR-0257,T30,Vikram Vedha (Hindi remake),Middle East/GCC,Theatrical + Digital (bundled),International Pay-1,Exclusive,3,30,Regional International Distributor (est.),1.8,Estimated - Industry Benchmark
+RR-0258,T30,Vikram Vedha (Hindi remake),Rest of World (Digital),Theatrical + Digital (bundled),International Pay-1,Exclusive,3,0,Regional International Distributor (est.),1.9,Estimated - Industry Benchmark

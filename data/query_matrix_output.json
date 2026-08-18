@@ -1,0 +1,582 @@
+[
+  {
+    "query_id": "Q1",
+    "description": "India OTT: Action blockbuster, high budget Hindi",
+    "brief": "Looking for a big-budget Hindi action blockbuster for our India OTT platform.",
+    "territory": "IN",
+    "platform": "SVOD",
+    "genres_requested": [
+      "Action"
+    ],
+    "language_requested": "Hindi",
+    "budget_max_cr": 200.0,
+    "eligible_titles": 30,
+    "timing_ms": {
+      "rights_filter": 124.6,
+      "demand_load": 33.6,
+      "total": 266.6
+    },
+    "slate": [
+      {
+        "title_id": 111,
+        "title": "Pathaan",
+        "release_year": 2023,
+        "genres": [
+          "Action"
+        ],
+        "language": "hi",
+        "semantic_match": 1.0,
+        "genre_score": 1.0,
+        "lang_score": 1.0,
+        "demand_velocity": 0.96,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 1.0,
+        "price_cr": 84.0,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.89,
+        "slate_role": "DIRECT_MATCH",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 107,
+        "title": "Jawan",
+        "release_year": 2023,
+        "genres": [
+          "Action"
+        ],
+        "language": "hi",
+        "semantic_match": 1.0,
+        "genre_score": 1.0,
+        "lang_score": 1.0,
+        "demand_velocity": 0.94,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 1.0,
+        "price_cr": 91.8,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.885,
+        "slate_role": "DIRECT_MATCH",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 117,
+        "title": "Animal",
+        "release_year": 2023,
+        "genres": [
+          "Action Drama"
+        ],
+        "language": "hi",
+        "semantic_match": 1.0,
+        "genre_score": 1.0,
+        "lang_score": 1.0,
+        "demand_velocity": 0.9,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 1.0,
+        "price_cr": 73.4,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.875,
+        "slate_role": "DIRECT_MATCH",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 120,
+        "title": "War",
+        "release_year": 2019,
+        "genres": [
+          "Action"
+        ],
+        "language": "hi",
+        "semantic_match": 1.0,
+        "genre_score": 1.0,
+        "lang_score": 1.0,
+        "demand_velocity": 0.86,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 1.0,
+        "price_cr": 38.0,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.865,
+        "slate_role": "DIRECT_MATCH",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 116,
+        "title": "Gadar 2",
+        "release_year": 2023,
+        "genres": [
+          "Action Drama"
+        ],
+        "language": "hi",
+        "semantic_match": 1.0,
+        "genre_score": 1.0,
+        "lang_score": 1.0,
+        "demand_velocity": 0.84,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 1.0,
+        "price_cr": 55.3,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.86,
+        "slate_role": "DIRECT_MATCH",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      }
+    ]
+  },
+  {
+    "query_id": "Q2",
+    "description": "GCC/UAE: Telugu family drama",
+    "brief": "Need Telugu family drama content for GCC OTT audience.",
+    "territory": "AE",
+    "platform": "SVOD",
+    "genres_requested": [
+      "Drama"
+    ],
+    "language_requested": "Telugu",
+    "budget_max_cr": 50.0,
+    "eligible_titles": 0,
+    "timing_ms": {
+      "rights_filter": 7.9,
+      "demand_load": 2.6,
+      "total": 10.5
+    },
+    "slate": []
+  },
+  {
+    "query_id": "Q3",
+    "description": "UK Linear: Hindi romance, moderate budget",
+    "brief": "Looking for Hindi romantic films for UK free-to-air satellite.",
+    "territory": "GB",
+    "platform": "LINEAR",
+    "genres_requested": [
+      "Romance"
+    ],
+    "language_requested": "Hindi",
+    "budget_max_cr": 30.0,
+    "eligible_titles": 0,
+    "timing_ms": {
+      "rights_filter": 6.5,
+      "demand_load": 1.9,
+      "total": 8.4
+    },
+    "slate": []
+  },
+  {
+    "query_id": "Q4",
+    "description": "India OTT: Sci-Fi / Fantasy, any language",
+    "brief": "Sci-fi or fantasy titles for India streaming, no budget constraint.",
+    "territory": "IN",
+    "platform": "SVOD",
+    "genres_requested": [
+      "Sci-Fi",
+      "Fantasy"
+    ],
+    "language_requested": null,
+    "budget_max_cr": null,
+    "eligible_titles": 30,
+    "timing_ms": {
+      "rights_filter": 7.6,
+      "demand_load": 22.3,
+      "total": 119.0
+    },
+    "slate": [
+      {
+        "title_id": 94,
+        "title": "Kalki 2898 AD",
+        "release_year": 2024,
+        "genres": [
+          "Sci-Fi",
+          "Mythological"
+        ],
+        "language": "te",
+        "semantic_match": 0.5,
+        "genre_score": 0.5,
+        "lang_score": 0.5,
+        "demand_velocity": 0.92,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 0.8,
+        "price_cr": 84.0,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.665,
+        "slate_role": "PARTIAL_MATCH",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 112,
+        "title": "2.0",
+        "release_year": 2018,
+        "genres": [
+          "Sci-Fi Action"
+        ],
+        "language": "ta",
+        "semantic_match": 0.5,
+        "genre_score": 0.5,
+        "lang_score": 0.5,
+        "demand_velocity": 0.88,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 0.8,
+        "price_cr": 64.0,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.655,
+        "slate_role": "PARTIAL_MATCH",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 109,
+        "title": "The Greatest of All Time (GOAT)",
+        "release_year": 2024,
+        "genres": [
+          "Action Sci-Fi"
+        ],
+        "language": "ta",
+        "semantic_match": 0.5,
+        "genre_score": 0.5,
+        "lang_score": 0.5,
+        "demand_velocity": 0.8,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 0.8,
+        "price_cr": 25.6,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.635,
+        "slate_role": "PARTIAL_MATCH",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 119,
+        "title": "Baahubali 2: The Conclusion",
+        "release_year": 2017,
+        "genres": [
+          "Epic Action"
+        ],
+        "language": "te",
+        "semantic_match": 0.15,
+        "genre_score": 0.0,
+        "lang_score": 0.5,
+        "demand_velocity": 0.98,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 0.8,
+        "price_cr": 144.8,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.558,
+        "slate_role": "FILLER",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 97,
+        "title": "Pushpa 2: The Rule",
+        "release_year": 2024,
+        "genres": [
+          "Action"
+        ],
+        "language": "te",
+        "semantic_match": 0.15,
+        "genre_score": 0.0,
+        "lang_score": 0.5,
+        "demand_velocity": 0.96,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 0.8,
+        "price_cr": 146.0,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.553,
+        "slate_role": "FILLER",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      }
+    ]
+  },
+  {
+    "query_id": "Q5",
+    "description": "US/Canada: Bollywood comedy",
+    "brief": "Hindi comedy titles for the US/Canada diaspora OTT market.",
+    "territory": "US",
+    "platform": "SVOD",
+    "genres_requested": [
+      "Comedy"
+    ],
+    "language_requested": "Hindi",
+    "budget_max_cr": 40.0,
+    "eligible_titles": 0,
+    "timing_ms": {
+      "rights_filter": 6.7,
+      "demand_load": 2.4,
+      "total": 9.2
+    },
+    "slate": []
+  },
+  {
+    "query_id": "Q6",
+    "description": "India Linear: Kannada / South Indian drama (no budget constraint)",
+    "brief": "Kannada or South Indian drama for Indian satellite/linear TV.",
+    "territory": "IN",
+    "platform": "LINEAR",
+    "genres_requested": [
+      "Drama"
+    ],
+    "language_requested": "Kannada",
+    "budget_max_cr": null,
+    "eligible_titles": 30,
+    "timing_ms": {
+      "rights_filter": 8.0,
+      "demand_load": 22.2,
+      "total": 119.0
+    },
+    "slate": [
+      {
+        "title_id": 117,
+        "title": "Animal",
+        "release_year": 2023,
+        "genres": [
+          "Action Drama"
+        ],
+        "language": "hi",
+        "semantic_match": 0.7,
+        "genre_score": 1.0,
+        "lang_score": 0.0,
+        "demand_velocity": 0.9,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 0.8,
+        "price_cr": 73.4,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.73,
+        "slate_role": "DIRECT_MATCH",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 116,
+        "title": "Gadar 2",
+        "release_year": 2023,
+        "genres": [
+          "Action Drama"
+        ],
+        "language": "hi",
+        "semantic_match": 0.7,
+        "genre_score": 1.0,
+        "lang_score": 0.0,
+        "demand_velocity": 0.84,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 0.8,
+        "price_cr": 55.3,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.715,
+        "slate_role": "DIRECT_MATCH",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 108,
+        "title": "Thug Life",
+        "release_year": 2025,
+        "genres": [
+          "Crime Drama"
+        ],
+        "language": "ta",
+        "semantic_match": 0.7,
+        "genre_score": 1.0,
+        "lang_score": 0.0,
+        "demand_velocity": 0.65,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 0.8,
+        "price_cr": 13.6,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.668,
+        "slate_role": "DIRECT_MATCH",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 119,
+        "title": "Baahubali 2: The Conclusion",
+        "release_year": 2017,
+        "genres": [
+          "Epic Action"
+        ],
+        "language": "te",
+        "semantic_match": 0.0,
+        "genre_score": 0.0,
+        "lang_score": 0.0,
+        "demand_velocity": 0.98,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 0.8,
+        "price_cr": 144.8,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.505,
+        "slate_role": "FILLER",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 97,
+        "title": "Pushpa 2: The Rule",
+        "release_year": 2024,
+        "genres": [
+          "Action"
+        ],
+        "language": "te",
+        "semantic_match": 0.0,
+        "genre_score": 0.0,
+        "lang_score": 0.0,
+        "demand_velocity": 0.96,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 0.8,
+        "price_cr": 146.0,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.5,
+        "slate_role": "FILLER",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      }
+    ]
+  },
+  {
+    "query_id": "Q7",
+    "description": "Singapore/SEA: Tamil thriller",
+    "brief": "Tamil thriller content for Southeast Asia OTT.",
+    "territory": "SG",
+    "platform": "SVOD",
+    "genres_requested": [
+      "Thriller"
+    ],
+    "language_requested": "Tamil",
+    "budget_max_cr": 25.0,
+    "eligible_titles": 0,
+    "timing_ms": {
+      "rights_filter": 6.3,
+      "demand_load": 2.1,
+      "total": 8.4
+    },
+    "slate": []
+  },
+  {
+    "query_id": "Q8",
+    "description": "India OTT: Biographical / Historical, high demand titles only",
+    "brief": "Biographical or historical films for India premium OTT, focus on high demand.",
+    "territory": "IN",
+    "platform": "SVOD",
+    "genres_requested": [
+      "Biographical",
+      "Historical"
+    ],
+    "language_requested": null,
+    "budget_max_cr": 80.0,
+    "eligible_titles": 30,
+    "timing_ms": {
+      "rights_filter": 7.2,
+      "demand_load": 25.2,
+      "total": 124.3
+    },
+    "slate": [
+      {
+        "title_id": 115,
+        "title": "Stree 2",
+        "release_year": 2024,
+        "genres": [
+          "Horror Comedy"
+        ],
+        "language": "hi",
+        "semantic_match": 0.15,
+        "genre_score": 0.0,
+        "lang_score": 0.5,
+        "demand_velocity": 0.9,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 1.0,
+        "price_cr": 70.7,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.578,
+        "slate_role": "FILLER",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 104,
+        "title": "Kantara: Chapter 1",
+        "release_year": 2025,
+        "genres": [
+          "Action",
+          "Mythological"
+        ],
+        "language": "kn",
+        "semantic_match": 0.15,
+        "genre_score": 0.0,
+        "lang_score": 0.5,
+        "demand_velocity": 0.9,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 1.0,
+        "price_cr": 40.0,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.578,
+        "slate_role": "FILLER",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 117,
+        "title": "Animal",
+        "release_year": 2023,
+        "genres": [
+          "Action Drama"
+        ],
+        "language": "hi",
+        "semantic_match": 0.15,
+        "genre_score": 0.0,
+        "lang_score": 0.5,
+        "demand_velocity": 0.9,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 1.0,
+        "price_cr": 73.4,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.578,
+        "slate_role": "FILLER",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 105,
+        "title": "Leo",
+        "release_year": 2023,
+        "genres": [
+          "Action"
+        ],
+        "language": "ta",
+        "semantic_match": 0.15,
+        "genre_score": 0.0,
+        "lang_score": 0.5,
+        "demand_velocity": 0.89,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 1.0,
+        "price_cr": 49.6,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.575,
+        "slate_role": "FILLER",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      },
+      {
+        "title_id": 106,
+        "title": "Coolie",
+        "release_year": 2025,
+        "genres": [
+          "Action"
+        ],
+        "language": "ta",
+        "semantic_match": 0.15,
+        "genre_score": 0.0,
+        "lang_score": 0.5,
+        "demand_velocity": 0.88,
+        "demand_label": "GLOBAL_FALLBACK",
+        "budget_fit": 1.0,
+        "price_cr": 29.6,
+        "star_power": 0.5,
+        "buyer_fit": 0.5,
+        "final_score": 0.573,
+        "slate_role": "FILLER",
+        "rights_note": "Rights are currently available. PROVENANCE: UNVERIFIED \u2014 no Rights From/To dates"
+      }
+    ]
+  }
+]

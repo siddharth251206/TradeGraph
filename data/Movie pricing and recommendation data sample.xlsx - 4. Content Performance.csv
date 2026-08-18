@@ -1,0 +1,35 @@
+Content Performance,,,,,,,,,,,,,,,
+Audience/streaming performance signals per title.,,,,,,,,,,,,,,,
+GREEN = confirmed public figure (only TV premiere viewership for Stree 2 / Munjya). AMBER = estimated off box-office scale; no platform discloses these per-title in India.,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+Title ID,Title Name,TV Premiere Viewers,TV Premiere Data Type,Est. OTT Streams (first 90 days),Streams Data Type,Completion Rate,Sub. Acquisition Lift (%),Ad Yield (₹ CPM),Top Market 1,Top Market 2,Top Market 3,Top Market 4,Age Demographic,Gender Demographic,City-Tier Skew
+T01,Kalki 2898 AD,"65,566,940",Estimated - Industry Benchmark,"76,917,518",Estimated - Industry Benchmark,52%,0.88,37.1,Tamil Nadu,Kerala,Punjab,Delhi NCR,18-34,Female-skew (55/45),Balanced Tier 1+2
+T02,RRR,"68,156,754",Estimated - Industry Benchmark,"68,012,865",Estimated - Industry Benchmark,42%,2.96,29,Kerala,West Bengal,Tamil Nadu,GCC (NRI),15-24,Male-skew (60/40),Balanced Tier 1+2
+T03,KGF: Chapter 2,"63,297,856",Estimated - Industry Benchmark,"74,226,101",Estimated - Industry Benchmark,71%,1.46,41.7,Punjab,Uttar Pradesh,Telangana,Tamil Nadu,15-24,Male-skew (65/35),Metro-heavy (Tier 1)
+T04,Pushpa 2: The Rule,"65,205,682",Estimated - Industry Benchmark,"144,704,019",Estimated - Industry Benchmark,63%,3.2,31.7,Tamil Nadu,West Bengal,Delhi NCR,Kerala,18-34,Female-skew (55/45),Tier 2/3 heavy
+T05,Adipurush,"24,620,253",Estimated - Industry Benchmark,"19,320,146",Estimated - Industry Benchmark,40%,3.34,30.8,Delhi NCR,Uttar Pradesh,GCC (NRI),USA (NRI),35-54,Balanced (50/50),Pan-India uniform
+T06,Salaar: Part 1 - Ceasefire,"25,401,070",Estimated - Industry Benchmark,"38,002,035",Estimated - Industry Benchmark,63%,0.43,19,GCC (NRI),USA (NRI),Uttar Pradesh,Andhra Pradesh,35-54,Female-skew (55/45),Balanced Tier 1+2
+T07,Devara: Part 1,"14,948,399",Estimated - Industry Benchmark,"31,859,006",Estimated - Industry Benchmark,51%,0.57,47.9,Punjab,GCC (NRI),Andhra Pradesh,Tamil Nadu,All Ages (Family),Balanced (50/50),Tier 2/3 heavy
+T08,Dhurandhar 2,"4,338,547",Estimated - Industry Benchmark,"5,023,233",Estimated - Industry Benchmark,68%,0.81,52,West Bengal,Uttar Pradesh,Telangana,Punjab,35-54,Female-skew (55/45),Pan-India uniform
+T09,Singham Again,"14,009,653",Estimated - Industry Benchmark,"18,127,706",Estimated - Industry Benchmark,70%,1.27,14.5,Uttar Pradesh,Punjab,Andhra Pradesh,Maharashtra,18-34,Balanced (50/50),Tier 2/3 heavy
+T10,Dhurandhar,"31,684,396",Estimated - Industry Benchmark,"52,431,857",Estimated - Industry Benchmark,61%,2.01,27.5,USA (NRI),Punjab,Tamil Nadu,Delhi NCR,35-54,Male-skew (60/40),Metro-heavy (Tier 1)
+T11,Kantara: Chapter 1,"26,730,946",Estimated - Industry Benchmark,"39,122,884",Estimated - Industry Benchmark,48%,1.58,12.3,Tamil Nadu,Punjab,GCC (NRI),Maharashtra,15-24,Balanced (50/50),Tier 2/3 heavy
+T12,Leo,"26,827,865",Estimated - Industry Benchmark,"37,409,652",Estimated - Industry Benchmark,60%,1.63,33.4,Delhi NCR,Punjab,USA (NRI),Kerala,All Ages (Family),Male-skew (60/40),Pan-India uniform
+T13,Coolie,"23,274,707",Estimated - Industry Benchmark,"19,312,860",Estimated - Industry Benchmark,57%,0.84,32.3,Andhra Pradesh,Kerala,Maharashtra,GCC (NRI),35-54,Male-skew (65/35),Tier 2/3 heavy
+T14,Jawan,"58,321,553",Estimated - Industry Benchmark,"82,544,001",Estimated - Industry Benchmark,53%,1.21,39.5,Telangana,Karnataka,Punjab,Maharashtra,15-24,Female-skew (55/45),Metro-heavy (Tier 1)
+T15,Thug Life,"9,178,262",Estimated - Industry Benchmark,"10,777,364",Estimated - Industry Benchmark,65%,0.47,24.2,GCC (NRI),Maharashtra,Andhra Pradesh,Uttar Pradesh,15-24,Female-skew (55/45),Pan-India uniform
+T16,The Greatest of All Time (GOAT),"18,103,597",Estimated - Industry Benchmark,"18,013,289",Estimated - Industry Benchmark,68%,0.45,14.4,Kerala,USA (NRI),West Bengal,Tamil Nadu,All Ages (Family),Male-skew (60/40),Metro-heavy (Tier 1)
+T17,Game Changer,"13,431,859",Estimated - Industry Benchmark,"16,376,497",Estimated - Industry Benchmark,46%,0.47,33.8,Delhi NCR,Uttar Pradesh,USA (NRI),West Bengal,35-54,Male-skew (65/35),Tier 2/3 heavy
+T18,Pathaan,"56,897,184",Estimated - Industry Benchmark,"79,474,798",Estimated - Industry Benchmark,53%,2.68,46.7,West Bengal,Karnataka,Kerala,Tamil Nadu,35-54,Male-skew (60/40),Tier 2/3 heavy
+T19,2.0,"46,823,411",Estimated - Industry Benchmark,"58,499,151",Estimated - Industry Benchmark,52%,1.17,40.8,Andhra Pradesh,Kerala,Tamil Nadu,Karnataka,18-34,Female-skew (55/45),Balanced Tier 1+2
+T20,AA22xA6 (Working Title),"5,006,447",Estimated - Industry Benchmark,"7,438,222",Estimated - Industry Benchmark,46%,2.49,38.3,Maharashtra,Karnataka,Punjab,GCC (NRI),15-24,Male-skew (60/40),Metro-heavy (Tier 1)
+T21,Munjya,"34,600,000",Confirmed - Public,"8,527,364",Estimated - Industry Benchmark,49%,2.72,51.1,West Bengal,Telangana,Tamil Nadu,Uttar Pradesh,35-54,Male-skew (65/35),Tier 2/3 heavy
+T22,Stree 2,"41,200,000",Confirmed - Public,"48,158,966",Estimated - Industry Benchmark,52%,2.68,47.7,Delhi NCR,Kerala,USA (NRI),Tamil Nadu,35-54,Male-skew (65/35),Tier 2/3 heavy
+T23,Gadar 2,"32,272,304",Estimated - Industry Benchmark,"35,780,553",Estimated - Industry Benchmark,44%,2.98,36.8,Karnataka,Telangana,West Bengal,GCC (NRI),25-44,Male-skew (60/40),Pan-India uniform
+T24,Animal,"56,171,152",Estimated - Industry Benchmark,"44,504,616",Estimated - Industry Benchmark,41%,2.11,31.8,Punjab,USA (NRI),Karnataka,Maharashtra,15-24,Balanced (50/50),Balanced Tier 1+2
+T25,Fighter,"21,438,258",Estimated - Industry Benchmark,"24,825,569",Estimated - Industry Benchmark,66%,1.88,44.4,Uttar Pradesh,Karnataka,West Bengal,Tamil Nadu,25-44,Balanced (50/50),Tier 2/3 heavy
+T26,Baahubali 2: The Conclusion,"112,560,845",Estimated - Industry Benchmark,"107,713,162",Estimated - Industry Benchmark,56%,2.2,50.6,Punjab,Karnataka,USA (NRI),Telangana,25-44,Male-skew (65/35),Tier 2/3 heavy
+T27,War,"19,777,290",Estimated - Industry Benchmark,"42,061,081",Estimated - Industry Benchmark,67%,1.95,13.8,Uttar Pradesh,Maharashtra,Kerala,GCC (NRI),All Ages (Family),Male-skew (65/35),Balanced Tier 1+2
+T28,Tiger 3,"26,638,877",Estimated - Industry Benchmark,"28,692,148",Estimated - Industry Benchmark,54%,0.8,36.6,West Bengal,Kerala,Delhi NCR,USA (NRI),25-44,Male-skew (60/40),Balanced Tier 1+2
+T29,Sam Bahadur,"4,643,169",Estimated - Industry Benchmark,"6,392,787",Estimated - Industry Benchmark,61%,3.39,39.3,GCC (NRI),Delhi NCR,Andhra Pradesh,Telangana,25-44,Male-skew (60/40),Tier 2/3 heavy
+T30,Vikram Vedha (Hindi remake),"4,269,320",Estimated - Industry Benchmark,"8,911,117",Estimated - Industry Benchmark,74%,0.57,38.5,West Bengal,Delhi NCR,GCC (NRI),Tamil Nadu,18-34,Male-skew (65/35),Tier 2/3 heavy

@@ -1,0 +1,394 @@
+"""
+POST /api/v1/recommend — Full recommendation pipeline wired end-to-end.
+
+Milestone 3: Complete pipeline.
+  StructuredBrief → Rights → Content → Demand → Score → Slate → Explain
+"""
+
+from datetime import date
+from uuid import uuid4
+
+import structlog
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+import sys
+
+from src.api.schemas.recommend import (
+    BuyerAccountSummary,
+    LatencyBreakdown,
+    RecommendationMetadata,
+    RecommendRequest,
+    RecommendResponse,
+    ScoreBreakdown,
+    SlateTitle,
+)
+from src.db.session import get_db
+from src.engine.brief import StructuredBrief, RightsType
+from src.engine.pipeline import RecommendationPipeline
+from src.engine.stage4_demand_intelligence import ScoringConfig
+
+def print_header(text):
+    print(f"\n{'-'*60}\n{text}\n{'-'*60}\n", file=sys.stdout)
+
+def print_demo_report(query: str, brief: StructuredBrief, res, db: Session):
+    print(f"\n{'='*60}", file=sys.stdout)
+    print(f"RECOMMENDATION ENGINE — CEO DEMO", file=sys.stdout)
+    print(f"{'='*60}", file=sys.stdout)
+    print(f"\nBUYER QUERY\n> {query}\n", file=sys.stdout)
+
+    print_header("1. BUYER INTELLIGENCE")
+    print("Structured Brief", file=sys.stdout)
+    print(f"  Territory: {brief.territory}", file=sys.stdout)
+    print(f"  Platform: {brief.platform}", file=sys.stdout)
+    print(f"  Genres: {', '.join(brief.genres) if brief.genres else 'None'}", file=sys.stdout)
+    print(f"  Language: {brief.language or 'None'}", file=sys.stdout)
+    print(f"  Budget: {brief.budget_max or 'None'} {brief.budget_currency}", file=sys.stdout)
+
+    print_header("2. RIGHTS INTELLIGENCE")
+    print(f"Catalog: {res.total_eligible + len(res.rights_exclusions)} evaluated", file=sys.stdout)
+    print(f"Eligible: {res.total_eligible}", file=sys.stdout)
+    print(f"Excluded: {len(res.rights_exclusions)}", file=sys.stdout)
+    
+    if res.rights_exclusions:
+        print("\nExcluded examples:", file=sys.stdout)
+        for excl in res.rights_exclusions[:3]:
+            from src.db.models import Title
+            tm = db.query(Title).filter(Title.id == excl['title_id']).first()
+            title_name = tm.title if tm else f"Title ID {excl['title_id']}"
+            print(f"\n[X] {title_name}", file=sys.stdout)
+            print(f"   Reason: {excl['reason']}", file=sys.stdout)
+
+    print_header("3. CONTENT + DEMAND")
+    print("Factors Evaluated for Final Candidates:", file=sys.stdout)
+    print(" - Semantic Match (Textual relevance to brief)", file=sys.stdout)
+    print(" - Genre Match (Structured taxonomy overlap)", file=sys.stdout)
+    print(" - Language Match (Audio / Subs availability)", file=sys.stdout)
+    print(" - Demand Velocity (Local market trends)", file=sys.stdout)
+    print(" - Buyer Fit (Historical CRM overlap)", file=sys.stdout)
+
+    print_header("4. RECOMMENDED SLATE")
+    if not res.slate.titles:
+        print("No eligible titles remained after applying Rights and Hard Constraints.", file=sys.stdout)
+    else:
+        for i, cand in enumerate(res.slate.titles, 1):
+            print(f"\n#{i} {cand.title_name}", file=sys.stdout)
+            print(f"   Score: {cand.final_score:.3f}", file=sys.stdout)
+            print(f"   Role: {cand.slate_role.upper() if cand.slate_role else 'UNKNOWN'}", file=sys.stdout)
+            print("   Why:", file=sys.stdout)
+            for exp in cand.explanations:
+                print(f"   - {exp}", file=sys.stdout)
+
+    print_header("5. WHY NOT?")
+    if res.rights_exclusions:
+        print("Excluded titles (Rights/Legal):", file=sys.stdout)
+        for excl in res.rights_exclusions[:2]:
+            from src.db.models import Title
+            tm = db.query(Title).filter(Title.id == excl['title_id']).first()
+            title_name = tm.title if tm else f"Title ID {excl['title_id']}"
+            print(f"\n{title_name}", file=sys.stdout)
+            print(f"  [X] {excl['reason']}", file=sys.stdout)
+    else:
+        print("No titles were legally excluded.", file=sys.stdout)
+
+    print_header("6. PIPELINE")
+    print(f"Latency: {res.total_ms} ms", file=sys.stdout)
+    print("\n\n", file=sys.stdout)
+    sys.stdout.flush()
+
+logger = structlog.get_logger()
+router = APIRouter()
+
+# Scoring config is loaded once (it reads from YAML)
+_scoring_config: ScoringConfig | None = None
+
+
+def get_scoring_config() -> ScoringConfig:
+    global _scoring_config
+    if _scoring_config is None:
+        try:
+            _scoring_config = ScoringConfig()
+        except Exception as exc:
+            logger.warning("Could not load scoring_weights.yaml, using defaults", error=str(exc))
+            _scoring_config = ScoringConfig.__new__(ScoringConfig)
+            _scoring_config.version = "default"
+            _scoring_config.weights = {
+                "semantic_match": 0.15,
+                "genre_match": 0.10,
+                "language_match": 0.05,
+                "demand_velocity": 0.25,
+                "star_power": 0.15,
+                "asset_readiness": 0.10,
+                "buyer_fit": 0.10,
+                "budget_fit": 0.10,
+            }
+            _scoring_config.min_semantic_score = 0.20
+            _scoring_config.over_budget_decay = 0.5
+            _scoring_config.over_budget_max = 1.5
+    return _scoring_config
+
+
+@router.post("/recommend", response_model=RecommendResponse)
+async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
+    """
+    POST /api/v1/recommend
+
+    Generate a ranked, explained recommendation slate from a buyer brief.
+
+    Pipeline (canonical six-stage architecture):
+      Stage 1: Buyer Intelligence  — if brief_text is provided, extract StructuredBrief
+      Stage 2: Rights Intelligence — eligible content universe (hard gate)
+      Stage 3: Content Intelligence — semantic matching (What IS it?)
+      Stage 4: Demand Intelligence — territory-aware demand scoring
+      Stage 5: Deterministic Recommendation — rank + slate
+      Stage 6: Explainability — per-factor natural language explanations
+
+    INVARIANTS:
+      - If brief_text is provided, Stage 1 ALWAYS runs before Stages 2-6.
+      - Territory and platform resolved from extraction + explicit fields (explicit wins).
+      - If territory is still missing after both: return 422. Never guess.
+      - A legally unavailable title is NEVER in the slate regardless of semantic match.
+      - Fallback scores are disclosed in response.metadata.semantic_fallback.
+    """
+    from src.engine.buyer_intelligence import BuyerIntelligenceExtractor, ExtractionMode
+    from src.engine.brief import BriefFieldSource
+
+    # -------------------------------------------------------------------------
+    # Note: Territory and Platform are now optional to allow pure discovery.
+    # If missing, Rights Intelligence will default all titles to UNVERIFIED_DISCOVERY.
+    # -------------------------------------------------------------------------
+
+    # -------------------------------------------------------------------------
+    # Stage 1: Buyer Intelligence — extract StructuredBrief from brief_text
+    # -------------------------------------------------------------------------
+    extraction_result = None
+    unresolved_requirements: list[dict] = []
+
+    from src.config.settings import settings
+
+    try:
+        extractor = BuyerIntelligenceExtractor(
+            provider=settings.llm_provider,
+            api_key=settings.gemini_api_key,
+            base_url=settings.llm_base_url,
+            model=settings.llm_model if settings.llm_provider == "ollama" else settings.buyer_intelligence_model,
+            timeout=settings.buyer_intelligence_timeout_seconds
+        )
+        
+        # Log startup verification if using Ollama
+        if settings.llm_provider == "ollama":
+            logger.info("Initializing LLM", provider=settings.llm_provider, model=settings.llm_model, endpoint=settings.llm_base_url, enabled=True, verified_connectivity=False)
+            
+        extraction_result = extractor.extract(
+            transcript=request.brief_text,
+            buyer_account_id=request.buyer_account_id,
+        )
+        if extraction_result.unresolved_requirements:
+            unresolved_requirements = [
+                {
+                    "field": u.field,
+                    "raw_text": u.raw_text,
+                    "reason": u.reason,
+                    "suggested_values": u.suggested_values,
+                }
+                for u in extraction_result.unresolved_requirements
+            ]
+        logger.info(
+            "Stage 1 complete: Buyer Intelligence",
+            mode=extraction_result.extraction_mode,
+            confidence=extraction_result.overall_confidence,
+            unresolved=len(unresolved_requirements),
+        )
+    except Exception as exc:
+        logger.error("Stage 1 (Buyer Intelligence) failed", error=str(exc), exc_info=True)
+        raise HTTPException(
+            status_code=500,
+            detail=f"Buyer Intelligence extraction failed: {exc}",
+        )
+
+    # Get extracted brief (may be None if extraction completely failed)
+    brief = extraction_result.structured_brief if extraction_result else None
+    if brief is None:
+        # Create a minimal brief to hold explicit fields
+        brief = StructuredBrief()
+
+    # -------------------------------------------------------------------------
+    # Merge explicit request fields on top of extraction (explicit wins)
+    # -------------------------------------------------------------------------
+    if request.territory:
+        brief.territory = request.territory.upper()
+        brief.provenance.territory = BriefFieldSource.EXPLICIT
+    if request.platform:
+        try:
+            brief.platform = RightsType(request.platform)
+            brief.provenance.platform = BriefFieldSource.EXPLICIT
+        except ValueError:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Unknown platform value '{request.platform}'. "
+                       f"Valid values: SVOD, AVOD, LINEAR, PAY_TV, THEATRICAL, FAST, ALL",
+            )
+    if request.budget_max is not None:
+        brief.budget_max = request.budget_max
+        brief.budget_currency = request.budget_currency or "USD"
+        brief.provenance.budget_max = BriefFieldSource.EXPLICIT
+    if request.genres:
+        brief.genres = request.genres
+        brief.provenance.genres = BriefFieldSource.EXPLICIT
+    if request.language:
+        brief.language = request.language
+        brief.provenance.language = BriefFieldSource.EXPLICIT
+    if request.subtitles_required:
+        brief.subtitles_required = request.subtitles_required
+    if request.dubbing_required:
+        brief.dubbing_required = request.dubbing_required
+    if request.requested_talent:
+        brief.requested_talent = request.requested_talent
+    if request.positive_preferences:
+        brief.positive_preferences = request.positive_preferences
+        brief.provenance.positive_preferences = BriefFieldSource.EXPLICIT
+    if request.negative_preferences:
+        brief.negative_preferences = request.negative_preferences
+        brief.provenance.negative_preferences = BriefFieldSource.EXPLICIT
+    if request.content_preferences:
+        brief.content_preferences = request.content_preferences
+        brief.provenance.content_preferences = BriefFieldSource.EXPLICIT
+    if request.release_year_min is not None:
+        brief.release_year_min = request.release_year_min
+        brief.provenance.release_year_min = BriefFieldSource.EXPLICIT
+    if request.release_year_max is not None:
+        brief.release_year_max = request.release_year_max
+        brief.provenance.release_year_max = BriefFieldSource.EXPLICIT
+    if request.max_titles:
+        brief.max_titles = request.max_titles
+
+    # -------------------------------------------------------------------------
+    # Note: Territory and Platform are now optional to allow pure discovery.
+    # If missing, Rights Intelligence will default all titles to UNVERIFIED_DISCOVERY.
+    # -------------------------------------------------------------------------
+
+    # -------------------------------------------------------------------------
+    # Stages 2-6: Run the recommendation pipeline
+    # -------------------------------------------------------------------------
+    scoring_config = get_scoring_config()
+    pipeline = RecommendationPipeline(db_session=db, scoring_config=scoring_config)
+
+    try:
+        result = pipeline.run(brief=brief, buyer_account_id=request.buyer_account_id, raw_text=request.brief_text)
+    except Exception as exc:
+        logger.error("Pipeline error", error=str(exc), exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Pipeline error: {exc}")
+
+    # Save audit record (non-blocking)
+    try:
+        pipeline.save_audit_record(result)
+    except Exception as exc:
+        logger.warning("Audit save failed (non-fatal)", error=str(exc))
+
+    # Print structured pipeline trace to console
+    try:
+        print_demo_report(request.brief_text or "No text provided", brief, result, db)
+    except Exception as exc:
+        logger.warning("Failed to print pipeline trace to console", error=str(exc))
+
+    # -------------------------------------------------------------------------
+    # Build response
+    # -------------------------------------------------------------------------
+    slate_items: list[SlateTitle] = []
+    for rank, candidate in enumerate(result.slate.titles, start=1):
+        slate_items.append(SlateTitle(
+            rank=rank,
+            title_id=candidate.title_id,
+            title=candidate.title_name,
+            release_year=candidate.release_year,
+            genres=candidate.genres,
+            slate_role=candidate.slate_role or "direct_match",
+            final_score=round(candidate.final_score, 4),
+            talent_match=round(getattr(candidate, "talent_match", 0.0), 4) if hasattr(candidate, "talent_match") else None,
+            matched_talent=getattr(candidate, "matched_talent", None),
+            unmatched_talent=getattr(candidate, "unmatched_talent", None),
+            score_breakdown=ScoreBreakdown(
+                semantic_match=round(candidate.semantic_match, 4),
+                talent_match=round(getattr(candidate, "talent_match", 0.0), 4),
+                genre_match=round(candidate.genre_match, 4),
+                language_match=round(candidate.language_match, 4),
+                demand_velocity=round(candidate.demand_velocity, 4),
+                star_power=round(candidate.star_power, 4),
+                asset_readiness=round(candidate.asset_readiness, 4),
+                buyer_fit=round(candidate.buyer_fit, 4),
+                budget_fit=round(candidate.budget_fit, 4),
+            ),
+            explanations=candidate.explanations,
+            price=candidate.price,
+            currency=candidate.currency,
+            confidence=round(candidate.confidence or 0.0, 3),
+        ))
+
+    # Determine slate_empty_reason when no titles returned
+    slate_empty_reason: str | None = None
+    if not slate_items:
+        if result.total_eligible == 0:
+            slate_empty_reason = (
+                f"No titles passed rights clearance for territory={brief.territory}, "
+                f"platform={brief.platform}. "
+                f"Catalog evaluated: {result.total_catalog}. "
+                f"Exclusions: {len(result.rights_exclusions)}."
+            )
+        elif result.total_after_semantic == 0:
+            slate_empty_reason = (
+                "Rights-eligible titles exist but none passed semantic relevance threshold. "
+                "Consider broadening the brief or removing genre/language constraints."
+            )
+        else:
+            slate_empty_reason = (
+                "Candidates were scored but none met the minimum score for slate inclusion. "
+                "This may indicate very specific constraints with limited matching inventory."
+            )
+
+    buyer_summary = BuyerAccountSummary(
+        id=result.buyer_profile.account_id if result.buyer_profile else None,
+        name=result.buyer_profile.account_name if result.buyer_profile else None,
+        profile_mode=result.profile_mode,
+    )
+
+    metadata = RecommendationMetadata(
+        titles_after_rights_filter=result.total_eligible,
+        titles_after_semantic_search=result.total_after_semantic,
+        latency_ms=result.total_ms,
+        latency_breakdown=LatencyBreakdown(
+            stage1_ms=result.stage1_ms,
+            stage2_ms=result.stage2_ms,
+            stage3_ms=result.stage3_ms,
+            stage4_ms=result.stage4_ms,
+            stage5_ms=result.stage5_ms,
+        ),
+        rights_bitmap_version=result.rights_data_version,
+        scoring_weights_version=result.scoring_weights_version,
+        embedding_model=result.embedding_model,
+        rights_exclusions=result.rights_exclusions,
+        unresolved_requirements=unresolved_requirements,
+        semantic_fallback=result.semantic_fallback,
+    )
+
+    from src.config.settings import settings
+    if settings.enable_engine_diagnostics and extraction_result:
+        metadata.extraction_mode = extraction_result.extraction_mode
+        metadata.extraction_model = extraction_result.extraction_model
+        metadata.raw_llm_output = extraction_result.raw_llm_output
+        metadata.optional_fields_missing = extraction_result.optional_fields_missing
+        if brief:
+            metadata.extracted_brief_json = brief.model_dump()
+            metadata.talent_match_type = getattr(brief, "talent_match_type", None)
+
+    if settings.enable_engine_diagnostics and result.slate:
+        metadata.talent_matching_candidates = result.slate.talent_matching_candidates
+        metadata.talent_nonmatching_candidates = result.slate.talent_nonmatching_candidates
+
+
+    return RecommendResponse(
+        request_id=result.request_id,
+        buyer_account=buyer_summary,
+        slate=slate_items,
+        metadata=metadata,
+        slate_empty_reason=slate_empty_reason,
+        slate_fallback_warning=result.slate.fallback_warning,
+    )

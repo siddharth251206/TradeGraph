@@ -1,0 +1,48 @@
+# =============================================================================
+# Scoring Factor Weights
+# =============================================================================
+# These weights control how much each factor contributes to the final
+# recommendation score. They MUST sum to 1.0.
+#
+# Adjust based on domain expert feedback and A/B testing results.
+# Version this file — every recommendation audit record references
+# the scoring_weights_version so we can reproduce past results.
+# =============================================================================
+
+version: "v1.0"
+
+weights:
+  semantic_match: 0.15       # Cosine similarity between brief and title embeddings
+  genre_match: 0.10          # Structured genre overlap
+  language_match: 0.05       # Localization asset alignment
+  demand_velocity: 0.20      # Composite demand signal score for territory
+  talent_match: 0.10         # Structured cast/director match (neutral when not requested)
+  star_power: 0.15           # Regional star/talent recognition
+  asset_readiness: 0.10      # Technical delivery readiness (dubs, subs, materials)
+  buyer_fit: 0.08            # Historical buyer preference alignment
+  budget_fit: 0.07           # Price/budget alignment
+
+# --- Per-factor configuration ---
+thresholds:
+  semantic_match:
+    min_score: 0.20          # Below this, title is irrelevant
+  demand_velocity:
+    ewma_alpha: 0.3          # EWMA smoothing factor
+  star_power:
+    min_cast_popularity: 10  # TMDB popularity threshold for "recognizable"
+  budget_fit:
+    over_budget_decay: 0.5   # How fast score decays above budget
+    over_budget_max: 1.5     # Max ratio (price/budget) before score = 0
+
+# --- Slate roles ---
+slate:
+  anchor_min_score: 0.75     # Minimum final_score for anchor role
+  filler_max_fraction: 0.30  # Max fraction of slate that can be fillers
+  max_same_genre: 0.50       # Max fraction of slate from same genre
+  min_titles: 3              # Minimum titles in a valid slate
+  max_titles: 10             # Maximum titles in a slate
+  roles:                     # PROVISIONAL: Business-calibration parameters for content relevance
+    semantic_direct_match: 0.60
+    semantic_partial_match: 0.40
+    genre_direct_match: 0.80
+    genre_partial_match: 0.01
