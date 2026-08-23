@@ -73,6 +73,8 @@ class RightsEvaluation:
     crm_contract_no: Optional[str] = None
     rights_record_id: Optional[int] = None
     rights_data_version: Optional[str] = None
+    price: Optional[float] = None
+    currency: Optional[str] = None
 
     @property
     def is_eligible(self) -> bool:
@@ -214,6 +216,8 @@ def resolve_rights(
             resolution_state=ResolutionState.SOLD,
             resolution_reason=f"Rights are SOLD per contract {best.crm_contract_no}",
             crm_contract_no=best.crm_contract_no,
+            price=getattr(best, 'price', getattr(best, 'total_amount', None)),
+            currency=getattr(best, 'currency', None),
             rights_record_id=best.id,
             rights_data_version=rights_data_version,
         )
@@ -226,6 +230,8 @@ def resolve_rights(
             resolution_state=ResolutionState.HELD,
             resolution_reason=f"Rights are ON HOLD per contract {best.crm_contract_no}",
             crm_contract_no=best.crm_contract_no,
+            price=getattr(best, 'price', getattr(best, 'total_amount', None)),
+            currency=getattr(best, 'currency', None),
             rights_record_id=best.id,
             rights_data_version=rights_data_version,
         )
@@ -241,6 +247,8 @@ def resolve_rights(
                 f"(contract {best.crm_contract_no})"
             ),
             crm_contract_no=best.crm_contract_no,
+            price=getattr(best, 'price', getattr(best, 'total_amount', None)),
+            currency=getattr(best, 'currency', None),
             rights_record_id=best.id,
             rights_data_version=rights_data_version,
         )
@@ -257,6 +265,8 @@ def resolve_rights(
                     f"(requested from {window_start_requested}, contract {best.crm_contract_no})"
                 ),
                 crm_contract_no=best.crm_contract_no,
+            price=getattr(best, 'price', getattr(best, 'total_amount', None)),
+            currency=getattr(best, 'currency', None),
                 rights_record_id=best.id,
                 rights_data_version=rights_data_version,
             )
@@ -275,6 +285,8 @@ def resolve_rights(
                     f"(contract {best.crm_contract_no})"
                 ),
                 crm_contract_no=best.crm_contract_no,
+            price=getattr(best, 'price', getattr(best, 'total_amount', None)),
+            currency=getattr(best, 'currency', None),
                 rights_record_id=best.id,
                 rights_data_version=rights_data_version,
             )
@@ -294,6 +306,8 @@ def resolve_rights(
                         f"(episodes {best.from_episode}–{best.to_episode})"
                     ),
                     crm_contract_no=best.crm_contract_no,
+            price=getattr(best, 'price', getattr(best, 'total_amount', None)),
+            currency=getattr(best, 'currency', None),
                     rights_record_id=best.id,
                     rights_data_version=rights_data_version,
                 )
@@ -313,6 +327,8 @@ def resolve_rights(
                     f"Restriction on contract {best.crm_contract_no}: {best.restriction}"
                 ),
                 crm_contract_no=best.crm_contract_no,
+            price=getattr(best, 'price', getattr(best, 'total_amount', None)),
+            currency=getattr(best, 'currency', None),
                 rights_record_id=best.id,
                 rights_data_version=rights_data_version,
             )
@@ -328,6 +344,8 @@ def resolve_rights(
             f"exclusivity: {best.exclusivity or 'not specified'})"
         ),
         crm_contract_no=best.crm_contract_no,
+            price=getattr(best, 'price', getattr(best, 'total_amount', None)),
+            currency=getattr(best, 'currency', None),
         rights_record_id=best.id,
         rights_data_version=rights_data_version,
     )
