@@ -17,6 +17,7 @@ No approximate search needed — exact cosine similarity is fast enough.
 
 from __future__ import annotations
 
+import json
 import structlog
 import numpy as np
 
@@ -66,10 +67,41 @@ def load_title_embeddings(db_session) -> int:
 
     ids = []
     vectors = []
+    expected_dim: int | None = None
     for row in rows:
-        if row.embedding_json:
-            ids.append(row.id)
-            vectors.append(np.array(row.embedding_json, dtype=np.float32))
+        raw = row.embedding_json
+        if raw is None:
+            continue
+        # embedding_json is declared JSONB, but historical/mock rows may hold a
+        # JSON-encoded *string* ("[0.1, ...]") instead of a native array. Parse both
+        # so a single malformed row can never crash startup (fail-safe, skip + log).
+        if isinstance(raw, str):
+            try:
+                raw = json.loads(raw)
+            except (ValueError, TypeError):
+                logger.warning("Skipping unparseable embedding_json", title_id=row.id)
+                continue
+        try:
+            vec = np.asarray(raw, dtype=np.float32)
+        except (ValueError, TypeError):
+            logger.warning("Skipping invalid embedding vector", title_id=row.id)
+            continue
+        if vec.ndim != 1 or vec.size == 0:
+            logger.warning("Skipping non-1D/empty embedding", title_id=row.id, shape=tuple(vec.shape))
+            continue
+        if expected_dim is None:
+            expected_dim = vec.size
+        elif vec.size != expected_dim:
+            logger.warning("Skipping embedding with mismatched dim", title_id=row.id, dim=int(vec.size), expected=expected_dim)
+            continue
+        ids.append(row.id)
+        vectors.append(vec)
+
+    if not vectors:
+        logger.warning("No usable title embeddings after parsing")
+        _title_ids = []
+        _embedding_matrix = None
+        return 0
 
     _title_ids = ids
     _embedding_matrix = np.stack(vectors)  # (N, 384)

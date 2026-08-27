@@ -562,8 +562,9 @@ def phase_2b_rights_sync(db, crm_db, title_id_map: dict) -> int:
     """
     Sync CRM contracts into rights_records.
 
-    Truthfulness: all records ingested from the X Rights Registry have no window dates.
-    The resolution_reason is overridden with a temporal-clearance caveat.
+    Iteration 2: stores source-native fields (window_type, holdback_days,
+    buyer_licensee, data_type, duration_years, source_rights_id) directly
+    on the RightsRecord instead of burying them in CRM ipr JSON.
     """
     from sqlalchemy import text as sa_text
     log.info("=== Phase 2B: Rights Sync → rights_records ===")
@@ -611,6 +612,37 @@ def phase_2b_rights_sync(db, crm_db, title_id_map: dict) -> int:
             skipped_platform += 1
             continue
 
+        # --- Extract source-native fields from ipr JSON ---
+        extra_meta = {}
+        try:
+            extra_meta = json.loads(contract.ipr) if contract.ipr else {}
+        except Exception:
+            pass
+
+        source_rights_id = extra_meta.get("title_id", "")  # This is the Title ID from source, not Rights ID
+        # The actual Rights ID (RR-xxxx) is stored as contract_no
+        window_type_raw = extra_meta.get("window_type", None)
+        holdback_days_raw = extra_meta.get("holdback_days", None)
+        buyer_licensee_raw = extra_meta.get("buyer_licensee", None)
+        data_type_raw = extra_meta.get("data_provenance", None)
+        duration_yrs_raw = extra_meta.get("duration_yrs", None)
+
+        # Parse holdback_days safely
+        holdback_days_val = None
+        if holdback_days_raw:
+            try:
+                holdback_days_val = int(str(holdback_days_raw).strip())
+            except (ValueError, TypeError):
+                pass
+
+        # Parse duration_years safely
+        duration_years_val = None
+        if duration_yrs_raw and str(duration_yrs_raw).strip() not in ("N/A", ""):
+            try:
+                duration_years_val = int(str(duration_yrs_raw).strip())
+            except (ValueError, TypeError):
+                pass
+
         # Determine base status and resolution
         base_status = map_contract_status(contract.contract_status)
         resolution_state, resolution_reason = determine_resolution_state(
@@ -619,19 +651,12 @@ def phase_2b_rights_sync(db, crm_db, title_id_map: dict) -> int:
             contract.rights_to,
         )
 
-        # Override resolution_reason to include temporal clearance caveat
-        # (since we have no window dates from source data)
-        extra_meta = {}
-        try:
-            extra_meta = json.loads(contract.ipr) if contract.ipr else {}
-        except Exception:
-            pass
-
+        # Append provenance caveat for records without dates
         temporal_caveat = extra_meta.get("temporal_clearance", "UNVERIFIED — no Rights From/To dates in source data")
         resolution_reason = (
             f"{resolution_reason}. "
             f"PROVENANCE: {temporal_caveat}. "
-            f"Source: {extra_meta.get('data_provenance', 'Unknown')}."
+            f"Source: {data_type_raw or 'Unknown'}."
         )
 
         platform = platforms.get(platform_code)
@@ -668,6 +693,13 @@ def phase_2b_rights_sync(db, crm_db, title_id_map: dict) -> int:
                 resolution_reason=resolution_reason,
                 rights_data_version=version,
                 synced_at=now,
+                # Iteration 2: source-native fields stored directly
+                source_rights_id=str(contract.contract_no),  # RR-xxxx is the source Rights ID
+                window_type=window_type_raw,
+                holdback_days=holdback_days_val,
+                buyer_licensee=buyer_licensee_raw,
+                data_type=data_type_raw,
+                duration_years=duration_years_val,
             )
 
             if existing:
@@ -690,6 +722,7 @@ def phase_2b_rights_sync(db, crm_db, title_id_map: dict) -> int:
     total = inserted + updated
     log.info(f"Phase 2B complete: {inserted} inserted + {updated} updated = {total} rights_records")
     log.info(f"  Skipped: {skipped_territory} territory, {skipped_platform} platform (non-cataloged rights types)")
+    log.info(f"  Source-native fields now stored: window_type, holdback_days, buyer_licensee, data_type, duration_years, source_rights_id")
     return total
 
 

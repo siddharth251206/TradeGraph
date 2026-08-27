@@ -24,7 +24,7 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Callable, Optional
 from uuid import UUID, uuid4
 
 import numpy as np
@@ -44,9 +44,10 @@ from src.engine.demand_features import (
     load_buyer_profile,
     NEUTRAL_SCORE,
 )
-from src.engine.explainer import generate_explanations, generate_rejection_reason
+from src.engine.explainer import generate_explanations, generate_rejection_reason, generate_headline
 from src.engine.rights_intelligence import RightsIntelligenceService
-from src.engine.types import BuyerBrief, Candidate, Slate
+from src.engine.rights_domain import RightsTimingStatus
+from src.engine.types import Candidate, Slate
 from src.engine.stage4_demand_intelligence import (
     ScoringConfig,
     score_demand_velocity,
@@ -127,10 +128,44 @@ class RecommendationPipeline:
         self._db = db_session
         self._scoring = scoring_config or ScoringConfig()
 
-    def run(self, brief: StructuredBrief, buyer_account_id: int | None = None, raw_text: str | None = None) -> PipelineResult:
+    def recommend_now(self, brief: StructuredBrief, buyer_account_id: int | None = None, raw_text: str | None = None, event_callback: Optional[Callable[[dict], None]] = None):
+        """Synchronous seller recommendation path."""
+        return self.run(brief, buyer_account_id, raw_text, event_callback)
+
+    def auto_recommend(self, buyer_account_id: int, triggers: list[str]) -> str:
+        """
+        Auto Recommend boundary contract.
+        
+        This defines the input needed to queue a background auto-recommendation.
+        Actual execution requires an async queue (e.g. Celery) which is outside
+        the scope of this deterministic engine boundary.
+        """
+        return f"Auto-recommendation queued for buyer {buyer_account_id} based on {triggers}"
+
+    def run(
+        self,
+        brief: StructuredBrief,
+        buyer_account_id: int | None = None,
+        raw_text: str | None = None,
+        event_callback: Optional[Callable[[dict], None]] = None,
+    ) -> PipelineResult:
         """
         Execute the 6-stage recommendation cascade.
+
+        Args:
+            brief: The validated StructuredBrief from Stage 1.
+            buyer_account_id: Optional buyer account for profile loading.
+            raw_text: Raw query text for semantic search.
+            event_callback: Optional callable that receives stage event dicts.
+                            Used by SSE streaming endpoint. Pipeline works without it.
         """
+        def _emit(event: dict) -> None:
+            """Non-blocking event emission — ignores any callback errors."""
+            if event_callback:
+                try:
+                    event_callback(event)
+                except Exception:
+                    pass  # Never let event emission crash the pipeline
         # Generate a request ID internally if this is called directly
         from uuid import uuid4
         request_id = uuid4()
@@ -147,6 +182,19 @@ class RecommendationPipeline:
 
         # Build raw text once
         brief_text = build_brief_text(brief, raw_text)
+
+        _emit({
+            "event": "pipeline_start",
+            "request_id": str(request_id),
+            "brief_summary": {
+                "territory": brief.territory,
+                "platform": brief.platform.value if brief.platform else None,
+                "genres": brief.genres,
+                "language": brief.language,
+                "requested_talent": getattr(brief, "requested_talent", []) or [],
+                "release_year_min": brief.release_year_min,
+            },
+        })
 
         # --- Get all active title IDs ---
         from src.db.models import Title, BitmapVersion
@@ -168,7 +216,12 @@ class RecommendationPipeline:
         # STAGE 1: Rights Intelligence
         # =====================================================================
         t0 = time.perf_counter()
-        rights_svc = RightsIntelligenceService(self._db, result.rights_data_version)
+        from src.config.settings import settings
+        rights_svc = RightsIntelligenceService(
+            self._db,
+            result.rights_data_version,
+            expiry_soon_days=settings.rights_expiry_soon_days,
+        )
         universe = rights_svc.evaluate(brief=brief, all_title_ids=all_ids)
         result.stage1_ms = int((time.perf_counter() - t0) * 1000)
 
@@ -187,6 +240,13 @@ class RecommendationPipeline:
             excluded=len(all_ids) - len(eligible_ids),
             ms=result.stage1_ms,
         )
+        _emit({
+            "event": "stage_complete",
+            "stage": 1,
+            "name": "Rights Intelligence",
+            "duration_ms": result.stage1_ms,
+            "result": {"eligible": len(eligible_ids), "excluded": len(all_ids) - len(eligible_ids)},
+        })
 
         if not eligible_ids:
             logger.warning("No eligible titles after rights filter")
@@ -208,13 +268,15 @@ class RecommendationPipeline:
             embed_brief,
             semantic_search,
             _embedding_model,
+            _embedding_matrix,
+            _title_ids,
         )
 
         semantic_results: list[tuple[int, float]] = []
         exploration_set: set[int] = set()
         _semantic_fallback = False
 
-        if _embedding_model is not None:
+        if _embedding_model is not None and _embedding_matrix is not None and _title_ids:
             try:
                 brief_vec = embed_brief(brief_text)
                 # exploration_fraction=0 for determinism (no randomness in pipeline)
@@ -233,9 +295,11 @@ class RecommendationPipeline:
                 semantic_results = [(tid, 0.5) for tid in eligible_ids]
                 _semantic_fallback = True
         else:
-            # No embedding model — neutral placeholder scores, NOT semantic matches
+            # No embedding model OR no title-embedding matrix loaded —
+            # neutral placeholder scores, NOT semantic matches. Flag as fallback so
+            # the 0.5 placeholders are never labelled as real content relevance.
             logger.warning(
-                "Embedding model not loaded — semantic scores are neutral placeholders, not real similarity"
+                "Embedding model/matrix not loaded — semantic scores are neutral placeholders, not real similarity"
             )
             semantic_results = [(tid, 0.5) for tid in eligible_ids]
             _semantic_fallback = True
@@ -255,6 +319,16 @@ class RecommendationPipeline:
             semantic_fallback=_semantic_fallback,
             ms=result.stage2_ms,
         )
+        _emit({
+            "event": "stage_complete",
+            "stage": 2,
+            "name": "Content Intelligence",
+            "duration_ms": result.stage2_ms,
+            "result": {
+                "candidates": len(semantic_results),
+                "semantic_fallback": _semantic_fallback,
+            },
+        })
 
         # =====================================================================
         # STAGE 3: Demand Intelligence
@@ -263,7 +337,13 @@ class RecommendationPipeline:
 
         safe_territory = brief.territory or "UNKNOWN"
         demand_map = load_demand_features(eligible_ids, safe_territory, self._db)
-        buyer_profile = load_buyer_profile(buyer_account_id, self._db)
+
+        # Seller-controlled buyer history toggle (Iteration 1).
+        # When include_buyer_history=False (default), pipeline runs cold-start
+        # even if buyer_account_id is known — no silent history injection.
+        # When True, buyer profile is loaded for buyer_fit scoring + pivot detection.
+        _use_history = getattr(brief, "include_buyer_history", False) and buyer_account_id is not None
+        buyer_profile = load_buyer_profile(buyer_account_id if _use_history else None, self._db)
 
         result.demand_features = demand_map
         result.buyer_profile = buyer_profile
@@ -276,29 +356,22 @@ class RecommendationPipeline:
             demand_missing=sum(1 for d in demand_map.values() if d.is_missing),
             ms=result.stage3_ms,
         )
+        _emit({
+            "event": "stage_complete",
+            "stage": 3,
+            "name": "Demand Intelligence",
+            "duration_ms": result.stage3_ms,
+            "result": {
+                "demand_found": sum(1 for d in demand_map.values() if not d.is_missing),
+                "demand_missing": sum(1 for d in demand_map.values() if d.is_missing),
+                "buyer_profile": buyer_profile.profile_mode if buyer_profile else "cold_start",
+            },
+        })
 
         # =====================================================================
         # STAGE 4: Score + Rank
         # =====================================================================
         t0 = time.perf_counter()
-
-        # Build legacy BuyerBrief for compatibility with stage4 scoring functions
-        legacy_brief = BuyerBrief(
-            raw_text=brief_text,
-            territory=safe_territory,
-            platform=brief.platform.value if brief.platform else None,
-            budget_max=brief.budget_max,
-            budget_currency=brief.budget_currency,
-            genres=brief.genres or [],
-            language=brief.language,
-            positive_preferences=brief.positive_preferences or [],
-            requested_talent=getattr(brief, "requested_talent", None) or [],
-            talent_match_type=getattr(brief, "talent_match_type", "ALL"),
-            negative_preferences=brief.negative_preferences or [],
-            subtitles_required=getattr(brief, "subtitles_required", None) or [],
-            dubbing_required=getattr(brief, "dubbing_required", None) or [],
-            max_titles=brief.max_titles,
-        )
 
         # Build title_metadata dict for stage4 scoring
         title_metadata = {
@@ -347,6 +420,7 @@ class RecommendationPipeline:
 
             demand = demand_map.get(title_id)
 
+            rights_eval = rights_by_title.get(title_id)
             cand = Candidate(
                 title_id=title_id,
                 title_name=profile.title,
@@ -354,14 +428,30 @@ class RecommendationPipeline:
                 genres=profile.genres,
                 semantic_match=profile.semantic_match,
                 is_exploration=profile.is_exploration,
-                price=profile.price,
-                currency=profile.currency,
+                price=rights_eval.price if rights_eval else profile.price,
+                currency=rights_eval.currency if rights_eval else profile.currency,
                 semantic_fallback=_semantic_fallback,
             )
             rights_ev = rights_by_title.get(title_id)
             if rights_ev:
                 cand.rights_resolution_state = rights_ev.resolution_state.value
                 cand.rights_resolution_reason = rights_ev.resolution_reason or ""
+                # Iteration 2: wire rights timing metadata
+                cand.rights_expiry_date = rights_ev.rights_expiry_date
+                cand.rights_available_from = rights_ev.rights_available_from
+                cand.days_until_expiry = rights_ev.days_until_expiry
+                cand.days_until_available = rights_ev.days_until_available
+                cand.avail_window_start = rights_ev.avail_window_start
+                cand.avail_window_end = rights_ev.avail_window_end
+                cand.rights_timing_status = rights_ev.rights_timing_status or ""
+                cand.rights_display_status = rights_ev.rights_display_status or ""
+                cand.rights_display_detail = rights_ev.rights_display_detail or ""
+                cand.rights_data_type = rights_ev.data_type
+                cand.rights_exclusivity = rights_ev.exclusivity
+                cand.rights_buyer_licensee = rights_ev.buyer_licensee
+                cand.rights_source_id = rights_ev.source_rights_id
+                cand.holdback_days = rights_ev.holdback_days
+                cand.rights_language = rights_ev.rights_language
 
             # Demand Intelligence scoring
             cand.genre_match = score_genre_match(brief.genres, cand.genres)
@@ -406,7 +496,7 @@ class RecommendationPipeline:
                 cand.demand_is_fallback = True
 
             cand.star_power = score_star_power(title_id, title_metadata)
-            cand.asset_readiness = score_asset_readiness(title_id, title_metadata, legacy_brief)
+            cand.asset_readiness = score_asset_readiness(title_id, title_metadata, brief)
 
             # Buyer fit — track fallback (cold-start buyer = no real preference vector)
             cand.buyer_fit = score_buyer_fit(
@@ -417,13 +507,15 @@ class RecommendationPipeline:
             cand.buyer_fit_is_fallback = (buyer_profile_dict is None or not buyer_profile_dict.get("genre_preferences"))
 
             # Budget fit — track fallback (no price = cannot compute real fit)
+            cand.budget_fit_is_fallback = (cand.price is None or cand.currency is None or cand.currency != brief.budget_currency)
             cand.budget_fit = score_budget_fit(
                 price=cand.price,
                 budget_max=brief.budget_max,
+                price_currency=cand.currency,
+                budget_currency=brief.budget_currency,
                 over_budget_decay=self._scoring.over_budget_decay,
                 over_budget_max=self._scoring.over_budget_max,
             )
-            cand.budget_fit_is_fallback = (cand.price is None)
 
             # Brief constraint: apply Hard Constraints Validator
             is_eligible, rejection_reason = validate_hard_constraints(
@@ -453,7 +545,23 @@ class RecommendationPipeline:
             candidates.append(cand)
 
         # Sort by final_score descending
-        candidates.sort(key=lambda c: c.final_score, reverse=True)
+        # Iteration 2: Rights-aware ordering
+        # To ensure expiring titles are surfaced earlier WITHOUT sacrificing overall relevance,
+        # we bucket final_score into broad relevance bands (e.g. 0.1 increments).
+        # Within the same relevance band, rights urgency determines the order.
+        def get_rights_urgency(c: Candidate) -> int:
+            if c.rights_timing_status == RightsTimingStatus.EXPIRING_SOON.value and c.days_until_expiry is not None:
+                return 10000 - c.days_until_expiry
+            return 0
+
+        candidates.sort(
+            key=lambda c: (
+                round(c.final_score, 1),
+                get_rights_urgency(c),
+                c.final_score
+            ),
+            reverse=True
+        )
 
         result.stage4_ms = int((time.perf_counter() - t0) * 1000)
         logger.info(
@@ -462,6 +570,17 @@ class RecommendationPipeline:
             top_score=candidates[0].final_score if candidates else 0,
             ms=result.stage4_ms,
         )
+        _emit({
+            "event": "stage_complete",
+            "stage": 4,
+            "name": "Scoring and Ranking",
+            "duration_ms": result.stage4_ms,
+            "result": {
+                "candidates_scored": len(candidates),
+                "top_score": round(candidates[0].final_score, 3) if candidates else 0,
+                "talent_gate_active": bool(getattr(brief, "requested_talent", [])),
+            },
+        })
 
         # =====================================================================
         # STAGE 5: Slate Construction + Explanations
@@ -481,7 +600,7 @@ class RecommendationPipeline:
 
         slate = build_slate(
             candidates=candidates,
-            brief=legacy_brief,
+            brief=brief,
             slate=slate,
             scoring_config=self._scoring,
             anchor_min_score=0.75,
@@ -503,6 +622,13 @@ class RecommendationPipeline:
 
             if candidate.title_id in selected_ids:
                 candidate.explanations = generate_explanations(
+                    candidate=candidate,
+                    profile=profile,
+                    demand=demand,
+                    brief=brief,
+                    buyer_profile=buyer_profile,
+                )
+                candidate.headline = generate_headline(
                     candidate=candidate,
                     profile=profile,
                     demand=demand,
@@ -534,6 +660,19 @@ class RecommendationPipeline:
             stage4_ms=result.stage4_ms,
             stage5_ms=result.stage5_ms,
         )
+        _emit({
+            "event": "stage_complete",
+            "stage": 5,
+            "name": "Slate Construction and Explainability",
+            "duration_ms": result.stage5_ms,
+            "result": {"slate_size": len(slate.titles)},
+        })
+        _emit({
+            "event": "pipeline_complete",
+            "request_id": str(request_id),
+            "total_ms": result.total_ms,
+            "slate_size": len(slate.titles),
+        })
 
         return result
 
@@ -559,6 +698,8 @@ class RecommendationPipeline:
                 "positive_preferences": brief.positive_preferences or [],
                 "negative_preferences": brief.negative_preferences or [],
                 "language": brief.language,
+                # Full brief JSON stored for follow-up context retrieval
+                "_structured_brief": brief.model_dump(mode="json"),
             },
             rights_bitmap_version=result.rights_data_version,
             scoring_weights_version=result.scoring_weights_version,
@@ -591,6 +732,12 @@ class RecommendationPipeline:
                     "asset_readiness": candidate.asset_readiness,
                     "buyer_fit": candidate.buyer_fit,
                     "budget_fit": candidate.budget_fit,
+                    # Iteration 2: rights timing provenance
+                    "rights_timing_status": candidate.rights_timing_status,
+                    "rights_display_status": candidate.rights_display_status,
+                    "rights_expiry_date": str(candidate.rights_expiry_date) if candidate.rights_expiry_date else None,
+                    "rights_available_from": str(candidate.rights_available_from) if candidate.rights_available_from else None,
+                    "days_until_expiry": candidate.days_until_expiry,
                 },
                 explanation=candidate.explanations,
                 confidence=candidate.confidence,

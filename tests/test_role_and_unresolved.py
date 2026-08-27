@@ -21,18 +21,18 @@ def base_candidate():
             title_name=title_name,
             release_year=2023,
             genres=["Action"],
-            rights_bitmap=b"1",
             semantic_match=0.1,  # Intentional low semantic score to prove it doesn't affect role
             genre_match=0.0,
             language_match=0.0,
+            rights_timing_status="AVAILABLE_NOW",
             demand_velocity=1.0,
             star_power=1.0,
             asset_readiness=1.0,
             buyer_fit=1.0,
             budget_fit=1.0,
             price=100000,
+            final_score=0.9,
             currency="USD",
-            legally_eligible=True,
             talent_eligible=talent_eligible,
             matched_talent=cast_names, # For explicit matching, these populate if matched
             unmatched_talent=[]
@@ -56,12 +56,13 @@ def test_role_classification_explicit_talent_all(base_brief, base_candidate):
     # Stage 5 should drop it entirely
     cand3 = base_candidate("Kalki 2898 AD", cast_names=["Prabhas"], talent_eligible=False)
     
-    from src.engine.types import Slate, BuyerBrief
+    from src.engine.types import Slate
+    from src.engine.brief import StructuredBrief
     from src.engine.stage4_demand_intelligence import ScoringConfig
     
-    buyer_brief = BuyerBrief(**base_brief.model_dump())
-    
-    slate = Slate(buyer_id=None, territory=buyer_brief.territory, platform=buyer_brief.platform)
+    buyer_brief = StructuredBrief(territory="US", platform="SVOD", max_titles=5, raw_text="", requested_talent=["Shah Rukh Khan"], talent_match_type="ALL")
+    from uuid import uuid4
+    slate = Slate(request_id=uuid4(), buyer_account_id=None, profile_mode="cold_start")
     slate = build_slate(
         candidates=[cand1, cand2, cand3],
         brief=buyer_brief,
@@ -89,10 +90,12 @@ def test_role_classification_explicit_talent_and(base_brief, base_candidate):
     # Matches one (should have been rejected by hard gate, so talent_eligible=False)
     cand2 = base_candidate("Pathaan", cast_names=["Shah Rukh Khan"], talent_eligible=False)
     
-    from src.engine.types import Slate, BuyerBrief
+    from src.engine.types import Slate
+    from src.engine.brief import StructuredBrief
     from src.engine.stage4_demand_intelligence import ScoringConfig
-    buyer_brief = BuyerBrief(**base_brief.model_dump())
-    slate = Slate(buyer_id=None, territory=buyer_brief.territory, platform=buyer_brief.platform)
+    buyer_brief = StructuredBrief(territory="US", platform="SVOD", max_titles=5, raw_text="", requested_talent=["Shah Rukh Khan", "Salman Khan"], talent_match_type="ALL")
+    from uuid import uuid4
+    slate = Slate(request_id=uuid4(), buyer_account_id=None, profile_mode="cold_start")
     slate = build_slate(
         candidates=[cand1, cand2],
         brief=buyer_brief,
@@ -120,10 +123,12 @@ def test_role_classification_explicit_talent_any(base_brief, base_candidate):
     cand2.matched_talent = ["Salman Khan"]
     cand2.unmatched_talent = ["Shah Rukh Khan"]
     
-    from src.engine.types import Slate, BuyerBrief
+    from src.engine.types import Slate
+    from src.engine.brief import StructuredBrief
     from src.engine.stage4_demand_intelligence import ScoringConfig
-    buyer_brief = BuyerBrief(**base_brief.model_dump())
-    slate = Slate(buyer_id=None, territory=buyer_brief.territory, platform=buyer_brief.platform)
+    buyer_brief = StructuredBrief(territory="US", platform="SVOD", max_titles=5, raw_text="", requested_talent=["Shah Rukh Khan", "Salman Khan"], talent_match_type="ANY")
+    from uuid import uuid4
+    slate = Slate(request_id=uuid4(), buyer_account_id=None, profile_mode="cold_start")
     slate = build_slate(
         candidates=[cand1, cand2],
         brief=buyer_brief,
@@ -153,25 +158,14 @@ def test_unresolved_diagnostics_optional_fields_missing():
         "confidence": 0.95
     }
     
-    extractor = BuyerIntelligenceExtractor(provider="ollama")
-    from src.engine.brief import BriefProvenance
+    from src.engine.buyer_intelligence import _validate_extraction
     
-    # Call the internal protected method to test json extraction
-    result = extractor._build_result(
-        raw=raw_llm_json,
-        mode="llm",
-        confidence=0.95,
-        confidence_scores={},
-        start_time=0,
-        prov_kwargs={"field_sources":{}},
-        model="qwen2.5:14b",
-        raw_text="",
-        conversation_id=None
-    )
+    # Call the internal validation method directly to test the new schema logic
+    brief, errors, unresolved, opt_missing, prov = _validate_extraction(raw_llm_json)
     
-    assert result.is_valid is True
+    assert len(errors) == 0
     # Unresolved should NOT be inflated by missing optional dimensions
-    assert len(result.unresolved_requirements) == 0
+    assert len(unresolved) == 0
     # The new optional_fields_missing list should capture them
-    assert len(result.optional_fields_missing) == 7
-    assert "territory" in result.optional_fields_missing
+    assert len(opt_missing) == 7
+    assert "territory" in opt_missing

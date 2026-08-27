@@ -19,7 +19,8 @@ from __future__ import annotations
 
 import structlog
 
-from src.engine.types import BuyerBrief, Candidate, Slate
+from src.engine.types import Candidate, Slate
+from src.engine.brief import StructuredBrief
 from src.engine.stage4_demand_intelligence import ScoringConfig
 
 logger = structlog.get_logger()
@@ -27,7 +28,7 @@ logger = structlog.get_logger()
 
 def build_slate(
     candidates: list[Candidate],
-    brief: BuyerBrief,
+    brief: StructuredBrief,
     slate: Slate,
     scoring_config: ScoringConfig,
     title_embeddings: dict[int, list[float]] | None = None,
@@ -36,15 +37,20 @@ def build_slate(
     max_same_genre: float = 0.50,
     max_similarity: float = 0.95,
 ) -> Slate:
-    """Greedy slate builder.
+    """Slate builder with strategic bundle support.
 
-    Selects titles in order of final_score while enforcing:
-    - Genre diversity constraint
-    - Slate role assignment
+    When brief.bundle_intent=True:
+      - Uses bundle_optimizer.select_bundle_strategic() with value function
+      - Selection considers commercial value, efficiency, diversity
+      - Can prefer lower final_score candidates if they improve bundle composition
+
+    When brief.bundle_intent=False:
+      - Falls back to greedy top-N by final_score (preserves existing behavior)
+      - Genre diversity and talent gates still apply
 
     Args:
         candidates: Scored and sorted candidates from Stage 4
-        brief: The buyer brief (for constraints)
+        brief: The buyer brief (for constraints, bundle_intent)
         slate: Slate object to populate
         scoring_config: The active scoring configuration containing threshold parameters
         title_embeddings: Dict mapping title_id to embedding vector for deduplication
@@ -56,10 +62,9 @@ def build_slate(
     Returns:
         Populated Slate object with roles assigned.
     """
+    from src.engine.bundle_optimizer import build_bundle_with_value_function
+
     max_titles = brief.max_titles
-    selected: list[Candidate] = []
-    genre_count: dict[str, int] = {}
-    seen_title_ids: set[int] = set()
 
     # Filter to candidates with non-zero scores
     eligible = [c for c in candidates if c.final_score > 0]
@@ -72,45 +77,50 @@ def build_slate(
         slate.talent_nonmatching_candidates = len(eligible) - len(talent_eligible)
         eligible = talent_eligible
 
-    for candidate in eligible:
-        if len(selected) >= max_titles:
-            break
+    # Global Deduplication by title_id
+    unique_eligible = []
+    seen = set()
+    for c in eligible:
+        if c.title_id not in seen:
+            seen.add(c.title_id)
+            unique_eligible.append(c)
+    eligible = unique_eligible
 
-        if candidate.title_id in seen_title_ids:
-            continue
-        
-        # Genre diversity check
-        primary_genre = candidate.genres[0] if candidate.genres else "unknown"
-        current_genre_count = genre_count.get(primary_genre, 0)
-        max_allowed = max(1, int(max_titles * max_same_genre))
-
-        if current_genre_count >= max_allowed:
-            continue  # Skip — genre is over-represented
-
-        # Near-duplicate check (if embeddings provided)
-        if title_embeddings and candidate.title_id in title_embeddings:
-            cand_emb = title_embeddings[candidate.title_id]
+    # Near-duplicate filtering (if embeddings provided)
+    if title_embeddings:
+        filtered = []
+        for candidate in eligible:
+            cand_emb = title_embeddings.get(candidate.title_id)
             is_duplicate = False
-            for sel_cand in selected:
-                sel_emb = title_embeddings.get(sel_cand.title_id)
-                if sel_emb and cand_emb:
-                    import numpy as np
-                    # Cosine similarity
-                    v1 = np.array(cand_emb, dtype=np.float32)
-                    v2 = np.array(sel_emb, dtype=np.float32)
-                    v1_norm = np.linalg.norm(v1)
-                    v2_norm = np.linalg.norm(v2)
-                    if v1_norm > 0 and v2_norm > 0:
-                        sim = np.dot(v1, v2) / (v1_norm * v2_norm)
-                        if sim > max_similarity:
-                            is_duplicate = True
-                            break
-            if is_duplicate:
-                continue
+            if cand_emb:
+                for sel_cand in filtered:
+                    sel_emb = title_embeddings.get(sel_cand.title_id)
+                    if sel_emb:
+                        import numpy as np
+                        v1 = np.array(cand_emb, dtype=np.float32)
+                        v2 = np.array(sel_emb, dtype=np.float32)
+                        v1_norm = np.linalg.norm(v1)
+                        v2_norm = np.linalg.norm(v2)
+                        if v1_norm > 0 and v2_norm > 0:
+                            sim = np.dot(v1, v2) / (v1_norm * v2_norm)
+                            if sim > max_similarity:
+                                is_duplicate = True
+                                break
+            if not is_duplicate:
+                filtered.append(candidate)
+        eligible = filtered
 
-        selected.append(candidate)
-        genre_count[primary_genre] = current_genre_count + 1
-        seen_title_ids.add(candidate.title_id)
+    # Bundle selection: strategic value function or greedy fallback
+    bundle_intent = getattr(brief, "bundle_intent", False)
+    selected, bundle_metadata = build_bundle_with_value_function(
+        candidates=eligible,
+        brief=brief,
+        max_titles=max_titles,
+        bundle_intent=bundle_intent,
+    )
+
+    slate.bundle_selection_mode = bundle_metadata.get("selection_mode", "unknown")
+    slate.bundle_value_weights = bundle_metadata.get("value_weights")
 
     # Assign slate roles based on configuration thresholds
     SEMANTIC_DIRECT = scoring_config.semantic_direct_match
@@ -169,6 +179,25 @@ def build_slate(
         slate.fallback_warning = "Requested talent universe is limited. Only showing titles that strictly match."
     elif not has_direct_match and selected:
         slate.fallback_warning = "No direct matches found. Showing closest legally eligible alternatives."
+
+    from src.engine.types import Bundle
+
+    # Construct Bundle logic
+    bundle_name = "Recommended Bundle"
+    if not selected:
+        bundle_rationale = "No eligible titles found."
+    elif has_talent_req:
+        bundle_rationale = f"A curated bundle of {len(selected)} titles featuring requested talent, available in {brief.territory}."
+    elif has_direct_match:
+        bundle_rationale = f"A cohesive bundle of {len(selected)} strong-matching titles available in {brief.territory}."
+    else:
+        bundle_rationale = f"A bundle of {len(selected)} eligible titles available in {brief.territory}."
+
+    slate.bundle = Bundle(
+        bundle_name=bundle_name,
+        rationale=bundle_rationale,
+        titles=selected
+    )
 
     slate.titles = selected
     logger.debug(

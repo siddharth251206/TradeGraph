@@ -190,6 +190,13 @@ def build_brief_text(brief, raw_text: str | None = None) -> str:
     """
     Construct a rich natural-language query string from a StructuredBrief
     for embedding. Incorporates genres, preferences, and territory context.
+
+    Iteration 1 additions:
+      - semantic_intent: thematic/counterfactual meaning that shouldn't be
+        taxonomized into genres (e.g. "patriotic feel without patriotic genre").
+        Appended directly so the embedding captures the intended vibe.
+      - similarity_titles: reference titles used as content anchors
+        (e.g. "something like Pathaan"). Appended as "similar to X" phrases.
     """
     parts: list[str] = []
 
@@ -201,6 +208,15 @@ def build_brief_text(brief, raw_text: str | None = None) -> str:
 
     if hasattr(brief, "content_preferences") and brief.content_preferences:
         parts.append(brief.content_preferences)
+
+    # Iteration 1: semantic intent — thematic/counterfactual meaning
+    if hasattr(brief, "semantic_intent") and brief.semantic_intent:
+        parts.append(brief.semantic_intent)
+
+    # Iteration 1: similarity/reference titles → enrich embedding query
+    if hasattr(brief, "similarity_titles") and brief.similarity_titles:
+        similarity_phrase = "similar to " + ", ".join(brief.similarity_titles)
+        parts.append(similarity_phrase)
 
     if hasattr(brief, "positive_preferences") and brief.positive_preferences:
         parts.extend(brief.positive_preferences)

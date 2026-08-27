@@ -108,22 +108,12 @@ def get_scoring_config() -> ScoringConfig:
         try:
             _scoring_config = ScoringConfig()
         except Exception as exc:
-            logger.warning("Could not load scoring_weights.yaml, using defaults", error=str(exc))
-            _scoring_config = ScoringConfig.__new__(ScoringConfig)
-            _scoring_config.version = "default"
-            _scoring_config.weights = {
-                "semantic_match": 0.15,
-                "genre_match": 0.10,
-                "language_match": 0.05,
-                "demand_velocity": 0.25,
-                "star_power": 0.15,
-                "asset_readiness": 0.10,
-                "buyer_fit": 0.10,
-                "budget_fit": 0.10,
-            }
-            _scoring_config.min_semantic_score = 0.20
-            _scoring_config.over_budget_decay = 0.5
-            _scoring_config.over_budget_max = 1.5
+            logger.warning("Could not load scoring_weights.yaml, using built-in defaults", error=str(exc))
+            # Build from ScoringConfig's own defaults so the fallback can never drift
+            # from the canonical schema: every weight key (incl. talent_match) and every
+            # slate-role attribute is present, so compute_final_score / build_slate cannot
+            # raise KeyError/AttributeError on this path.
+            _scoring_config = ScoringConfig(yaml_path=None)
     return _scoring_config
 
 
@@ -181,6 +171,8 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
         extraction_result = extractor.extract(
             transcript=request.brief_text,
             buyer_account_id=request.buyer_account_id,
+            escalation_enabled=settings.llm_escalation_enabled,
+            confidence_threshold=settings.llm_fallback_threshold,
         )
         if extraction_result.unresolved_requirements:
             unresolved_requirements = [
@@ -214,6 +206,9 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
     # -------------------------------------------------------------------------
     # Merge explicit request fields on top of extraction (explicit wins)
     # -------------------------------------------------------------------------
+    if request.include_buyer_history is not None:
+        brief.include_buyer_history = request.include_buyer_history
+        brief.provenance.include_buyer_history = BriefFieldSource.EXPLICIT
     if request.territory:
         brief.territory = request.territory.upper()
         brief.provenance.territory = BriefFieldSource.EXPLICIT
@@ -262,6 +257,53 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
         brief.max_titles = request.max_titles
 
     # -------------------------------------------------------------------------
+    # Follow-up Context: If previous_request_id is set, merge with previous brief
+    # -------------------------------------------------------------------------
+    follow_up_merge_mode: str | None = None
+    if request.previous_request_id and request.brief_text:
+        try:
+            from src.db.models import RecommendationRequest as ReqModel
+            from src.engine.follow_up import merge_follow_up
+            prev_req = db.query(ReqModel).filter(
+                ReqModel.id == request.previous_request_id
+            ).first()
+
+            if prev_req and prev_req.request_metadata:
+                prev_brief_dict = prev_req.request_metadata.get("_structured_brief")
+                if prev_brief_dict:
+                    prev_brief = StructuredBrief.model_validate(prev_brief_dict)
+                    merged_brief, merge_mode = merge_follow_up(
+                        previous_brief=prev_brief,
+                        follow_up_text=request.brief_text,
+                        ollama_base_url=settings.llm_base_url,
+                        ollama_model=settings.llm_model,
+                        timeout=settings.buyer_intelligence_timeout_seconds,
+                    )
+                    brief = merged_brief
+                    follow_up_merge_mode = merge_mode
+                    logger.info(
+                        "Follow-up context applied",
+                        previous_request_id=str(request.previous_request_id),
+                        merge_mode=merge_mode,
+                    )
+                else:
+                    logger.warning(
+                        "Previous request found but has no structured brief stored",
+                        previous_request_id=str(request.previous_request_id),
+                    )
+            else:
+                logger.warning(
+                    "Previous request not found for follow-up",
+                    previous_request_id=str(request.previous_request_id),
+                )
+        except Exception as exc:
+            logger.warning(
+                "Follow-up context retrieval failed (non-fatal)",
+                error=str(exc),
+                previous_request_id=str(request.previous_request_id),
+            )
+
+    # -------------------------------------------------------------------------
     # Note: Territory and Platform are now optional to allow pure discovery.
     # If missing, Rights Intelligence will default all titles to UNVERIFIED_DISCOVERY.
     # -------------------------------------------------------------------------
@@ -273,7 +315,7 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
     pipeline = RecommendationPipeline(db_session=db, scoring_config=scoring_config)
 
     try:
-        result = pipeline.run(brief=brief, buyer_account_id=request.buyer_account_id, raw_text=request.brief_text)
+        result = pipeline.recommend_now(brief=brief, buyer_account_id=request.buyer_account_id, raw_text=request.brief_text)
     except Exception as exc:
         logger.error("Pipeline error", error=str(exc), exc_info=True)
         raise HTTPException(status_code=500, detail=f"Pipeline error: {exc}")
@@ -318,6 +360,7 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
                 budget_fit=round(candidate.budget_fit, 4),
             ),
             explanations=candidate.explanations,
+            headline=candidate.headline or None,
             price=candidate.price,
             currency=candidate.currency,
             confidence=round(candidate.confidence or 0.0, 3),
@@ -345,9 +388,10 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
             )
 
     buyer_summary = BuyerAccountSummary(
-        id=result.buyer_profile.account_id if result.buyer_profile else None,
+        id=request.buyer_account_id if result.buyer_profile else None,
         name=result.buyer_profile.account_name if result.buyer_profile else None,
         profile_mode=result.profile_mode,
+        history_used=request.include_buyer_history
     )
 
     metadata = RecommendationMetadata(
@@ -375,6 +419,9 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
         metadata.extraction_model = extraction_result.extraction_model
         metadata.raw_llm_output = extraction_result.raw_llm_output
         metadata.optional_fields_missing = extraction_result.optional_fields_missing
+        metadata.llm_attempted = extraction_result.llm_attempted
+        metadata.escalation_reason = extraction_result.escalation_reason
+        metadata.llm_fallback_reason = extraction_result.llm_fallback_reason
         if brief:
             metadata.extracted_brief_json = brief.model_dump()
             metadata.talent_match_type = getattr(brief, "talent_match_type", None)
@@ -384,11 +431,40 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
         metadata.talent_nonmatching_candidates = result.slate.talent_nonmatching_candidates
 
 
+    from src.api.schemas.recommend import BundleResponse
+    bundle_resp = None
+    if result.slate.bundle:
+        bundle_resp = BundleResponse(
+            rationale=result.slate.bundle.rationale,
+            titles=slate_items
+        )
+
     return RecommendResponse(
         request_id=result.request_id,
         buyer_account=buyer_summary,
+        bundle=bundle_resp,
         slate=slate_items,
         metadata=metadata,
         slate_empty_reason=slate_empty_reason,
         slate_fallback_warning=result.slate.fallback_warning,
+    )
+
+
+from src.api.schemas.recommend import AutoRecommendRequest, AutoRecommendResponse
+
+@router.post("/auto", response_model=AutoRecommendResponse)
+def auto_recommend_endpoint(
+    request: AutoRecommendRequest,
+    db: Session = Depends(get_db),
+):
+    """Schedule a background auto-recommendation."""
+    # The requirement is that Auto Recommend MUST use a background queue/scheduler.
+    # Since this project does not currently have Celery/Redis or equivalent infrastructure configured,
+    # we MUST NOT fake async behavior by running it synchronously.
+    
+    return AutoRecommendResponse(
+        buyer_account_id=request.buyer_account_id,
+        status="not_configured: Background scheduling infrastructure is not available.",
+        processed_count=0,
+        queued_count=0
     )

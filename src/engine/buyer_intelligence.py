@@ -3,23 +3,31 @@ Stage 1 — Buyer Intelligence: Transcript → Validated StructuredBrief.
 
 This module is the gateway of the entire recommendation pipeline.
 
-FLOW:
+ITERATION 1 ARCHITECTURE (LLM-FIRST):
   Raw Transcript Text
-      → Extraction     (LLM if key available, else rule-based)
-      → Validation     (Pydantic StructuredBrief — deterministic)
+      → LLM extraction  (primary semantic interpreter for all transcripts)
+      → JSON parsing
+      → _validate_extraction()  (Pydantic validation + normalization — always runs)
       → BriefExtractionResult (validated brief + provenance + unresolved)
 
-GUARANTEES:
+  If LLM is unavailable or fails:
+      → _extract_rule_based()  (emergency offline fallback — never the primary)
+      → _validate_extraction()
+      → BriefExtractionResult  (with llm_attempted=True, llm_fallback_reason set)
+
+LEGACY HYBRID MODE (llm_first_extraction=False in settings):
+  1. Always run rule-based extraction first (~1ms, always available).
+  2. Check if LLM escalation is needed via _needs_llm_escalation().
+  3. If escalation is needed AND LLM is configured → call LLM.
+  4. If LLM fails → fall back to rule-based gracefully.
+
+GUARANTEES (both modes):
   1. Raw LLM output NEVER enters the recommendation pipeline directly.
   2. Every field is either validated, marked unresolved, or absent.
   3. Current buyer intent ALWAYS overrides historical profile suggestions.
   4. If extraction fails entirely, we raise — do not silently return a bad brief.
-  5. Extraction mode (LLM vs rule-based) is recorded for audit.
-
-EXTRACTION MODES:
-  - LLM mode: Uses Gemini (requires GEMINI_API_KEY in environment).
-  - Rule-based mode: Uses regex + keyword patterns. Always available offline.
-    Sufficient for structured-form input; degrades for freeform conversation.
+  5. Extraction mode (LLM vs rule-based), provider, model, and fallback reason
+     are ALL recorded accurately. Never claim LLM if rule-based was used.
 
 Stage 1 does NOT modify any downstream stage (2–6).
 """
@@ -40,9 +48,11 @@ import structlog
 from src.engine.brief import (
     BriefFieldSource,
     BriefProvenance,
+    BudgetConstraintType,
     ExclusivityType,
     RightsType,
     StructuredBrief,
+    UrgencyType,
 )
 
 logger = structlog.get_logger()
@@ -53,9 +63,10 @@ logger = structlog.get_logger()
 # ---------------------------------------------------------------------------
 
 class ExtractionMode(str, Enum):
-    LLM = "llm"
-    RULE_BASED = "rule_based"
-    MANUAL = "manual"      # Seller filled in directly (no extraction needed)
+    LLM = "llm"                    # LLM called and succeeded (primary path)
+    RULE_BASED = "rule_based"      # Rule-based only — LLM not configured or failed
+    RULE_BASED_FALLBACK = "rule_based_fallback"  # LLM attempted but failed; rule-based used as fallback
+    MANUAL = "manual"              # Seller filled in directly (no extraction needed)
 
 
 @dataclass
@@ -84,7 +95,7 @@ class BriefExtractionResult:
 
     # Audit & explainability
     extraction_mode: ExtractionMode
-    extraction_model: Optional[str]       # e.g. "gemini-1.5-flash"
+    extraction_model: Optional[str]       # e.g. "gemini-1.5-flash", "llama3.1"
     raw_transcript: str
     raw_llm_output: Optional[str]         # Stored for audit, never re-used
     extracted_at: datetime
@@ -93,6 +104,9 @@ class BriefExtractionResult:
     # Confidence
     overall_confidence: float             # 0.0 – 1.0
     field_confidence: dict[str, float]    # Per-field confidence scores
+
+    # Provider (optional — None for rule-based path; must come after all required fields)
+    extraction_provider: Optional[str] = None  # e.g. "gemini", "ollama"
 
     # Unresolved / ambiguous
     unresolved_requirements: list[UnresolvedRequirement] = field(default_factory=list)
@@ -103,13 +117,22 @@ class BriefExtractionResult:
     is_pivot_brief: bool = False
     pivot_reason: Optional[str] = None
 
+    # Truthfulness diagnostics — always accurate
+    llm_attempted: bool = False          # True if LLM was called (even if it failed)
+    escalation_reason: Optional[str] = None  # Why LLM was triggered (legacy hybrid mode)
+    llm_fallback_reason: Optional[str] = None  # If LLM failed, why we fell back to rule-based
+
     @property
     def is_valid(self) -> bool:
         return self.structured_brief is not None and len(self.validation_errors) == 0
 
 
 # ---------------------------------------------------------------------------
-# Rule-based extractor (always available, no API key required)
+# Rule-based extractor (EMERGENCY FALLBACK ONLY)
+# ---------------------------------------------------------------------------
+# This extractor is kept for offline/emergency use when no LLM is available.
+# It MUST NOT be the primary semantic interpreter for conversational transcripts.
+# It remains the correct tool for highly structured, short input (form-style).
 # ---------------------------------------------------------------------------
 
 # Territory patterns: ISO codes and common names
@@ -199,10 +222,13 @@ _NEGATIVE_PATTERNS = re.compile(
 
 def _extract_rule_based(transcript: str) -> dict:
     """
-    Extract fields from transcript using regex/keyword patterns.
+    EMERGENCY FALLBACK ONLY — Extract fields from transcript using regex/keyword patterns.
 
     Returns a dict with extracted values and per-field confidence scores.
     Lower confidence than LLM for ambiguous natural language.
+
+    This function is called ONLY when the LLM is unavailable or has failed.
+    Do NOT use this as the primary semantic interpreter for conversational transcripts.
     """
     text = transcript.strip()
     text_lower = text.lower()
@@ -308,7 +334,6 @@ def _extract_rule_based(transcript: str) -> dict:
 
     # Content preferences — collect meaningful phrases.
     # IMPORTANT: content_preferences must NEVER be None — it feeds semantic search.
-    # If structured signals exist, use them. If not, use the raw transcript.
     content_prefs_parts = []
     if found_genres:
         content_prefs_parts.append(" ".join(found_genres).lower())
@@ -325,36 +350,86 @@ def _extract_rule_based(transcript: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# LLM-based extractor (Gemini)
+# LLM extraction prompt (Iteration 1 — redesigned for buyer/seller transcripts)
 # ---------------------------------------------------------------------------
 
-_EXTRACTION_PROMPT = """You are a Buyer Intelligence system for a B2B content licensing company.
+# Reference date injected at call time so the LLM can compute relative temporal
+# expressions ("last 3 years", "next quarter") correctly.
+_EXTRACTION_PROMPT = """\
+You are a Buyer Intelligence system for a B2B content licensing company.
 
-Extract structured information from the sales conversation transcript below.
+Your task: extract structured commercial intent from the buyer-seller conversation transcript below.
 
-Return ONLY a valid JSON object with these keys (omit any key that is not mentioned or inferable):
+SPEAKER ROLES:
+- Lines starting with "Seller:" or "S:" are the seller (sales rep). They may suggest titles, ask questions, or offer recommendations.
+- Lines starting with "Buyer:" or "B:" are the buyer (client). Their explicit statements define requirements.
+- Unlabeled text is treated as buyer intent.
+
+CRITICAL RULES:
+1. DO NOT summarize the conversation.
+2. DO NOT recommend, rank, or select any titles.
+3. DO NOT invent information not present in the conversation.
+4. DO NOT infer territory, platform, budget, or language unless explicitly stated or clearly implied.
+5. The most recent explicit buyer statement WINS. If a buyer changes their mind, use only the latest statement.
+   Example: Buyer says "Action movies", then later "Actually, forget action — comedy instead."
+   Output: genres = ["Comedy"], NOT ["Action", "Comedy"]
+6. Seller suggestions are NOT buyer requirements unless the buyer explicitly accepts them.
+   Example: Seller says "What about Pathaan?" + Buyer says "Yes, something like that."
+   → similarity_titles = ["Pathaan"]
+   Example: Seller says "How about horror?" + Buyer says "No, definitely not."
+   → negative_preferences includes "horror"
+7. "Not necessarily X" is NOT the same as "No X". Only add to negative_preferences when buyer clearly rejects something.
+8. Preserve semantic/thematic intent in semantic_intent or content_preferences — do NOT force it into genres taxonomy.
+   Bad: "Something patriotic" → genres = ["Patriotic"]
+   Good: "Something patriotic" → semantic_intent = "patriotic feel or theme"
+   Exception: "I want action movies" → genres = ["Action"] is correct because buyer explicitly named the genre category.
+9. Budget: extract numeric value AND currency separately. "₹100 Cr" = budget_max=1000000000, budget_currency="INR" (1 Cr = 10,000,000 INR). "around" / "approximately" → budget_type = soft_budget_target. "max" / "not more than" → hard_budget_cap.
+10. Temporal: Reference date is {current_date}. Compute exact years from relative expressions.
+    "last 3 years" → release_year_min = {current_year_minus_3}
+    "after 2021" → release_year_min = 2021
+    "available immediately" → urgency = "immediate"
+    "available from September" → rights_start = "{current_year}-09-01" (use {current_year} if no year given)
+11. Talent: "Shah Rukh Khan and Salman Khan" → ALL. "Shah Rukh Khan or Salman Khan" → ANY. "Either/or" → ANY. "Both/and" → ALL. If ambiguous preference ("preferably Shah Rukh Khan"), use unresolved_notes.
+12. If a requirement is genuinely ambiguous or contradictory and unresolved by the conversation, add it to unresolved_notes — do NOT guess.
+13. Omitted optional fields are NOT unresolved. Only add to unresolved if the conversation raised it but didn't resolve it.
+
+Today's date: {current_date}
+
+Return ONLY a valid JSON object with these keys (omit any key not found or inferable from the conversation):
 
 {{
-  "territory": "ISO 3166-1 alpha-2 country code (e.g. AE, IN, GB, US). Note: for exclusions like 'India but not UAE', extract 'IN' here and map the exclusion to negative_preferences",
-  "platform": "One of: SVOD, AVOD, LINEAR, PAY_TV, THEATRICAL, FAST, ALL",
-  "genres": ["list", "of", "explicit", "genres"],
-  "language": "Primary language (e.g. Hindi, Arabic, English)",
+  "territory": "ISO 3166-1 alpha-2 code (e.g. AE, IN, GB, US, NG). null if not stated.",
+  "platform": "One of: SVOD, AVOD, LINEAR, PAY_TV, THEATRICAL, FAST, ALL. null if not stated.",
+  "channel_name": "Specific channel name if mentioned (e.g. 'MBC4', 'OSN'). null otherwise.",
+  "language": "Primary audio language if stated (e.g. 'Hindi', 'Arabic'). null if not stated.",
+  "subtitles_required": ["list of subtitle language names if explicitly required. null or omit otherwise."],
+  "dubbing_required": ["list of dubbing language names if explicitly required. null or omit otherwise."],
+  "genres": ["Explicit genre categories the buyer named. Only when buyer uses genre labels like 'action', 'comedy', 'drama'. Empty list if not mentioned."],
+  "semantic_intent": "Thematic, emotional, or stylistic intent that should NOT be forced into genre taxonomy. Use for: counterfactuals (patriotic feel without the patriotic genre), similarity intent (something like Pathaan), vibe descriptions (family-friendly blockbuster energy). null if not applicable.",
+  "content_preferences": "Free-text summary of buyer content preferences for semantic search. Include genre context, thematic descriptions, audience context. This is the primary semantic search input — make it rich. null if nothing meaningful to say.",
+  "similarity_titles": ["Reference titles the buyer used as similarity anchors (e.g. 'something like Pathaan', 'in the style of RRR'). Include only titles buyer referenced for similarity intent."],
+  "positive_preferences": ["Specific positive themes, attributes, or preferences explicitly stated by buyer."],
+  "requested_talent": ["Actors or directors the buyer explicitly requested. Full names as stated."],
+  "talent_match_type": "ALL if buyer requires all named talent (both/and), ANY if any of them is fine (either/or). Default: ALL",
+  "negative_preferences": ["Explicit exclusions or rejections stated by buyer. Only include when buyer clearly rejects something."],
+  "audience_description": "Target audience description if buyer stated one (e.g. 'family audience', '18-35 urban demographic').",
+  "buyer_name": "Buyer company or person name if mentioned.",
   "budget_max": 500000.0,
-  "budget_currency": "USD",
-  "rights_start": "YYYY-MM-DD or null",
-  "rights_end": "YYYY-MM-DD or null",
-  "exclusivity": "Exclusive or Non-Exclusive or null",
-  "content_preferences": "Free text describing what the buyer wants (crucial for semantic search). Map counterfactuals (e.g., 'feels patriotic without being patriotic') and similarity intent (e.g., 'similar to Pathaan') here to avoid hard taxonomy filtering.",
-  "positive_preferences": ["specific", "actors", "directors", "themes", "requested"],
-  "requested_talent": ["actors", "directors", "explicitly", "requested"],
-  "talent_match_type": "ALL or ANY (if multiple actors are requested, is it an AND requirement or an OR requirement? default to ALL)",
-  "negative_preferences": ["things", "buyer", "does", "not", "want", "or exclusions like 'not licensed in UAE'"],
-  "audience_description": "Target audience description",
-  "buyer_name": "Buyer company or person name",
-  "title_requirements": "Specific title constraints like 'only A-certified'. Note: temporal constraints go into release_year_min/max.",
-  "release_year_min": "Integer (e.g. 2018) if requested 'after 2018' or 'last 10 years'. Calculate from current year 2026. Or null",
-  "release_year_max": "Integer (e.g. 2022) if requested 'before 2022'. Or null",
+  "budget_currency": "ISO 4217 currency code (USD, INR, AED, GBP, etc.)",
+  "budget_type": "hard_budget_cap OR soft_budget_target OR unknown",
+  "rights_start": "YYYY-MM-DD if buyer stated when rights should start. null otherwise.",
+  "rights_end": "YYYY-MM-DD if buyer stated when rights should end. null otherwise.",
+  "exclusivity": "Exclusive OR Non-Exclusive. null if not stated.",
+  "sublicensing_required": true,
+  "release_year_min": 2021,
+  "release_year_max": null,
   "max_titles": 10,
+  "title_requirements": "Specific title constraints not captured elsewhere (e.g. 'only A/U certified', 'minimum 2 hours runtime').",
+  "urgency": "immediate OR near_term OR flexible OR unspecified. Extract from: 'need it immediately' → immediate, 'within a month' → near_term, 'no rush' → flexible. null/omit if not mentioned.",
+  "rights_expiry_interest": true,
+  "future_availability_ok": true,
+  "bundle_intent": true,
+  "bundle_size_preference": 5,
   "provenance": {{
     "territory": "explicit|inferred|unknown",
     "platform": "explicit|inferred|unknown",
@@ -368,23 +443,19 @@ Return ONLY a valid JSON object with these keys (omit any key that is not mentio
     "exclusivity": "explicit|inferred|unknown",
     "buyer_name": "explicit|inferred|unknown",
     "release_year_min": "explicit|inferred|unknown",
-    "release_year_max": "explicit|inferred|unknown"
+    "release_year_max": "explicit|inferred|unknown",
+    "similarity_titles": "explicit|inferred|unknown",
+    "urgency": "explicit|inferred|unknown",
+    "semantic_intent": "explicit|inferred|unknown",
+    "bundle_intent": "explicit|inferred|unknown",
+    "rights_expiry_interest": "explicit|inferred|unknown"
   }},
   "unresolved": [
-    {{"field": "field_name", "raw_text": "what was said", "reason": "Why the user's intent for this field is contradictory, confusing, or ambiguous. DO NOT list fields here just because they were omitted. Omitted optional fields (like territory, platform, budget, language, genres, etc.) are NOT unresolved."}}
+    {{"field": "field_name", "raw_text": "what was said", "reason": "Why this is unresolved — contradiction, ambiguity, or conflicting buyer statements."}}
   ],
-  "optional_fields_missing": ["territory", "platform", "language", "budget", "genres", "release_year_min", "release_year_max", "exclusivity"], // List only the fields from this subset that were completely absent from the query.
+  "optional_fields_missing": ["territory", "platform", "language", "budget", "genres"],
   "confidence": 0.0
 }}
-
-RULES:
-- territory MUST be a valid ISO alpha-2 code, or null if not explicitly mentioned.
-- platform MUST be one of the listed values. If no platform is mentioned, set it to null. Do NOT default to "ALL".
-- Do NOT invent values not supported by the transcript.
-- If something is ambiguous, add it to unresolved instead.
-- Do NOT convert counterfactual/similarity/theme descriptions into strict 'genres'. Use 'content_preferences' for semantic nuance.
-- confidence: overall extraction confidence 0.0-1.0.
-- provenance: mark each field as explicit (directly stated), inferred (logically derived), or unknown.
 
 TRANSCRIPT:
 {transcript}
@@ -410,7 +481,7 @@ def _extract_with_llm(transcript: str, api_key: str, model: str, timeout: int) -
     genai.configure(api_key=api_key)
     model_client = genai.GenerativeModel(model)
 
-    prompt = _EXTRACTION_PROMPT.format(transcript=transcript)
+    prompt = _build_prompt(transcript)
     response = model_client.generate_content(
         prompt,
         generation_config=genai.types.GenerationConfig(
@@ -421,10 +492,7 @@ def _extract_with_llm(transcript: str, api_key: str, model: str, timeout: int) -
     )
 
     raw_text = response.text.strip()
-    # Strip markdown code fences if present
-    if raw_text.startswith("```"):
-        raw_text = re.sub(r"^```[a-zA-Z]*\n?", "", raw_text)
-        raw_text = re.sub(r"\n?```$", "", raw_text)
+    raw_text = _strip_code_fences(raw_text)
 
     try:
         parsed = json.loads(raw_text)
@@ -444,13 +512,12 @@ def _extract_with_ollama(transcript: str, base_url: str, model: str, timeout: in
     """
     import requests
 
-    prompt = _EXTRACTION_PROMPT.format(transcript=transcript)
+    prompt = _build_prompt(transcript)
     url = f"{base_url.rstrip('/')}/api/generate"
 
     payload = {
         "model": model,
         "prompt": prompt,
-        "format": "json",
         "stream": False,
         "options": {
             "temperature": 0.0,
@@ -466,6 +533,8 @@ def _extract_with_ollama(transcript: str, base_url: str, model: str, timeout: in
     except Exception as exc:
         raise RuntimeError(f"Ollama API call failed: {exc}")
 
+    raw_text = _strip_code_fences(raw_text)
+
     try:
         parsed = json.loads(raw_text)
     except json.JSONDecodeError as exc:
@@ -475,21 +544,47 @@ def _extract_with_ollama(transcript: str, base_url: str, model: str, timeout: in
     return parsed
 
 
+def _build_prompt(transcript: str) -> str:
+    """Build the extraction prompt with the current date injected."""
+    today = date.today()
+    current_date = today.isoformat()
+    current_year = today.year
+    current_year_minus_3 = current_year - 3
+    return _EXTRACTION_PROMPT.format(
+        transcript=transcript,
+        current_date=current_date,
+        current_year=current_year,
+        current_year_minus_3=current_year_minus_3,
+    )
+
+
+def _strip_code_fences(text: str) -> str:
+    """Strip markdown code fences from LLM output."""
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-zA-Z]*\n?", "", text)
+        text = re.sub(r"\n?```$", "", text)
+    return text.strip()
+
+
 # ---------------------------------------------------------------------------
 # Validation: raw dict → StructuredBrief
 # ---------------------------------------------------------------------------
 
-def _validate_extraction(raw: dict) -> tuple[Optional[StructuredBrief], list[str], list[UnresolvedRequirement], list[str], BriefProvenance]:
+def _validate_extraction(
+    raw: dict,
+) -> tuple[Optional[StructuredBrief], list[str], list[UnresolvedRequirement], list[str], BriefProvenance]:
     """
     Validate extracted fields into a StructuredBrief.
 
-    Returns (brief_or_None, validation_errors, unresolved_requirements, provenance).
+    Returns (brief_or_None, validation_errors, unresolved_requirements, optional_missing, provenance).
     This is the critical gate — raw LLM output cannot pass through without validation.
+
+    Iteration 1: handles all new fields with safe defaults.
     """
     errors: list[str] = []
     unresolved: list[UnresolvedRequirement] = []
 
-    # Build provenance
+    # Build provenance from LLM output or rule-based _provenance dict
     raw_prov = raw.get("provenance", raw.get("_provenance", {}))
     prov_kwargs: dict = {}
     for field_name in BriefProvenance.model_fields:
@@ -503,16 +598,18 @@ def _validate_extraction(raw: dict) -> tuple[Optional[StructuredBrief], list[str
 
     # Validate territory (optional)
     territory = raw.get("territory")
-    if territory:
+    if territory and str(territory).lower() not in ("null", "none", ""):
         territory = str(territory).upper().strip()
         if len(territory) < 2 or len(territory) > 10:
             errors.append(f"Invalid territory code: {territory!r}")
-            return None, errors, unresolved, provenance
+            return None, errors, unresolved, [], provenance
+    else:
+        territory = None
 
     # Validate platform
     platform = None
     raw_platform = raw.get("platform")
-    if raw_platform:
+    if raw_platform and str(raw_platform).lower() not in ("null", "none", ""):
         try:
             platform = RightsType(str(raw_platform).upper())
         except ValueError:
@@ -526,18 +623,18 @@ def _validate_extraction(raw: dict) -> tuple[Optional[StructuredBrief], list[str
     # Validate dates
     rights_start = None
     rights_end = None
-    for date_field, date_key in [("rights_start", "rights_start"), ("rights_end", "rights_end")]:
+    for date_field_name, date_key in [("rights_start", "rights_start"), ("rights_end", "rights_end")]:
         raw_date = raw.get(date_key)
         if raw_date and str(raw_date).lower() not in ("null", "none", ""):
             try:
                 parsed_date = date.fromisoformat(str(raw_date))
-                if date_field == "rights_start":
+                if date_field_name == "rights_start":
                     rights_start = parsed_date
                 else:
                     rights_end = parsed_date
             except ValueError:
                 unresolved.append(UnresolvedRequirement(
-                    field=date_field,
+                    field=date_field_name,
                     raw_text=str(raw_date),
                     reason=f"Could not parse date: {raw_date!r}. Expected YYYY-MM-DD.",
                 ))
@@ -545,7 +642,7 @@ def _validate_extraction(raw: dict) -> tuple[Optional[StructuredBrief], list[str
     # Validate budget
     budget_max = None
     raw_budget = raw.get("budget_max")
-    if raw_budget is not None:
+    if raw_budget is not None and str(raw_budget).lower() not in ("null", "none", ""):
         try:
             budget_max = float(raw_budget)
             if budget_max < 0:
@@ -562,12 +659,27 @@ def _validate_extraction(raw: dict) -> tuple[Optional[StructuredBrief], list[str
                 reason=f"Could not parse budget as number: {raw_budget!r}",
             ))
 
-    # List-based fields (genres, positive_preferences, negative_preferences)
-    def _parse_list(key: str) -> list[str]:
-        raw_list = raw.get(key, [])
+    # Budget type
+    budget_type = BudgetConstraintType.UNKNOWN
+    raw_bt = raw.get("budget_type")
+    if raw_bt and str(raw_bt).lower() not in ("null", "none", ""):
+        try:
+            budget_type = BudgetConstraintType(str(raw_bt))
+        except ValueError:
+            bt_lower = str(raw_bt).lower()
+            if "hard" in bt_lower or "cap" in bt_lower or "maximum" in bt_lower:
+                budget_type = BudgetConstraintType.HARD_CAP
+            elif "soft" in bt_lower or "target" in bt_lower or "around" in bt_lower:
+                budget_type = BudgetConstraintType.SOFT_TARGET
+
+    # List-based fields (genres, positive_preferences, negative_preferences, etc.)
+    def _parse_list(key: str, cap: int = 10) -> list[str]:
+        raw_list = raw.get(key)
+        if raw_list is None or (isinstance(raw_list, str) and raw_list.lower() in ("null", "none", "")):
+            return []
         if isinstance(raw_list, list):
-            return [str(x).strip() for x in raw_list if x][:10]
-        elif isinstance(raw_list, str) and raw_list:
+            return [str(x).strip() for x in raw_list if x and str(x).strip()][:cap]
+        elif isinstance(raw_list, str) and raw_list.strip():
             return [raw_list.strip()]
         return []
 
@@ -575,9 +687,12 @@ def _validate_extraction(raw: dict) -> tuple[Optional[StructuredBrief], list[str
     positive_preferences = _parse_list("positive_preferences")
     requested_talent = _parse_list("requested_talent")
     if not requested_talent:
+        # Fall back: pull person names from positive_preferences
         from src.engine.talent_matching import is_likely_person_name
         requested_talent = [p for p in positive_preferences if is_likely_person_name(p)]
     negative_preferences = _parse_list("negative_preferences")
+    subtitles_required = _parse_list("subtitles_required") or None
+    dubbing_required = _parse_list("dubbing_required") or None
 
     # Exclusivity
     exclusivity = None
@@ -586,7 +701,6 @@ def _validate_extraction(raw: dict) -> tuple[Optional[StructuredBrief], list[str
         try:
             exclusivity = ExclusivityType(str(raw_excl).strip())
         except ValueError:
-            # Try flexible matching
             excl_lower = str(raw_excl).lower()
             if "exclusive" in excl_lower and "non" not in excl_lower:
                 exclusivity = ExclusivityType.EXCLUSIVE
@@ -601,7 +715,7 @@ def _validate_extraction(raw: dict) -> tuple[Optional[StructuredBrief], list[str
                 raw_text=item.get("raw_text", ""),
                 reason=item.get("reason", ""),
             ))
-            
+
     # Optional fields missing
     optional_missing = []
     if isinstance(raw.get("optional_fields_missing"), list):
@@ -610,49 +724,156 @@ def _validate_extraction(raw: dict) -> tuple[Optional[StructuredBrief], list[str
     # max_titles
     max_titles = 10
     raw_max = raw.get("max_titles")
-    if raw_max is not None:
+    if raw_max is not None and str(raw_max).lower() not in ("null", "none", ""):
         try:
             max_titles = max(1, min(50, int(raw_max)))
         except (ValueError, TypeError):
             pass
-            
-    # release years
+
+    # Release years
     release_year_min = None
-    if raw.get("release_year_min") is not None:
+    if raw.get("release_year_min") is not None and str(raw.get("release_year_min")).lower() not in ("null", "none", ""):
         try:
             release_year_min = int(raw["release_year_min"])
         except (ValueError, TypeError):
             pass
 
     release_year_max = None
-    if raw.get("release_year_max") is not None:
+    if raw.get("release_year_max") is not None and str(raw.get("release_year_max")).lower() not in ("null", "none", ""):
         try:
             release_year_max = int(raw["release_year_max"])
         except (ValueError, TypeError):
             pass
 
+    # talent_match_type
+    raw_tmt = raw.get("talent_match_type", "ALL")
+    talent_match_type = "ALL"
+    if raw_tmt and str(raw_tmt).upper().strip() in ("ALL", "ANY"):
+        talent_match_type = str(raw_tmt).upper().strip()
+
+    # -----------------------------------------------------------------------
+    # Iteration 1: New fields
+    # -----------------------------------------------------------------------
+
+    # similarity_titles
+    similarity_titles = _parse_list("similarity_titles", cap=5)
+
+    # semantic_intent — free text, max 500 chars
+    raw_si = raw.get("semantic_intent")
+    semantic_intent = None
+    if raw_si and str(raw_si).lower() not in ("null", "none", ""):
+        semantic_intent = str(raw_si).strip()[:500]
+
+    # unresolved_notes — list of free-text strings
+    raw_un = raw.get("unresolved_notes", [])
+    unresolved_notes: list[str] = []
+    if isinstance(raw_un, list):
+        unresolved_notes = [str(x).strip() for x in raw_un if x and str(x).strip()][:10]
+
+    # urgency
+    urgency = None
+    raw_urg = raw.get("urgency")
+    if raw_urg and str(raw_urg).lower() not in ("null", "none", "unspecified", ""):
+        try:
+            urgency = UrgencyType(str(raw_urg).lower().strip())
+        except ValueError:
+            # Flexible matching
+            urg_lower = str(raw_urg).lower()
+            if any(w in urg_lower for w in ("immediate", "urgent", "now", "asap")):
+                urgency = UrgencyType.IMMEDIATE
+            elif any(w in urg_lower for w in ("soon", "near", "short", "month")):
+                urgency = UrgencyType.NEAR_TERM
+            elif any(w in urg_lower for w in ("flexible", "no rush", "anytime")):
+                urgency = UrgencyType.FLEXIBLE
+
+    # rights_expiry_interest — boolean
+    raw_rei = raw.get("rights_expiry_interest")
+    rights_expiry_interest = False
+    if raw_rei is not None:
+        if isinstance(raw_rei, bool):
+            rights_expiry_interest = raw_rei
+        elif str(raw_rei).lower() in ("true", "yes", "1"):
+            rights_expiry_interest = True
+
+    # future_availability_ok — boolean
+    raw_fao = raw.get("future_availability_ok")
+    future_availability_ok = False
+    if raw_fao is not None:
+        if isinstance(raw_fao, bool):
+            future_availability_ok = raw_fao
+        elif str(raw_fao).lower() in ("true", "yes", "1"):
+            future_availability_ok = True
+
+    # bundle_intent — boolean
+    raw_bi = raw.get("bundle_intent")
+    bundle_intent = False
+    if raw_bi is not None:
+        if isinstance(raw_bi, bool):
+            bundle_intent = raw_bi
+        elif str(raw_bi).lower() in ("true", "yes", "1"):
+            bundle_intent = True
+
+    # bundle_size_preference — int [2, 50]
+    bundle_size_preference = None
+    raw_bsp = raw.get("bundle_size_preference")
+    if raw_bsp is not None and str(raw_bsp).lower() not in ("null", "none", ""):
+        try:
+            bsp = int(raw_bsp)
+            if 2 <= bsp <= 50:
+                bundle_size_preference = bsp
+        except (ValueError, TypeError):
+            pass
+
+    # sublicensing_required — boolean
+    raw_slr = raw.get("sublicensing_required")
+    sublicensing_required = None
+    if raw_slr is not None and str(raw_slr).lower() not in ("null", "none", ""):
+        if isinstance(raw_slr, bool):
+            sublicensing_required = raw_slr
+        elif str(raw_slr).lower() in ("true", "yes", "1"):
+            sublicensing_required = True
+        elif str(raw_slr).lower() in ("false", "no", "0"):
+            sublicensing_required = False
+
+    # Build StructuredBrief — any Pydantic validation error → return error
     try:
         brief = StructuredBrief(
             territory=territory,
             platform=platform,
+            channel_name=raw.get("channel_name") or None,
             rights_start=rights_start,
             rights_end=rights_end,
             language=raw.get("language") or None,
+            subtitles_required=subtitles_required,
+            dubbing_required=dubbing_required,
             genres=genres,
             content_preferences=raw.get("content_preferences") or None,
             positive_preferences=positive_preferences,
             requested_talent=requested_talent,
-            talent_match_type=raw.get("talent_match_type") or "ALL",
+            talent_match_type=talent_match_type,
             negative_preferences=negative_preferences,
             audience_description=raw.get("audience_description") or None,
             budget_max=budget_max,
             budget_currency=raw.get("budget_currency") or "USD",
+            budget_type=budget_type,
             exclusivity=exclusivity,
+            sublicensing_required=sublicensing_required,
             buyer_name=raw.get("buyer_name") or None,
             title_requirements=raw.get("title_requirements") or None,
             release_year_min=release_year_min,
             release_year_max=release_year_max,
             max_titles=max_titles,
+            # Iteration 1 new fields
+            similarity_titles=similarity_titles,
+            semantic_intent=semantic_intent,
+            unresolved_notes=unresolved_notes,
+            urgency=urgency,
+            rights_expiry_interest=rights_expiry_interest,
+            future_availability_ok=future_availability_ok,
+            bundle_intent=bundle_intent,
+            bundle_size_preference=bundle_size_preference,
+            # include_buyer_history is NEVER set by LLM — defaults to False
+            include_buyer_history=False,
             provenance=provenance,
         )
     except Exception as exc:
@@ -718,27 +939,167 @@ def detect_pivot(brief: StructuredBrief, buyer_history: Optional[dict]) -> tuple
 
 
 # ---------------------------------------------------------------------------
-# Main extractor
+# LLM escalation decision (legacy hybrid mode only)
+# ---------------------------------------------------------------------------
+
+# Patterns signaling semantic complexity that rule-based cannot handle reliably.
+# Each is tagged with a short escalation_reason string for diagnostics.
+
+_NEGATION_RE = re.compile(
+    r"\b(without|except|avoid|excluding|not\s+(?:classified|labeled|tagged|considered|necessarily))\b",
+    re.IGNORECASE,
+)
+_COMPARISON_RE = re.compile(
+    r"\b(more|less|better|worse|similar|cheaper|expensive|bigger|smaller|lighter|darker)\b",
+    re.IGNORECASE,
+)
+_REFERENCE_TITLE_RE = re.compile(
+    r"\b(like|similar\s+to|reminds?\s+(?:me|us)\s+of|feels?\s+like|in\s+the\s+style\s+of|à\s+la)\b",
+    re.IGNORECASE,
+)
+_NARRATIVE_RE = re.compile(
+    r"\b(feel(?:s)?|something\s+that|works?\s+for|suitable\s+for|works?\s+well\s+for|"
+    r"good\s+for|appropriate\s+for|fits?\s+for|about\b|thematic(?:ally)?)\b",
+    re.IGNORECASE,
+)
+_TEMPORAL_COMPLEX_RE = re.compile(
+    r"\b(last\s+\d+\s+years?|past\s+\d+\s+years?|recent\s+\d+\s+years?|within\s+the\s+(?:last|past)|"
+    r"since\s+\d{4}|before\s+\d{4}|after\s+\d{4}|between\s+\d{4}\s+and\s+\d{4})\b",
+    re.IGNORECASE,
+)
+_TERRITORY_CONTRAST_RE = re.compile(
+    r"\b(?:in|for|available\s+in)\s+\w+\s+(?:but\s+not|except|excluding|not\s+in|and\s+not)\s+",
+    re.IGNORECASE,
+)
+_CONVERSATIONAL_RE = re.compile(
+    r"\b(i\s+want|i\s+need|i'?m?\s+looking|we\s+(?:want|need|are\s+looking)|give\s+me\s+something|"
+    r"can\s+you|could\s+you|what\s+(?:about|would|can)|show\s+me\s+something)\b",
+    re.IGNORECASE,
+)
+_MULTIPLE_CLAUSES_RE = re.compile(
+    r"\b(but|however|although|though|while|whereas|despite|instead)\b",
+    re.IGNORECASE,
+)
+
+
+def _has_suspicious_talent(raw_result: dict) -> bool:
+    """
+    Detect when the rule-based extractor has leaked non-person tokens into requested_talent.
+    """
+    from src.engine.talent_matching import _NON_PERSON_TOKENS
+    talent = raw_result.get("requested_talent", [])
+    if not talent:
+        return False
+    for name in talent:
+        if not isinstance(name, str):
+            continue
+        words = name.lower().split()
+        if len(words) >= 2 and words[-1] in _NON_PERSON_TOKENS:
+            return True
+    return False
+
+
+def _needs_llm_escalation(
+    raw_result: dict,
+    transcript: str,
+    confidence_threshold: float = 0.50,
+) -> tuple[bool, str]:
+    """
+    Determine whether a rule-based extraction result needs LLM escalation.
+
+    Used ONLY in legacy hybrid mode (llm_first_extraction=False).
+    Returns (should_escalate: bool, reason: str).
+    """
+    text = transcript.strip()
+
+    # 1. Empty / totally failed extraction
+    meaningful_fields = [
+        raw_result.get("territory"),
+        raw_result.get("platform"),
+        raw_result.get("genres"),
+        raw_result.get("language"),
+        raw_result.get("requested_talent"),
+        raw_result.get("positive_preferences"),
+    ]
+    if all(not v for v in meaningful_fields):
+        return True, "no_meaningful_extraction"
+
+    # 2. Confidence below threshold
+    if isinstance(raw_result.get("confidence"), (int, float)):
+        if float(raw_result["confidence"]) < confidence_threshold:
+            return True, "low_confidence"
+
+    # 3. Suspicious talent extraction: genre tokens leaked into person name
+    if _has_suspicious_talent(raw_result):
+        return True, "suspicious_talent_extraction"
+
+    # 4. Territory contrast / exclusion language
+    if _TERRITORY_CONTRAST_RE.search(text):
+        return True, "territory_contrast"
+
+    # 5. Reference-title / similarity language
+    if _REFERENCE_TITLE_RE.search(text):
+        return True, "reference_title"
+
+    # 6. Negation that requires semantic understanding
+    if _NEGATION_RE.search(text):
+        return True, "semantic_negation"
+
+    # 7. Narrative / qualitative framing
+    if _NARRATIVE_RE.search(text):
+        return True, "narrative_language"
+
+    # 8. Comparison language
+    if _COMPARISON_RE.search(text):
+        return True, "comparison_language"
+
+    # 9. Temporal relative references
+    if _TEMPORAL_COMPLEX_RE.search(text):
+        return True, "temporal_relative"
+
+    # 10. Conversational / first-person framing
+    if _CONVERSATIONAL_RE.search(text):
+        return True, "conversational_framing"
+
+    # 11. Multiple clauses with contrast/condition
+    if _MULTIPLE_CLAUSES_RE.search(text):
+        return True, "multi_clause"
+
+    return False, ""
+
+
+# ---------------------------------------------------------------------------
+# Main extractor (Iteration 1: LLM-first)
 # ---------------------------------------------------------------------------
 
 class BuyerIntelligenceExtractor:
     """
     Stage 1 — Buyer Intelligence Extractor.
 
-    Takes a raw transcript and produces a validated BriefExtractionResult.
-    Selects extraction mode automatically based on available API key.
+    Iteration 1 architecture: LLM-first.
+    - LLM is the primary semantic interpreter for all transcripts.
+    - Rule-based extractor is kept as an emergency fallback only.
 
     This class is stateless — one instance can serve multiple concurrent requests.
     """
 
-    def __init__(self, provider: str = "rule_based", api_key: str = "", base_url: str = "", model: str = "gemini-1.5-flash", timeout: int = 15):
+    def __init__(
+        self,
+        provider: str = "rule_based",
+        api_key: str = "",
+        base_url: str = "",
+        model: str = "gemini-1.5-flash",
+        timeout: int = 15,
+        llm_first: bool = True,
+    ):
         self._provider = provider
         self._api_key = api_key or ""
         self._base_url = base_url or ""
         self._model = model
         self._timeout = timeout
+        self._llm_first = llm_first
 
-        # Backward compatibility / fallback checks
+        # Backward compatibility: if gemini selected but no key → rule_based
         if self._provider == "gemini" and not self._api_key:
             self._provider = "rule_based"
 
@@ -746,6 +1107,7 @@ class BuyerIntelligenceExtractor:
             "BuyerIntelligenceExtractor initialized",
             provider=self._provider,
             model=model if self._provider != "rule_based" else "n/a",
+            llm_first=self._llm_first and self._provider != "rule_based",
         )
 
     def extract(
@@ -754,18 +1116,26 @@ class BuyerIntelligenceExtractor:
         conversation_id: Optional[str] = None,
         buyer_account_id: Optional[int] = None,
         buyer_history: Optional[dict] = None,
+        escalation_enabled: bool = True,
+        confidence_threshold: float = 0.50,
     ) -> BriefExtractionResult:
         """
         Convert a transcript into a validated BriefExtractionResult.
 
-        Args:
-            transcript: Raw text transcript or structured input string.
-            conversation_id: Optional conversation identifier for audit.
-            buyer_account_id: Optional buyer account ID for history lookup.
-            buyer_history: Optional dict of buyer historical preferences.
+        Iteration 1 — LLM-first flow:
+          1. If LLM is configured AND llm_first=True:
+             → Call LLM directly (skip rule-based as primary).
+             → If LLM fails: fall back to rule-based; record llm_attempted=True.
+          2. Legacy hybrid mode (llm_first=False OR LLM not configured):
+             → Run rule-based first.
+             → If escalation triggers: call LLM.
+             → If LLM fails: keep rule-based result.
 
-        Returns:
-            BriefExtractionResult with validated brief or validation errors.
+        Diagnostics:
+          - extraction_mode is ALWAYS accurate.
+          - extraction_provider and extraction_model reflect what actually produced the brief.
+          - llm_attempted=True if LLM was called (regardless of success/failure).
+          - llm_fallback_reason is set if LLM was called but failed.
         """
         if not transcript or len(transcript.strip()) < 5:
             return BriefExtractionResult(
@@ -775,7 +1145,8 @@ class BuyerIntelligenceExtractor:
                 structured_brief=None,
                 extraction_mode=ExtractionMode.RULE_BASED,
                 extraction_model=None,
-                raw_transcript=transcript,
+                extraction_provider=None,
+                raw_transcript=transcript or "",
                 raw_llm_output=None,
                 extracted_at=datetime.utcnow(),
                 extraction_latency_ms=0,
@@ -785,59 +1156,136 @@ class BuyerIntelligenceExtractor:
             )
 
         t0 = time.perf_counter()
-        raw_output: Optional[str] = None
-        mode = ExtractionMode.LLM if self._provider in ("gemini", "ollama") else ExtractionMode.RULE_BASED
 
-        # --- Extract ---
-        try:
-            if self._provider == "gemini":
-                raw = _extract_with_llm(transcript, self._api_key, self._model, self._timeout)
-                raw_output = raw.pop("_raw_output", None)
-                logger.info("Gemini extraction complete", model=self._model)
-            elif self._provider == "ollama":
-                raw = _extract_with_ollama(transcript, self._base_url, self._model, self._timeout)
-                raw_output = raw.pop("_raw_output", None)
-                logger.info("Ollama extraction complete", model=self._model)
-            else:
-                raw = _extract_rule_based(transcript)
-                logger.info("Rule-based extraction complete")
-        except Exception as exc:
-            latency_ms = int((time.perf_counter() - t0) * 1000)
-            logger.error("Extraction failed", mode=mode.value, error=str(exc))
-            if self._provider == "ollama":
-                raise RuntimeError(f"Configured local LLM unavailable: {exc}")
-            
-            return BriefExtractionResult(
-                extraction_id=uuid4(),
-                conversation_id=conversation_id,
-                buyer_account_id=buyer_account_id,
-                structured_brief=None,
-                extraction_mode=mode,
-                extraction_model=self._model if self._provider in ("gemini", "ollama") else None,
-                raw_transcript=transcript,
-                raw_llm_output=raw_output,
-                extracted_at=datetime.utcnow(),
-                extraction_latency_ms=latency_ms,
-                overall_confidence=0.0,
-                field_confidence={},
-                validation_errors=[f"Extraction failed: {exc}"],
+        has_llm = self._provider in ("gemini", "ollama")
+        use_llm_first = self._llm_first and has_llm
+
+        llm_attempted = False
+        escalation_reason: Optional[str] = None
+        llm_fallback_reason: Optional[str] = None
+        raw_output: Optional[str] = None
+        mode: ExtractionMode
+        extraction_model: Optional[str] = None
+
+        # -----------------------------------------------------------------------
+        # ITERATION 1: LLM-FIRST PATH
+        # -----------------------------------------------------------------------
+        if use_llm_first:
+            llm_attempted = True
+            logger.info(
+                "Buyer Intelligence: LLM-first extraction",
+                provider=self._provider,
+                model=self._model,
             )
 
-        # --- Validate (critical gate) ---
+            try:
+                if self._provider == "gemini":
+                    raw = _extract_with_llm(transcript, self._api_key, self._model, self._timeout)
+                    raw_output = raw.pop("_raw_output", None)
+                    logger.info("Gemini LLM extraction complete", model=self._model)
+                elif self._provider == "ollama":
+                    raw = _extract_with_ollama(transcript, self._base_url, self._model, self._timeout)
+                    raw_output = raw.pop("_raw_output", None)
+                    logger.info("Ollama LLM extraction complete", model=self._model)
+                else:
+                    raise RuntimeError(f"Unexpected provider: {self._provider}")
+
+                mode = ExtractionMode.LLM
+                extraction_model = self._model
+
+            except Exception as exc:
+                # LLM failed — fall back to rule-based but be completely honest about it
+                logger.warning(
+                    "LLM-first extraction failed — falling back to rule-based (emergency fallback)",
+                    provider=self._provider,
+                    model=self._model,
+                    error=str(exc),
+                )
+                llm_fallback_reason = f"{self._provider}_unavailable: {type(exc).__name__}: {exc}"
+                raw = _extract_rule_based(transcript)
+                mode = ExtractionMode.RULE_BASED_FALLBACK
+                extraction_model = None
+                raw_output = None
+
+        # -----------------------------------------------------------------------
+        # LEGACY HYBRID PATH (llm_first=False or LLM not configured)
+        # -----------------------------------------------------------------------
+        else:
+            # Step 1: Always run rule-based first
+            raw_rule = _extract_rule_based(transcript)
+            logger.info("Rule-based extraction complete (hybrid mode)")
+
+            # Step 2: Check if LLM escalation is needed
+            should_escalate, escalation_reason_raw = _needs_llm_escalation(
+                raw_rule, transcript, confidence_threshold
+            )
+
+            if escalation_enabled and has_llm and should_escalate:
+                escalation_reason = escalation_reason_raw
+                llm_attempted = True
+
+                logger.info(
+                    "LLM escalation triggered (hybrid mode)",
+                    reason=escalation_reason,
+                    provider=self._provider,
+                    model=self._model,
+                )
+
+                try:
+                    if self._provider == "gemini":
+                        raw = _extract_with_llm(transcript, self._api_key, self._model, self._timeout)
+                        raw_output = raw.pop("_raw_output", None)
+                    elif self._provider == "ollama":
+                        raw = _extract_with_ollama(transcript, self._base_url, self._model, self._timeout)
+                        raw_output = raw.pop("_raw_output", None)
+                    else:
+                        raw = raw_rule
+
+                    mode = ExtractionMode.RULE_BASED_FALLBACK  # Legacy hybrid: called as escalation
+                    extraction_model = self._model
+
+                except Exception as exc:
+                    logger.warning(
+                        "LLM escalation failed — keeping rule-based extraction",
+                        provider=self._provider,
+                        error=str(exc),
+                    )
+                    llm_fallback_reason = f"{self._provider}_unavailable: {type(exc).__name__}"
+                    raw = raw_rule
+                    mode = ExtractionMode.RULE_BASED
+                    extraction_model = None
+                    raw_output = None
+
+            else:
+                # No escalation — pure rule-based
+                raw = raw_rule
+                mode = ExtractionMode.RULE_BASED
+                extraction_model = None
+                if not should_escalate:
+                    logger.debug("Rule-based extraction sufficient (no escalation needed)")
+                elif not has_llm:
+                    logger.debug("LLM not configured — using rule-based result")
+
+        # -----------------------------------------------------------------------
+        # Step: Validate (critical gate — always runs regardless of path taken)
+        # -----------------------------------------------------------------------
         brief, errors, unresolved, optional_missing, provenance = _validate_extraction(raw)
 
-        # --- Confidence ---
+        # -----------------------------------------------------------------------
+        # Step: Confidence
+        # -----------------------------------------------------------------------
         confidence_scores = raw.get("_confidence", {})
         if isinstance(raw.get("confidence"), (int, float)):
             overall_confidence = float(raw["confidence"])
         else:
-            # Compute from per-field confidences
             if confidence_scores:
                 overall_confidence = sum(confidence_scores.values()) / len(confidence_scores)
             else:
                 overall_confidence = 0.5 if brief else 0.0
 
-        # --- Pivot detection ---
+        # -----------------------------------------------------------------------
+        # Step: Pivot detection
+        # -----------------------------------------------------------------------
         is_pivot = False
         pivot_reason = None
         if brief and buyer_history:
@@ -853,7 +1301,10 @@ class BuyerIntelligenceExtractor:
             buyer_account_id=buyer_account_id,
             structured_brief=brief,
             extraction_mode=mode,
-            extraction_model=self._model if self._provider in ("gemini", "ollama") else None,
+            extraction_model=extraction_model,
+            extraction_provider=self._provider if llm_attempted and mode == ExtractionMode.LLM else (
+                self._provider if llm_attempted else None
+            ),
             raw_transcript=transcript,
             raw_llm_output=raw_output,
             extracted_at=datetime.utcnow(),
@@ -865,12 +1316,19 @@ class BuyerIntelligenceExtractor:
             validation_errors=errors,
             is_pivot_brief=is_pivot,
             pivot_reason=pivot_reason,
+            llm_attempted=llm_attempted,
+            escalation_reason=escalation_reason if (llm_attempted and not use_llm_first) else None,
+            llm_fallback_reason=llm_fallback_reason,
         )
 
         logger.info(
             "Buyer Intelligence extraction complete",
             conversation_id=conversation_id,
             mode=mode.value,
+            provider=self._provider,
+            llm_attempted=llm_attempted,
+            llm_first=use_llm_first,
+            llm_fallback_reason=llm_fallback_reason,
             valid=result.is_valid,
             confidence=overall_confidence,
             unresolved=len(unresolved),
@@ -899,5 +1357,6 @@ def get_extractor() -> BuyerIntelligenceExtractor:
             base_url=settings.llm_base_url,
             model=settings.llm_model if settings.llm_provider == "ollama" else settings.buyer_intelligence_model,
             timeout=settings.buyer_intelligence_timeout_seconds,
+            llm_first=settings.llm_first_extraction,
         )
     return _extractor

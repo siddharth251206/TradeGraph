@@ -19,6 +19,19 @@ from the buyer. The engine degrades gracefully and fails closed on ambiguity.
 Field provenance is tracked via BriefProvenance so Stage 6 (Explainability)
 can distinguish between requirements explicitly stated by the buyer, requirements
 inferred by Buyer Intelligence, and requirements that are unknown/absent.
+
+Iteration 1 additions (2026-08-21):
+  - UrgencyType enum
+  - similarity_titles, urgency, rights_expiry_interest, future_availability_ok
+  - bundle_intent, bundle_size_preference
+  - include_buyer_history (seller-controlled toggle, API/UI only — not LLM-extracted)
+  - semantic_intent (free-text semantic meaning for Stage 3 enrichment)
+  - unresolved_notes (ambiguous buyer statements preserved verbatim)
+
+New fields added with safe defaults so all existing downstream code is unchanged.
+Fields marked "Iteration 2+" are extracted and validated but not yet consumed
+by rights/scoring/bundle logic — they are preserved for observability and
+future iterations.
 """
 
 from __future__ import annotations
@@ -27,7 +40,7 @@ from datetime import date
 from enum import Enum
 from typing import Optional
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class RightsType(str, Enum):
@@ -51,6 +64,24 @@ class BudgetConstraintType(str, Enum):
     HARD_CAP = "hard_budget_cap"
     SOFT_TARGET = "soft_budget_target"
     UNKNOWN = "unknown"
+
+
+class UrgencyType(str, Enum):
+    """
+    Buyer's stated urgency for rights acquisition.
+
+    Iteration 1: extracted and preserved in StructuredBrief.
+    Iteration 2: consumed by rights timing logic to surface expiring titles.
+
+    - IMMEDIATE: buyer needs rights available now / urgently
+    - NEAR_TERM: buyer can wait weeks but not months
+    - FLEXIBLE: buyer has no time pressure
+    - UNSPECIFIED: urgency not mentioned in conversation
+    """
+    IMMEDIATE = "immediate"
+    NEAR_TERM = "near_term"
+    FLEXIBLE = "flexible"
+    UNSPECIFIED = "unspecified"
 
 
 class BriefFieldSource(str, Enum):
@@ -77,11 +108,13 @@ class BriefProvenance(BaseModel):
     Only fields that were provided or inferred need entries.
     Absent fields default to BriefFieldSource.UNKNOWN.
     """
+    # Existing fields
     territory: BriefFieldSource = BriefFieldSource.UNKNOWN
     platform: BriefFieldSource = BriefFieldSource.UNKNOWN
     genres: BriefFieldSource = BriefFieldSource.UNKNOWN
     budget_max: BriefFieldSource = BriefFieldSource.UNKNOWN
     language: BriefFieldSource = BriefFieldSource.UNKNOWN
+    include_buyer_history: BriefFieldSource = BriefFieldSource.UNKNOWN
     rights_start: BriefFieldSource = BriefFieldSource.UNKNOWN
     rights_end: BriefFieldSource = BriefFieldSource.UNKNOWN
     content_preferences: BriefFieldSource = BriefFieldSource.UNKNOWN
@@ -92,6 +125,14 @@ class BriefProvenance(BaseModel):
     budget_type: BriefFieldSource = BriefFieldSource.UNKNOWN
     release_year_min: BriefFieldSource = BriefFieldSource.UNKNOWN
     release_year_max: BriefFieldSource = BriefFieldSource.UNKNOWN
+    positive_preferences: BriefFieldSource = BriefFieldSource.UNKNOWN
+
+    # Iteration 1 additions — provenance tracking for new fields
+    similarity_titles: BriefFieldSource = BriefFieldSource.UNKNOWN
+    urgency: BriefFieldSource = BriefFieldSource.UNKNOWN
+    semantic_intent: BriefFieldSource = BriefFieldSource.UNKNOWN
+    bundle_intent: BriefFieldSource = BriefFieldSource.UNKNOWN
+    rights_expiry_interest: BriefFieldSource = BriefFieldSource.UNKNOWN
 
     model_config = {"use_enum_values": True}
 
@@ -112,6 +153,9 @@ class StructuredBrief(BaseModel):
 
     IMPORTANT: Do not silently turn unknown values into guessed values.
     Use BriefProvenance to distinguish EXPLICIT / INFERRED / UNKNOWN.
+
+    Iteration 1 additions are backward-compatible: all new fields have safe
+    defaults so existing downstream code (pipeline, scoring, rights) is unchanged.
     """
 
     # -----------------------------------------------------------------------
@@ -145,7 +189,7 @@ class StructuredBrief(BaseModel):
     )
     channel_name: Optional[str] = Field(
         None,
-        description="Specific channel name (e.g. 'MBC4', 'OSN'). Informational only.",
+        description="Specific channel name (e.g. 'MBC4', 'OSN'). Informational only — not consumed by rights filter.",
         examples=["MBC4"],
     )
 
@@ -168,11 +212,13 @@ class StructuredBrief(BaseModel):
     # -----------------------------------------------------------------------
     exclusivity: Optional[ExclusivityType] = Field(
         None,
-        description="Whether the buyer requires exclusive rights",
+        description="Whether the buyer requires exclusive rights. Extracted and preserved. "
+                    "Not enforced as a hard gate until Iteration 2 rights schema redesign.",
     )
     sublicensing_required: Optional[bool] = Field(
         None,
-        description="Whether the buyer needs sublicensing rights",
+        description="Whether the buyer needs sublicensing rights. Extracted and preserved. "
+                    "Not enforced by Stage 2 until Iteration 2.",
     )
 
     # -----------------------------------------------------------------------
@@ -199,12 +245,14 @@ class StructuredBrief(BaseModel):
     # -----------------------------------------------------------------------
     genres: list[str] = Field(
         default_factory=list,
-        description="Preferred genres",
+        description="Preferred genres — only use when buyer explicitly states genre categories. "
+                    "Semantic/thematic preferences go in semantic_intent or content_preferences.",
         examples=[["Action", "Thriller"]],
     )
     content_preferences: Optional[str] = Field(
         None,
-        description="Free-text content preferences (passed to semantic search)",
+        description="Free-text content preferences (passed to semantic search). "
+                    "Use for: counterfactuals, similarity expressions, thematic nuance.",
         examples=["Indian action thrillers with recognizable talent"],
     )
     positive_preferences: list[str] = Field(
@@ -218,7 +266,8 @@ class StructuredBrief(BaseModel):
     )
     talent_match_type: str = Field(
         "ALL",
-        description="Whether the requested talent should be treated as ALL (AND) or ANY (OR). Only valid values are 'ALL' or 'ANY'.",
+        description="Whether the requested talent should be treated as ALL (AND) or ANY (OR). "
+                    "Only valid values are 'ALL' or 'ANY'.",
     )
     negative_preferences: list[str] = Field(
         default_factory=list,
@@ -237,7 +286,7 @@ class StructuredBrief(BaseModel):
     )
     budget_currency: str = Field(
         "USD",
-        description="Currency code (ISO 4217)",
+        description="Currency code (ISO 4217). Preserved as stated — no live FX conversion.",
         examples=["USD", "INR", "AED"],
     )
     budget_type: BudgetConstraintType = Field(
@@ -286,6 +335,84 @@ class StructuredBrief(BaseModel):
     )
 
     # -----------------------------------------------------------------------
+    # Iteration 1: New semantic intent fields
+    # -----------------------------------------------------------------------
+    similarity_titles: list[str] = Field(
+        default_factory=list,
+        description="Reference titles used as similarity anchors (e.g. 'something like Pathaan'). "
+                    "Extracted from buyer conversation. Used by Stage 3 semantic enrichment "
+                    "in Iteration 2 for vector-based similarity search.",
+        examples=[["Pathaan", "RRR"]],
+    )
+    semantic_intent: Optional[str] = Field(
+        None,
+        description="Free-text semantic meaning that should not be taxonomized into genres. "
+                    "Captures: counterfactuals, thematic feelings, vibe descriptions, "
+                    "similarity expressions. Wired into build_brief_text() for Stage 3 enrichment "
+                    "in this iteration.",
+        examples=["patriotic feel without being explicitly patriotic genre"],
+    )
+    unresolved_notes: list[str] = Field(
+        default_factory=list,
+        description="Verbatim buyer statements that are genuinely ambiguous or conflicting "
+                    "and could not be resolved into any field. Preserved for audit, "
+                    "explainability, and seller awareness. NOT the same as optional_fields_missing.",
+        examples=["Buyer is undecided between Hindi and Telugu content."],
+    )
+
+    # -----------------------------------------------------------------------
+    # Iteration 1: Rights intent fields (extracted, not yet consumed by Stage 2)
+    # -----------------------------------------------------------------------
+    urgency: Optional[UrgencyType] = Field(
+        None,
+        description="Buyer's stated urgency for rights acquisition. "
+                    "Iteration 1: extracted and preserved. "
+                    "Iteration 2: consumed by rights timing logic to surface expiring titles.",
+    )
+    rights_expiry_interest: bool = Field(
+        False,
+        description="True when buyer explicitly expresses interest in titles whose current "
+                    "rights are expiring soon (making them available). "
+                    "Iteration 1: extracted and preserved. "
+                    "Iteration 2: consumed by Stage 2 to surface near-expiry titles.",
+    )
+    future_availability_ok: bool = Field(
+        False,
+        description="True when buyer explicitly accepts titles not currently available "
+                    "but available from a future date. "
+                    "Iteration 1: extracted and preserved. "
+                    "Iteration 2: modifies Stage 2 to include FUTURE-state titles.",
+    )
+
+    # -----------------------------------------------------------------------
+    # Iteration 1: Bundle intent (extracted, not yet consumed by Stage 5)
+    # -----------------------------------------------------------------------
+    bundle_intent: bool = Field(
+        False,
+        description="True when buyer requests a coherent package / bundle / slate of titles. "
+                    "Iteration 1: extracted and preserved. "
+                    "Iteration 3: consumed by Stage 5 bundle construction.",
+    )
+    bundle_size_preference: Optional[int] = Field(
+        None,
+        ge=2,
+        le=50,
+        description="Preferred bundle size when bundle_intent=True (e.g. 'package of 5-6' → 6). "
+                    "Iteration 3: consumed by Stage 5.",
+    )
+
+    # -----------------------------------------------------------------------
+    # Iteration 1: Seller-controlled buyer history toggle
+    # -----------------------------------------------------------------------
+    include_buyer_history: bool = Field(
+        False,
+        description="Seller-controlled toggle: when True, buyer profile history is loaded "
+                    "and used for buyer_fit scoring and pivot detection. "
+                    "When False, pipeline treats this as cold-start even if buyer_account_id "
+                    "is known. NEVER set by the LLM — API/UI input only.",
+    )
+
+    # -----------------------------------------------------------------------
     # Validation
     # -----------------------------------------------------------------------
     @model_validator(mode="after")
@@ -314,6 +441,15 @@ class StructuredBrief(BaseModel):
         if self.territory:
             self.territory = self.territory.upper()
         return self
+
+    @field_validator("talent_match_type")
+    @classmethod
+    def validate_talent_match_type(cls, v: str) -> str:
+        """Ensure talent_match_type is exactly ALL or ANY."""
+        normalized = str(v).upper().strip()
+        if normalized not in ("ALL", "ANY"):
+            return "ALL"  # Safe default — never reject a brief for this
+        return normalized
 
     # -----------------------------------------------------------------------
     # Provenance (set by Stage 1 — Buyer Intelligence)

@@ -267,25 +267,25 @@ class TestInvalidExtractionGating:
 
     def test_validation_rejects_invalid_territory(self):
         raw = {"territory": "ZZ_INVALID_TERRITORY_CODE_THAT_IS_WAY_TOO_LONG_TO_BE_VALID"}
-        brief, errors, _, _ = _validate_extraction(raw)
+        brief, errors, _, _, _ = _validate_extraction(raw)
         assert brief is None or True  # Either rejected or accepted (ZZ may be valid format)
 
     def test_validation_allows_missing_territory(self):
         raw = {"genres": ["Action"], "platform": "SVOD"}
-        brief, errors, _, _ = _validate_extraction(raw)
+        brief, errors, _, _, _ = _validate_extraction(raw)
         assert brief is not None
         assert brief.territory is None
 
     def test_validation_rejects_invalid_date(self):
         raw = {"territory": "AE", "rights_start": "not-a-date"}
-        brief, errors, unresolved, _ = _validate_extraction(raw)
+        brief, errors, unresolved, _, _ = _validate_extraction(raw)
         # Brief may still be created (start is optional), but unresolved should flag it
         date_issues = [u for u in unresolved if "rights_start" in u.field]
         assert len(date_issues) > 0
 
     def test_validation_rejects_negative_budget(self):
         raw = {"territory": "AE", "budget_max": -50000}
-        brief, errors, unresolved, _ = _validate_extraction(raw)
+        brief, errors, unresolved, _, _ = _validate_extraction(raw)
         # Should catch negative budget in unresolved
         budget_issues = [u for u in unresolved if "budget" in u.field]
         assert len(budget_issues) > 0
@@ -300,7 +300,7 @@ class TestInvalidExtractionGating:
             "language": "Hindi",
             "budget_max": 300000.0,
         }
-        brief, errors, unresolved, _ = _validate_extraction(raw)
+        brief, errors, unresolved, _, _ = _validate_extraction(raw)
         assert brief is not None
         assert len(errors) == 0
         assert brief.territory == "AE"
@@ -618,13 +618,13 @@ class TestExtractionResultGating:
 
     def test_result_valid_when_brief_present_and_no_errors(self):
         raw = {"territory": "AE", "platform": "SVOD", "genres": ["Action"]}
-        brief, errors, unresolved, prov = _validate_extraction(raw)
+        brief, errors, unresolved, prov, _ = _validate_extraction(raw)
         assert brief is not None
         assert len(errors) == 0
 
     def test_result_valid_when_territory_missing(self):
         raw = {"platform": "SVOD", "genres": ["Action"]}
-        brief, errors, _, _ = _validate_extraction(raw)
+        brief, errors, _, _, _ = _validate_extraction(raw)
         assert brief is not None
         assert len(errors) == 0
 
@@ -635,7 +635,7 @@ class TestExtractionResultGating:
             "platform": "SVOD",
             "rights_start": "not-a-date",  # Will be unresolved
         }
-        brief, errors, unresolved, _ = _validate_extraction(raw)
+        brief, errors, unresolved, _, _ = _validate_extraction(raw)
         # Brief should still be valid (rights_start is optional)
         assert brief is not None
         assert any(u.field == "rights_start" for u in unresolved)

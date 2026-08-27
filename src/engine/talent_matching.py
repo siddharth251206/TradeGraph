@@ -9,19 +9,23 @@ from __future__ import annotations
 import re
 import unicodedata
 
-# Genre / platform tokens that must not be treated as person names
+# Genre / platform / conversational tokens that must not be treated as person names
 _NON_PERSON_TOKENS = frozenset({
     "action", "thriller", "thrillers", "comedy", "comedies", "drama", "dramas",
     "romance", "romances", "romantic", "horror", "fantasy", "war", "historical",
     "patriotic", "psychological", "sci", "fiction", "kids", "children", "biopic",
     "biopics", "documentary", "documentaries", "crime", "mystery", "mysteries",
-    "spy", "suspense", "animation", "violent", "violence", "excessive",
+    "spy", "suspense", "animation", "animated", "violent", "violence", "excessive",
     "streaming", "movies", "movie", "films", "film", "titles", "title", "content",
     "svod", "avod", "linear", "theatrical", "exclusive", "non", "indian",
     "hindi", "english", "arabic", "tamil", "telugu", "marathi", "urdu", "korean",
     "japanese", "french", "spanish", "bollywood",
-    "i", "want", "show", "give", "me", "looking", "for", "find",
-    "major", "popular", "famous", "famous", "top", "recent", "latest", "old",
+    "i", "want", "show", "give", "me", "looking", "for", "find", "provide", "recommend",
+    "suggest", "fetch", "bring", "get", "need", "require", "please", "can", "you",
+    "family", "oriented", "centric", "blockbuster", "superhit", "hit", "commercial",
+    "mass", "indie", "featured", "entertainer", "entertainers", "award", "winning",
+    "box", "office", "budget", "low", "high", "medium", "all",
+    "major", "popular", "famous", "top", "recent", "latest", "old",
     "classic", "new", "good", "best", "great", "big",
     "less", "more", "like", "but", "and", "or", "with", "without",
 })
@@ -41,10 +45,12 @@ def is_likely_person_name(name: str) -> bool:
     """Heuristic: reject genre/platform tokens; accept multi-token or long single names."""
     if not name or len(name) < 4:
         return False
-    # Use simple word split for heuristics before we crush the spaces
     words = re.sub(r"[^\w\s]", " ", name).split()
     words_lower = [w.lower() for w in words]
     if all(w in _NON_PERSON_TOKENS for w in words_lower):
+        return False
+    # If any word is a common verb or non-person token at the start/end, reject
+    if words_lower[0] in _NON_PERSON_TOKENS or words_lower[-1] in _NON_PERSON_TOKENS:
         return False
     if len(words) >= 2:
         return True
@@ -102,8 +108,6 @@ def match_requested_talent(
 
 
 # Temporal / quantifier prefixes that should be stripped before name extraction.
-# These appear in queries like "Last 10 years of Shah Rukh Khan movies" or
-# "Give me 5 films of Amitabh Bachchan" — the numeric/temporal phrase is not the name.
 _TEMPORAL_PREFIX_RE = re.compile(
     r"^(?:"
     r"last\s+\d+\s+years?\s+of\s+|"
@@ -122,12 +126,6 @@ def extract_person_names_from_text(text: str) -> tuple[list[str], str]:
     Extract likely person names from free-text buyer queries.
 
     Returns (names, match_type) where match_type is 'ANY' or 'ALL'.
-
-    Handles:
-    - "Shah Rukh Khan movies" → ['Shah Rukh Khan']
-    - "Last 10 years of Shah Rukh Khan movies" → ['Shah Rukh Khan']
-    - "Starring both SRK and Salman Khan" → ['Srk', 'Salman Khan'] (normalized)
-    - "Either Shah Rukh Khan or Salman Khan" → ['Shah Rukh Khan', 'Salman Khan'], match_type=ANY
     """
     patterns = [
         # Explicit talent introduction verbs: "starring", "featuring", "with", "directed by"
@@ -153,11 +151,9 @@ def extract_person_names_from_text(text: str) -> tuple[list[str], str]:
     for pat in patterns:
         for m in pat.finditer(text):
             raw = m.group(1).strip(" .,")
-            # Strip leading temporal/quantifier prefixes (e.g. "Last 10 years of", "Either")
             raw = _TEMPORAL_PREFIX_RE.sub("", raw).strip()
             if not raw:
                 continue
-            # Split multiple entities joined by conjunctions or commas
             parts = re.split(
                 r"\s*,\s*and\s+|\s+and\s+|\s+or\s+|\s*&\s*|\s*,\s*",
                 raw,
@@ -167,13 +163,13 @@ def extract_person_names_from_text(text: str) -> tuple[list[str], str]:
                 part = part.strip(" .,")
                 if not part:
                     continue
-                # Strip any remaining leading connectors ("either", "both")
                 part = _TEMPORAL_PREFIX_RE.sub("", part).strip()
                 if not part:
                     continue
-                # Strip trailing non-person tokens (genre adjectives, language words, etc.)
-                # e.g. "Shah Rukh Khan Romantic" → "Shah Rukh Khan"
                 words = part.split()
+                # Strip leading and trailing non-person tokens
+                while words and words[0].lower() in _NON_PERSON_TOKENS:
+                    words.pop(0)
                 while words and words[-1].lower() in _NON_PERSON_TOKENS:
                     words.pop()
                 if not words:

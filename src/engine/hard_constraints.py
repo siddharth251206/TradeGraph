@@ -36,6 +36,9 @@ def validate_hard_constraints(
     # -----------------------------------------------------------------------
     if brief.budget_type == BudgetConstraintType.HARD_CAP and brief.budget_max is not None:
         if candidate.price is not None:
+            if candidate.currency is None or candidate.currency != brief.budget_currency:
+                return False, f"Hard budget violation: Candidate currency ({candidate.currency}) does not match budget currency ({brief.budget_currency}). Safe comparison impossible."
+            
             # REQUIRES BUSINESS VALIDATION:
             # Does a "hard cap" mean strict mathematical <= budget_max, or is there a 
             # permissible negotiation threshold? We strictly enforce <= budget_max here.

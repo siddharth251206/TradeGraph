@@ -8,29 +8,9 @@ They are NOT the same as the API schemas (Pydantic models in src/api/schemas/).
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Optional
+import uuid as uuid_module
 from uuid import UUID
 
-
-@dataclass
-class BuyerBrief:
-    """Structured buyer brief — output of Stage 1 (Buyer Intelligence)."""
-
-    raw_text: str
-    territory: str
-    platform: str | None = None
-    budget_max: float | None = None
-    budget_currency: str | None = None
-    window_start: date | None = None
-    genres: list[str] = field(default_factory=list)
-    language: str | None = None
-    positive_preferences: list[str] = field(default_factory=list)
-    requested_talent: list[str] = field(default_factory=list)
-    talent_match_type: str = "ALL"
-    negative_preferences: list[str] = field(default_factory=list)
-    subtitles_required: list[str] = field(default_factory=list)
-    dubbing_required: list[str] = field(default_factory=list)
-    max_titles: int = 10
-    include_exploration: bool = True
 
 
 @dataclass
@@ -61,6 +41,7 @@ class Candidate:
     # --- Slate metadata (filled by Stage 5) ---
     slate_role: str = ""  # 'anchor', 'direct_match', 'filler', 'exploration'
     confidence: float = 0.0
+    headline: str = ""   # Single-sentence summary explanation (two-tier explainability)
     explanations: list[str] = field(default_factory=list)
 
     # --- Talent match details ---
@@ -82,6 +63,35 @@ class Candidate:
     buyer_fit_is_fallback: bool = False   # True when buyer has no history (cold-start)
     budget_fit_is_fallback: bool = False  # True when price is unknown
 
+    # --- Iteration 2: Rights timing metadata (from rights domain layer) ---
+    rights_expiry_date: date | None = None
+    rights_available_from: date | None = None
+    days_until_expiry: int | None = None
+    days_until_available: int | None = None
+    avail_window_start: date | None = None
+    avail_window_end: date | None = None
+    rights_timing_status: str = ""       # RightsTimingStatus value
+    rights_display_status: str = ""      # e.g. "Available now", "Expiring soon (2026-09-15)"
+    rights_display_detail: str = ""      # Factual detail for seller UI
+    rights_data_type: str | None = None  # 'Confirmed - Public' / 'Estimated - Industry Benchmark'
+    rights_exclusivity: str | None = None
+    rights_buyer_licensee: str | None = None
+    rights_source_id: str | None = None  # Source rights ID (RR-xxxx)
+    holdback_days: int | None = None     # Holdback period in days from source data
+    rights_language: str | None = None   # Language of the resolved rights unit (provenance for surfaced price)
+
+    # --- Bundle value components (Iteration 3: Strategic bundle selection) ---
+    bundle_value: float = 0.0                      # Total bundle-level value
+    bundle_value_components: object | None = None  # BundleValueComponents dataclass
+
+
+@dataclass
+class Bundle:
+    """A commercial bundle of titles recommended together."""
+    bundle_id: UUID = field(default_factory=uuid_module.uuid4)
+    bundle_name: str = ""
+    rationale: str = ""
+    titles: list[Candidate] = field(default_factory=list)
 
 @dataclass
 class Slate:
@@ -91,6 +101,7 @@ class Slate:
     buyer_account_id: int | None
     profile_mode: str  # 'cold_start', 'baseline', 'pivot'
     titles: list[Candidate] = field(default_factory=list)
+    bundle: Bundle | None = None
     fallback_warning: Optional[str] = None
 
     # --- Pipeline metadata ---
@@ -101,6 +112,10 @@ class Slate:
     embedding_model: str | None = None
     talent_matching_candidates: int | None = None
     talent_nonmatching_candidates: int | None = None
+
+    # --- Bundle strategy metadata (Iteration 3) ---
+    bundle_selection_mode: str | None = None  # 'strategic_value_function' or 'greedy_top_n'
+    bundle_value_weights: dict | None = None  # Value weights when strategic mode used
 
     # --- Latency ---
     stage1_ms: int = 0

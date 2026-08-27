@@ -215,9 +215,10 @@ async def readiness_check():
 # ---------------------------------------------------------------------------
 # API Routes (imported from route modules)
 # ---------------------------------------------------------------------------
-from src.api.routes import recommend, feedback, buyers, admin, rights, buyer_intelligence  # noqa: E402
+from src.api.routes import recommend, feedback, buyers, admin, rights, buyer_intelligence, stream  # noqa: E402
 
 app.include_router(recommend.router, prefix="/api/v1", tags=["recommendations"])
+app.include_router(stream.router, prefix="/api/v1", tags=["recommendations-stream"])
 app.include_router(buyer_intelligence.router, prefix="/api/v1", tags=["buyer-intelligence"])
 app.include_router(rights.router, prefix="/api/v1", tags=["rights"])
 app.include_router(feedback.router, prefix="/api/v1", tags=["feedback"])

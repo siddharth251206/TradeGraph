@@ -6,6 +6,7 @@ Request/response models for POST /api/v1/recommend
 
 from datetime import date
 from uuid import UUID
+from typing import Optional
 
 from pydantic import BaseModel, Field
 
@@ -20,6 +21,10 @@ class RecommendRequest(BaseModel):
     buyer_account_id: int | None = Field(
         default=None,
         description="Internal buyer account ID. Null for cold-start / unknown buyer.",
+    )
+    include_buyer_history: bool = Field(
+        default=False,
+        description="Explicit seller toggle to include buyer history in the recommendation.",
     )
     brief_text: str = Field(
         ...,
@@ -114,6 +119,10 @@ class RecommendRequest(BaseModel):
         default=None, 
         description="Free-text content preferences."
     )
+    previous_request_id: UUID | None = Field(
+        default=None,
+        description="If set, this is a follow-up to a previous recommendation request. The engine will merge this query's intent with the previous StructuredBrief.",
+    )
 
 
 class ScoreBreakdown(BaseModel):
@@ -148,6 +157,7 @@ class SlateTitle(BaseModel):
     unmatched_talent: list[str] | None = None
 
     explanations: list[str] = Field(description="Human-readable reasons for this recommendation")
+    headline: str | None = Field(default=None, description="Single-sentence summary explanation")
     price: float | None = None
     currency: str | None = None
     confidence: float | None = None
@@ -159,6 +169,7 @@ class BuyerAccountSummary(BaseModel):
     id: int | None = None
     name: str | None = None
     profile_mode: str = Field(description="'cold_start', 'baseline', 'pivot'")
+    history_used: bool = Field(default=False, description="Whether buyer history was explicitly included in scoring")
 
 
 class LatencyBreakdown(BaseModel):
@@ -196,7 +207,7 @@ class RecommendationMetadata(BaseModel):
     )
     
     # --- Diagnostics ---
-    extraction_mode: str | None = Field(default=None, description="Mode of extraction, e.g., 'ollama', 'gemini', 'rule_based'")
+    extraction_mode: str | None = Field(default=None, description="Mode of extraction: 'rule_based', 'rule_based_fallback'")
     extraction_model: str | None = Field(default=None, description="Model used for extraction, if applicable")
     raw_llm_output: str | None = Field(default=None, description="Raw response text from the LLM")
     extracted_brief_json: dict | None = Field(default=None, description="The validated StructuredBrief JSON")
@@ -204,14 +215,27 @@ class RecommendationMetadata(BaseModel):
     talent_matching_candidates: int | None = Field(default=None, description="Count of legally eligible titles that passed the explicit talent gate")
     talent_nonmatching_candidates: int | None = Field(default=None, description="Count of legally eligible titles that failed the explicit talent gate")
 
+    # --- Hybrid Escalation Diagnostics ---
+    llm_attempted: bool = Field(default=False, description="True if LLM was called for this query")
+    escalation_reason: str | None = Field(default=None, description="Why LLM escalation was triggered (e.g. 'semantic_negation', 'reference_title')")
+    llm_fallback_reason: str | None = Field(default=None, description="If LLM was attempted but failed, why we fell back to rule-based")
+
+
+class BundleResponse(BaseModel):
+    """The commercial bundle returned to the seller."""
+    rationale: str
+    titles: list[SlateTitle]
+
 
 class RecommendResponse(BaseModel):
     """Response body for POST /api/v1/recommend."""
 
     request_id: UUID
     buyer_account: BuyerAccountSummary
-    slate: list[SlateTitle]
+    bundle: BundleResponse | None = None
+    slate: list[SlateTitle] = Field(default_factory=list, description="Legacy field. Use bundle.titles instead.")
     metadata: RecommendationMetadata
+    warnings: list[str] = Field(default_factory=list, description="Any top-level warnings about the recommendation")
     slate_empty_reason: str | None = Field(
         default=None,
         description="Populated when slate is empty — describes why no titles were returned",
@@ -251,3 +275,17 @@ class FeedbackResponse(BaseModel):
 
     feedback_id: int
     status: str = "accepted"
+
+
+class AutoRecommendRequest(BaseModel):
+    """Request body for POST /api/v1/recommend/auto."""
+    buyer_account_id: int
+    triggers: list[str] = Field(description="Trigger texts (briefs, notes, etc) to auto-process.")
+
+
+class AutoRecommendResponse(BaseModel):
+    """Response body for POST /api/v1/recommend/auto."""
+    buyer_account_id: int
+    status: str
+    processed_count: int
+    queued_count: int

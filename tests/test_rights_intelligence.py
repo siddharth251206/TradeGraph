@@ -202,6 +202,7 @@ class TestResolutionRules:
                 territory="AE",
                 rights_start=TODAY + timedelta(days=10),
                 rights_end=TODAY + timedelta(days=90),
+                future_availability_ok=True,
             )
         )
         assert result.resolution_state == ResolutionState.AVAILABLE
@@ -567,3 +568,601 @@ class TestEndToEndExclusion:
         assert len(result.resolution_reason) > 0
         assert "SOLD" in result.resolution_reason.upper() or "sold" in result.resolution_reason.lower()
         assert result.crm_contract_no is not None
+
+
+# =============================================================================
+# 7. Rights Proxy Data Lineage Boundary
+# =============================================================================
+
+class TestRightsProxyBoundary:
+    """
+    Tests that canonical RightsUnit fields correctly survive the RightsProxy
+    translation boundary during production RightsIntelligenceService.evaluate().
+    """
+
+    def test_production_boundary_provenance_preservation(self):
+        # 1. Setup Mock DB Session
+        mock_db = MagicMock()
+        
+        # Mock Territory
+        mock_terr = MagicMock()
+        mock_terr.id = 1
+        
+        # Mock Title
+        mock_title = MagicMock()
+        mock_title.id = 100
+        mock_title.title = "Test Movie"
+        mock_title.crm_title_name = "Test Movie CRM"
+        
+        # Setup mock db.query().filter().first() / all()
+        def mock_query_side_effect(model, *args):
+            query_mock = MagicMock()
+            if model.__name__ == "Title":
+                query_mock.filter.return_value.all.return_value = [mock_title]
+            elif model.__name__ == "Territory":
+                query_mock.filter.return_value.first.return_value = mock_terr
+            elif model.__name__ == "RightsTypeLookup":
+                mock_rt = MagicMock()
+                mock_rt.id = 1
+                query_mock.filter.return_value.first.return_value = mock_rt
+            elif model.__name__ == "RightsUnit":
+                # Create two distinct eligible RightsUnits to ensure the resolver 
+                # picks one deterministically and preserves its exact fields.
+                
+                # Unit A (Better window, so it gets picked)
+                unit_a = MagicMock()
+                unit_a.id = 1
+                unit_a.title_id = 100
+                unit_a.contract_id = "CTR-A"
+                unit_a.valid_from = TODAY - timedelta(days=50)
+                unit_a.valid_to = TODAY + timedelta(days=50)
+                unit_a.exclusivity = True
+                unit_a.price = 100.0
+                unit_a.currency = "USD"
+                unit_a.data_type = "canonical_a"
+                unit_a.buyer_licensee = "Buyer A"
+                unit_a.source_rights_id = "SRC-A"
+                unit_a.from_episode = None
+                unit_a.to_episode = None
+                
+                avail_a = MagicMock()
+                avail_a.availability_status = "available"
+                avail_a.blocked_reason = None
+                
+                # Unit B (Narrower window, so it loses)
+                unit_b = MagicMock()
+                unit_b.id = 2
+                unit_b.title_id = 100
+                unit_b.contract_id = "CTR-B"
+                unit_b.valid_from = TODAY - timedelta(days=10)
+                unit_b.valid_to = TODAY + timedelta(days=10)
+                unit_b.exclusivity = True
+                unit_b.price = 200.0
+                unit_b.currency = "EUR"
+                unit_b.data_type = "canonical_b"
+                unit_b.buyer_licensee = "Buyer B"
+                unit_b.source_rights_id = "SRC-B"
+                unit_b.from_episode = None
+                unit_b.to_episode = None
+                
+                avail_b = MagicMock()
+                avail_b.availability_status = "available"
+                avail_b.blocked_reason = None
+                
+                # Return tuple list: [(RightsUnit, RightsAvailability), ...]
+                # Order shouldn't matter, resolve_rights picks the wider window (Unit A).
+                
+                # Mock the exact chain: outerjoin -> filter (territory/title) -> filter (rights_type) -> all()
+                # We need to catch calls dynamically or set .all.return_value at multiple levels to be safe
+                mock_query = MagicMock()
+                mock_query.all.return_value = [(unit_b, avail_b), (unit_a, avail_a)]
+                
+                # Make every chained call return the same mock that has the .all() return value
+                query_mock.outerjoin.return_value = mock_query
+                mock_query.filter.return_value = mock_query
+                mock_query.outerjoin.return_value = mock_query
+            return query_mock
+            
+        mock_db.query.side_effect = mock_query_side_effect
+
+        # 2. Run Evaluate
+        service = RightsIntelligenceService(engine_session=mock_db, rights_data_version="v1")
+        b = StructuredBrief(territory="AE", platform="SVOD")
+        universe = service.evaluate(brief=b, all_title_ids=[100])
+        
+        # 3. Assertions
+        assert len(universe.evaluations) == 1
+        ev = universe.evaluations[0]
+        
+        assert ev.is_eligible, "The title should be eligible"
+        
+        # A, B, C: Provenance fields must survive the proxy boundary
+        # D: All three values must belong to the SAME selected rights unit (Unit A)
+        assert ev.crm_contract_no == "CTR-A"
+        assert ev.data_type == "canonical_a", "data_type did not survive the production boundary or wrong unit picked"
+        assert ev.buyer_licensee == "Buyer A", "buyer_licensee did not survive the production boundary or wrong unit picked"
+        assert ev.source_rights_id == "SRC-A", "source_rights_id did not survive the production boundary or wrong unit picked"
+        
+    def test_production_boundary_none_semantics(self):
+        """If the canonical field is None, it must remain None without fallback values."""
+        mock_db = MagicMock()
+        mock_terr = MagicMock()
+        mock_terr.id = 1
+        mock_title = MagicMock()
+        mock_title.id = 100
+        mock_title.title = "Test Movie"
+        mock_title.crm_title_name = "Test Movie CRM"
+        
+        def mock_query_side_effect(model, *args):
+            query_mock = MagicMock()
+            if model.__name__ == "Title":
+                query_mock.filter.return_value.all.return_value = [mock_title]
+            elif model.__name__ == "Territory":
+                query_mock.filter.return_value.first.return_value = mock_terr
+            elif model.__name__ == "RightsTypeLookup":
+                mock_rt = MagicMock()
+                mock_rt.id = 1
+                query_mock.filter.return_value.first.return_value = mock_rt
+            elif model.__name__ == "RightsUnit":
+                unit_none = MagicMock()
+                unit_none.id = 1
+                unit_none.title_id = 100
+                unit_none.contract_id = "CTR-NONE"
+                unit_none.valid_from = TODAY - timedelta(days=50)
+                unit_none.valid_to = TODAY + timedelta(days=50)
+                unit_none.exclusivity = True
+                unit_none.price = 100.0
+                unit_none.currency = "USD"
+                # explicitly None
+                unit_none.data_type = None
+                unit_none.buyer_licensee = None
+                unit_none.source_rights_id = None
+                unit_none.from_episode = None
+                unit_none.to_episode = None
+                
+                avail_none = MagicMock()
+                avail_none.availability_status = "available"
+                avail_none.blocked_reason = None
+                
+                mock_query = MagicMock()
+                mock_query.all.return_value = [(unit_none, avail_none)]
+                query_mock.outerjoin.return_value = mock_query
+                mock_query.filter.return_value = mock_query
+                mock_query.outerjoin.return_value = mock_query
+            return query_mock
+            
+        mock_db.query.side_effect = mock_query_side_effect
+
+        service = RightsIntelligenceService(engine_session=mock_db, rights_data_version="v1")
+        universe = service.evaluate(brief=StructuredBrief(territory="AE", platform="SVOD"), all_title_ids=[100])
+        
+        ev = universe.evaluations[0]
+        assert ev.data_type is None, "None semantics broken for data_type"
+        assert ev.buyer_licensee is None, "None semantics broken for buyer_licensee"
+        assert ev.source_rights_id is None, "None semantics broken for source_rights_id"
+
+
+    def test_production_boundary_data_type_precedence(self):
+        # Setup Mock DB Session
+        mock_db = MagicMock()
+        mock_terr = MagicMock()
+        mock_terr.id = 1
+        mock_title = MagicMock()
+        mock_title.id = 100
+        mock_title.title = "Test Movie"
+        mock_title.crm_title_name = "Test Movie CRM"
+        
+        def mock_query_side_effect(model, *args):
+            query_mock = MagicMock()
+            if model.__name__ == "Title":
+                query_mock.filter.return_value.all.return_value = [mock_title]
+            elif model.__name__ == "Territory":
+                query_mock.filter.return_value.first.return_value = mock_terr
+            elif model.__name__ == "RightsTypeLookup":
+                mock_rt = MagicMock()
+                mock_rt.id = 1
+                query_mock.filter.return_value.first.return_value = mock_rt
+            elif model.__name__ == "RightsUnit":
+                # Create two distinct eligible RightsUnits with same window/status
+                
+                # Unit A: Mock
+                unit_a = MagicMock()
+                unit_a.id = 1
+                unit_a.title_id = 100
+                unit_a.contract_id = "CTR-MOCK"
+                unit_a.valid_from = TODAY - timedelta(days=50)
+                unit_a.valid_to = TODAY + timedelta(days=50)
+                unit_a.exclusivity = True
+                unit_a.price = 100.0
+                unit_a.currency = "USD"
+                unit_a.data_type = "Mock/Development"
+                unit_a.buyer_licensee = None
+                unit_a.source_rights_id = None
+                unit_a.from_episode = None
+                unit_a.to_episode = None
+                
+                avail_a = MagicMock()
+                avail_a.availability_status = "available"
+                avail_a.blocked_reason = None
+                
+                # Unit B: Confirmed
+                unit_b = MagicMock()
+                unit_b.id = 2
+                unit_b.title_id = 100
+                unit_b.contract_id = "CTR-REAL"
+                unit_b.valid_from = TODAY - timedelta(days=50)
+                unit_b.valid_to = TODAY + timedelta(days=50)
+                unit_b.exclusivity = True
+                unit_b.price = 200.0
+                unit_b.currency = "USD"
+                unit_b.data_type = "Confirmed - Public"
+                unit_b.buyer_licensee = None
+                unit_b.source_rights_id = None
+                unit_b.from_episode = None
+                unit_b.to_episode = None
+                
+                avail_b = MagicMock()
+                avail_b.availability_status = "available"
+                avail_b.blocked_reason = None
+                
+                mock_query = MagicMock()
+                # Yield both mock and real. The logic should pick the real one.
+                mock_query.all.return_value = [(unit_a, avail_a), (unit_b, avail_b)]
+                query_mock.outerjoin.return_value = mock_query
+                mock_query.filter.return_value = mock_query
+                mock_query.outerjoin.return_value = mock_query
+            return query_mock
+            
+        mock_db.query.side_effect = mock_query_side_effect
+
+        service = RightsIntelligenceService(engine_session=mock_db, rights_data_version="v1")
+        universe = service.evaluate(brief=StructuredBrief(territory="AE", platform="SVOD"), all_title_ids=[100])
+        
+        ev = universe.evaluations[0]
+        # Prove that real is chosen over mock when both are available and have same windows
+        assert ev.rights_record_id == 2
+        assert ev.data_type == "Confirmed - Public"
+        assert ev.crm_contract_no == "CTR-REAL"
+
+    def test_production_boundary_holdback_preservation(self):
+        """
+        P1-2: holdback_days must survive the real production boundary
+        (RightsUnit → RightsProxy → resolve_rights → RightsEvaluation) and
+        must belong to the SAME rights unit that was actually selected.
+
+        The existing test_holdback_lineage.py suite only exercises the mock
+        resolve_rights() path. This test protects the canonical ORM path:
+        deleting the RightsProxy holdback line would silently break production
+        while leaving the mock-path tests green.
+        """
+        mock_db = MagicMock()
+        mock_terr = MagicMock()
+        mock_terr.id = 1
+        mock_title = MagicMock()
+        mock_title.id = 100
+        mock_title.title = "Holdback Movie"
+        mock_title.crm_title_name = "Holdback Movie CRM"
+
+        def mock_query_side_effect(model, *args):
+            query_mock = MagicMock()
+            if model.__name__ == "Title":
+                query_mock.filter.return_value.all.return_value = [mock_title]
+            elif model.__name__ == "Territory":
+                query_mock.filter.return_value.first.return_value = mock_terr
+            elif model.__name__ == "RightsTypeLookup":
+                mock_rt = MagicMock()
+                mock_rt.id = 1
+                query_mock.filter.return_value.first.return_value = mock_rt
+            elif model.__name__ == "RightsUnit":
+                # Unit A: wider window → selected. holdback=30.
+                unit_a = MagicMock()
+                unit_a.id = 1
+                unit_a.title_id = 100
+                unit_a.contract_id = "CTR-A"
+                unit_a.valid_from = TODAY - timedelta(days=50)
+                unit_a.valid_to = TODAY + timedelta(days=50)
+                unit_a.exclusivity = True
+                unit_a.price = 100.0
+                unit_a.currency = "USD"
+                unit_a.data_type = "Confirmed - Public"
+                unit_a.buyer_licensee = None
+                unit_a.source_rights_id = None
+                unit_a.from_episode = None
+                unit_a.to_episode = None
+                unit_a.holdback_days = 30
+
+                avail_a = MagicMock()
+                avail_a.availability_status = "available"
+                avail_a.blocked_reason = None
+
+                # Unit B: narrower window → not selected. holdback=90.
+                unit_b = MagicMock()
+                unit_b.id = 2
+                unit_b.title_id = 100
+                unit_b.contract_id = "CTR-B"
+                unit_b.valid_from = TODAY - timedelta(days=10)
+                unit_b.valid_to = TODAY + timedelta(days=10)
+                unit_b.exclusivity = True
+                unit_b.price = 200.0
+                unit_b.currency = "USD"
+                unit_b.data_type = "Confirmed - Public"
+                unit_b.buyer_licensee = None
+                unit_b.source_rights_id = None
+                unit_b.from_episode = None
+                unit_b.to_episode = None
+                unit_b.holdback_days = 90
+
+                avail_b = MagicMock()
+                avail_b.availability_status = "available"
+                avail_b.blocked_reason = None
+
+                mock_query = MagicMock()
+                mock_query.all.return_value = [(unit_b, avail_b), (unit_a, avail_a)]
+                query_mock.outerjoin.return_value = mock_query
+                mock_query.filter.return_value = mock_query
+                mock_query.outerjoin.return_value = mock_query
+            return query_mock
+
+        mock_db.query.side_effect = mock_query_side_effect
+
+        service = RightsIntelligenceService(engine_session=mock_db, rights_data_version="v1")
+        universe = service.evaluate(brief=StructuredBrief(territory="AE", platform="SVOD"), all_title_ids=[100])
+
+        ev = universe.evaluations[0]
+        assert ev.is_eligible
+        # holdback must be the SELECTED unit's value, not the loser's.
+        assert ev.rights_record_id == 1
+        assert ev.holdback_days == 30, "holdback_days did not survive the production boundary or wrong unit picked"
+
+    def test_production_boundary_holdback_none_semantics(self):
+        """A null canonical holdback_days must remain None (no fabrication) at the production boundary."""
+        mock_db = MagicMock()
+        mock_terr = MagicMock()
+        mock_terr.id = 1
+        mock_title = MagicMock()
+        mock_title.id = 100
+        mock_title.title = "No Holdback Movie"
+        mock_title.crm_title_name = "No Holdback Movie CRM"
+
+        def mock_query_side_effect(model, *args):
+            query_mock = MagicMock()
+            if model.__name__ == "Title":
+                query_mock.filter.return_value.all.return_value = [mock_title]
+            elif model.__name__ == "Territory":
+                query_mock.filter.return_value.first.return_value = mock_terr
+            elif model.__name__ == "RightsTypeLookup":
+                mock_rt = MagicMock()
+                mock_rt.id = 1
+                query_mock.filter.return_value.first.return_value = mock_rt
+            elif model.__name__ == "RightsUnit":
+                unit = MagicMock()
+                unit.id = 1
+                unit.title_id = 100
+                unit.contract_id = "CTR-NONE"
+                unit.valid_from = TODAY - timedelta(days=50)
+                unit.valid_to = TODAY + timedelta(days=50)
+                unit.exclusivity = True
+                unit.price = 100.0
+                unit.currency = "USD"
+                unit.data_type = "Confirmed - Public"
+                unit.buyer_licensee = None
+                unit.source_rights_id = None
+                unit.from_episode = None
+                unit.to_episode = None
+                unit.holdback_days = None  # explicitly null
+
+                avail = MagicMock()
+                avail.availability_status = "available"
+                avail.blocked_reason = None
+
+                mock_query = MagicMock()
+                mock_query.all.return_value = [(unit, avail)]
+                query_mock.outerjoin.return_value = mock_query
+                mock_query.filter.return_value = mock_query
+                mock_query.outerjoin.return_value = mock_query
+            return query_mock
+
+        mock_db.query.side_effect = mock_query_side_effect
+
+        service = RightsIntelligenceService(engine_session=mock_db, rights_data_version="v1")
+        universe = service.evaluate(brief=StructuredBrief(territory="AE", platform="SVOD"), all_title_ids=[100])
+
+        ev = universe.evaluations[0]
+        assert ev.is_eligible
+        assert ev.holdback_days is None, "None semantics broken for holdback_days at production boundary"
+
+    def test_production_boundary_holdback_is_not_a_timing_gate(self):
+        """
+        holdback_days is provenance/metadata, NOT a competing timing authority.
+        valid_from / valid_to remain the availability authority at the real
+        production boundary: a future window is FUTURE (ineligible) even with
+        holdback_days=0, and the holdback value still propagates truthfully.
+        """
+        mock_db = MagicMock()
+        mock_terr = MagicMock()
+        mock_terr.id = 1
+        mock_title = MagicMock()
+        mock_title.id = 100
+        mock_title.title = "Future Window Movie"
+        mock_title.crm_title_name = "Future Window Movie CRM"
+
+        def mock_query_side_effect(model, *args):
+            query_mock = MagicMock()
+            if model.__name__ == "Title":
+                query_mock.filter.return_value.all.return_value = [mock_title]
+            elif model.__name__ == "Territory":
+                query_mock.filter.return_value.first.return_value = mock_terr
+            elif model.__name__ == "RightsTypeLookup":
+                mock_rt = MagicMock()
+                mock_rt.id = 1
+                query_mock.filter.return_value.first.return_value = mock_rt
+            elif model.__name__ == "RightsUnit":
+                unit = MagicMock()
+                unit.id = 1
+                unit.title_id = 100
+                unit.contract_id = "CTR-FUTURE"
+                unit.valid_from = TODAY + timedelta(days=60)  # future window
+                unit.valid_to = TODAY + timedelta(days=400)
+                unit.exclusivity = True
+                unit.price = 100.0
+                unit.currency = "USD"
+                unit.data_type = "Confirmed - Public"
+                unit.buyer_licensee = None
+                unit.source_rights_id = None
+                unit.from_episode = None
+                unit.to_episode = None
+                unit.holdback_days = 0  # zero holdback must NOT force availability
+
+                avail = MagicMock()
+                avail.availability_status = "available"
+                avail.blocked_reason = None
+
+                mock_query = MagicMock()
+                mock_query.all.return_value = [(unit, avail)]
+                query_mock.outerjoin.return_value = mock_query
+                mock_query.filter.return_value = mock_query
+                mock_query.outerjoin.return_value = mock_query
+            return query_mock
+
+        mock_db.query.side_effect = mock_query_side_effect
+
+        service = RightsIntelligenceService(engine_session=mock_db, rights_data_version="v1")
+        universe = service.evaluate(brief=StructuredBrief(territory="AE", platform="SVOD"), all_title_ids=[100])
+
+        ev = universe.evaluations[0]
+        # valid_from is the authority: future window is not available regardless of holdback.
+        assert ev.resolution_state == ResolutionState.FUTURE
+        assert not ev.is_eligible
+        # holdback still propagates truthfully (0 preserved, not coerced to None).
+        assert ev.holdback_days == 0
+
+
+# =============================================================================
+# 8. Constructor Contract Tests
+# =============================================================================
+
+class TestConstructorContract:
+    """
+    Tests that RightsIntelligenceService correctly honors its constructor contracts
+    and propagates configuration (like expiry_soon_days) through to resolution.
+    """
+
+    def test_expiry_soon_days_propagates_from_constructor(self):
+        """
+        Prove that `expiry_soon_days` passed to the constructor actually makes it 
+        down into the resolve_rights behavior during evaluate().
+        """
+        mock_db = MagicMock()
+        mock_terr = MagicMock()
+        mock_terr.id = 1
+        mock_title = MagicMock()
+        mock_title.id = 100
+        mock_title.title = "Expiring Title"
+        mock_title.crm_title_name = "Expiring Title CRM"
+
+        def mock_query_side_effect(model, *args):
+            query_mock = MagicMock()
+            if model.__name__ == "Title":
+                query_mock.filter.return_value.all.return_value = [mock_title]
+            elif model.__name__ == "Territory":
+                query_mock.filter.return_value.first.return_value = mock_terr
+            elif model.__name__ == "RightsTypeLookup":
+                mock_rt = MagicMock()
+                mock_rt.id = 1
+                query_mock.filter.return_value.first.return_value = mock_rt
+            elif model.__name__ == "RightsUnit":
+                # Create a unit that expires in exactly 10 days
+                unit = MagicMock()
+                unit.id = 1
+                unit.title_id = 100
+                unit.contract_id = "EXP-10"
+                unit.valid_from = TODAY - timedelta(days=50)
+                unit.valid_to = TODAY + timedelta(days=10)
+                unit.exclusivity = True
+                unit.price = 100.0
+                unit.currency = "USD"
+                
+                avail = MagicMock()
+                avail.availability_status = "available"
+                avail.blocked_reason = None
+                
+                mock_query = MagicMock()
+                mock_query.all.return_value = [(unit, avail)]
+                query_mock.outerjoin.return_value = mock_query
+                mock_query.filter.return_value = mock_query
+                mock_query.outerjoin.return_value = mock_query
+            return query_mock
+            
+        mock_db.query.side_effect = mock_query_side_effect
+
+        # 1. Test with default (0). It should NOT be flagged as expiring soon.
+        service_default = RightsIntelligenceService(engine_session=mock_db, rights_data_version="v1")
+        universe_default = service_default.evaluate(brief=StructuredBrief(territory="US", platform="SVOD"), all_title_ids=[100])
+        ev_default = universe_default.evaluations[0]
+        assert ev_default.rights_timing_status == "AVAILABLE_NOW"
+
+        # 2. Test with configured expiry_soon_days (30). It SHOULD be flagged.
+        service_configured = RightsIntelligenceService(
+            engine_session=mock_db, 
+            rights_data_version="v1",
+            expiry_soon_days=30
+        )
+        universe_configured = service_configured.evaluate(brief=StructuredBrief(territory="US", platform="SVOD"), all_title_ids=[100])
+        ev_configured = universe_configured.evaluations[0]
+        assert ev_configured.rights_timing_status == "EXPIRING_SOON"
+
+
+    def test_rights_display_status_populated(self):
+        """
+        Prove that rights_display_status is populated for RightsEvaluation to fulfill the pipeline stage contract.
+        """
+        mock_db = MagicMock()
+        mock_terr = MagicMock()
+        mock_terr.id = 1
+        mock_title = MagicMock()
+        mock_title.id = 100
+        mock_title.title = "Available Title"
+        mock_title.crm_title_name = "Available Title CRM"
+
+        def mock_query_side_effect(model, *args):
+            query_mock = MagicMock()
+            if model.__name__ == "Title":
+                query_mock.filter.return_value.all.return_value = [mock_title]
+            elif model.__name__ == "Territory":
+                query_mock.filter.return_value.first.return_value = mock_terr
+            elif model.__name__ == "RightsTypeLookup":
+                mock_rt = MagicMock()
+                mock_rt.id = 1
+                query_mock.filter.return_value.first.return_value = mock_rt
+            elif model.__name__ == "RightsUnit":
+                unit = MagicMock()
+                unit.id = 1
+                unit.title_id = 100
+                unit.contract_id = "AVAIL-1"
+                unit.valid_from = TODAY - timedelta(days=50)
+                unit.valid_to = TODAY + timedelta(days=50)
+                unit.exclusivity = True
+                unit.price = 100.0
+                unit.currency = "USD"
+                
+                avail = MagicMock()
+                avail.availability_status = "available"
+                avail.blocked_reason = None
+                
+                mock_query = MagicMock()
+                mock_query.all.return_value = [(unit, avail)]
+                query_mock.outerjoin.return_value = mock_query
+                mock_query.filter.return_value = mock_query
+                mock_query.outerjoin.return_value = mock_query
+            return query_mock
+            
+        mock_db.query.side_effect = mock_query_side_effect
+
+        service = RightsIntelligenceService(engine_session=mock_db, rights_data_version="v1")
+        universe = service.evaluate(brief=StructuredBrief(territory="US", platform="SVOD"), all_title_ids=[100])
+        ev = universe.evaluations[0]
+        
+        # Prove the field exists and contains the expected string for "AVAILABLE_NOW"
+        assert hasattr(ev, "rights_display_status")
+        assert "Available now" in ev.rights_display_status
+

@@ -156,7 +156,104 @@ class Title(Base):
 
 
 # =============================================================================
-# Rights (Engine's derived view, built from CRM contracts)
+# Rights (Canonical Domain Model - Iteration 3)
+# =============================================================================
+
+class RightsTypeLookup(Base):
+    """Lookup table for rights types."""
+    __tablename__ = "rights_type_lookup"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    category = Column(String(50), nullable=False, comment="e.g. Streaming, Broadcast, Theatrical")
+    code = Column(String(50), nullable=False, unique=True, comment="e.g. SVOD, TVOD, Free TV")
+    description = Column(Text, nullable=True)
+
+    def __repr__(self):
+        return f"<RightsTypeLookup(code={self.code!r})>"
+
+
+class RightsUnit(Base):
+    """Canonical rights unit representing commercial inventory.
+    
+    Unique on: (title_id, territory_id, rights_type_id, language, window_type, contract_id)
+    """
+    __tablename__ = "rights_units"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    title_id = Column(Integer, ForeignKey("titles.id"), nullable=False)
+    # contracts table doesn't exist yet; storing contract_no directly for now
+    contract_id = Column(String(50), nullable=False, comment="Mapped to crm_contract_no")
+
+    territory_id = Column(SmallInteger, ForeignKey("territories.id"), nullable=False)
+    rights_type_id = Column(Integer, ForeignKey("rights_type_lookup.id"), nullable=False)
+
+    window_type = Column(String(100), nullable=True)
+    valid_from = Column(Date, nullable=True)
+    valid_to = Column(Date, nullable=True)
+
+    exclusivity = Column(Boolean, nullable=True)
+    language = Column(String(100), nullable=True)
+    duration_years = Column(Integer, nullable=True)
+    holdback_days = Column(Integer, nullable=True)
+
+    licensee_type = Column(String(50), nullable=True, comment="Direct, Sub-licensed, Aggregator")
+    # companies table doesn't exist yet
+    licensee_company_id = Column(String(300), nullable=True, comment="Mapped to buyer_licensee string")
+
+    price = Column(Numeric(15, 2), nullable=True)
+    currency = Column(String(10), nullable=True, comment="Currency of the price")
+    data_type = Column(String(50), nullable=True, comment="Confirmed, Draft, Estimated")
+    status = Column(String(50), nullable=False, default="Active", comment="Active, Expired, Terminated, On Hold, Reserved")
+
+    # Source provenance
+    source_rights_id = Column(String(50), nullable=True, unique=True)
+    platform_id = Column(SmallInteger, ForeignKey("platforms.id"), nullable=True)  # Preserved from old schema for now
+
+    created_by = Column(String(100), nullable=True)
+    created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+    updated_at = Column(DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow)
+    version = Column(Integer, nullable=False, default=1)
+
+    title = relationship("Title", lazy="select")
+    territory = relationship("Territory", lazy="select")
+    rights_type = relationship("RightsTypeLookup", lazy="select")
+
+    __table_args__ = (
+        UniqueConstraint(
+            "title_id", "territory_id", "rights_type_id", "language", "window_type", "contract_id",
+            name="uq_rights_unit_identity"
+        ),
+    )
+
+
+class RightsAvailability(Base):
+    """Authoritative source for checking/claiming commercial rights inventory."""
+    __tablename__ = "rights_availability"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    rights_id = Column(Integer, ForeignKey("rights_units.id", ondelete="CASCADE"), nullable=False)
+
+    availability_status = Column(
+        String(50), 
+        nullable=False, 
+        default="available",
+        comment="available, reserved, booked, on_hold, expired, blocked"
+    )
+
+    # deals table doesn't exist yet
+    reserved_for_deal_id = Column(String(50), nullable=True)
+    booked_for_deal_id = Column(String(50), nullable=True)
+
+    hold_expiry = Column(DateTime, nullable=True)
+    available_from = Column(Date, nullable=True)
+    available_until = Column(Date, nullable=True)
+    blocked_reason = Column(Text, nullable=True)
+    last_checked_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+
+    rights_unit = relationship("RightsUnit", lazy="select", backref="availability")
+
+# =============================================================================
+# Rights (Engine's derived view, built from CRM contracts) - DEPRECATED
 # =============================================================================
 
 
@@ -216,12 +313,26 @@ class RightsRecord(Base):
     is_multiple_runs = Column(Boolean)
     total_run = Column(Integer)
 
+    # --- Source-native fields (Iteration 2: preserved from X Rights Registry) ---
+    source_rights_id = Column(String(30), unique=True, nullable=True,
+        comment="Original Rights ID from source data (e.g. 'RR-0001')")
+    window_type = Column(String(100), nullable=True,
+        comment="Window type from source: 'Pay-0 (Theatrical)', 'Pay-1 Digital', etc.")
+    duration_years = Column(Integer, nullable=True,
+        comment="License duration in years from source data")
+    holdback_days = Column(Integer, nullable=True,
+        comment="Holdback period in days from source data")
+    buyer_licensee = Column(String(300), nullable=True,
+        comment="Buyer/licensee name from source data (e.g. 'Netflix', 'TBD / Regional Distributor')")
+    data_type = Column(String(50), nullable=True,
+        comment="Data confidence: 'Confirmed - Public' or 'Estimated - Industry Benchmark'")
+
     # --- Resolution state (deterministic, computed at sync time) ---
     resolution_state = Column(
         String(30),
         nullable=False,
         default="AVAILABLE",
-        comment="AVAILABLE | SOLD | HELD | EXPIRED | EXCLUDED | AMBIGUOUS",
+        comment="AVAILABLE | SOLD | HELD | EXPIRED | FUTURE | AMBIGUOUS | UNKNOWN",
     )
     resolution_reason = Column(Text, comment="Why this record has its current resolution_state")
     rights_data_version = Column(String(50), comment="Sync job version that produced this record")
@@ -238,9 +349,10 @@ class RightsRecord(Base):
         Index("idx_rights_status", "status"),
         Index("idx_rights_window", "window_start", "window_end"),
         Index("idx_rights_resolution_state", "resolution_state"),
+        Index("idx_rights_source_id", "source_rights_id"),
         CheckConstraint("window_end IS NULL OR window_end >= window_start", name="ck_rights_window_order"),
         CheckConstraint(
-            "status IN ('available', 'sold', 'held', 'expired')",
+            "status IN ('available', 'sold', 'held', 'expired', 'terminated', 'on_hold', 'reserved')",
             name="ck_rights_status_valid",
         ),
     )
@@ -343,19 +455,24 @@ class DemandSignal(Base):
 
     __tablename__ = "demand_signals"
 
-    # Composite PK for hypertable efficiency
-    time = Column(DateTime, nullable=False, primary_key=True)
-    title_id = Column(Integer, ForeignKey("titles.id"), nullable=False, primary_key=True)
-    territory_code = Column(String(10), nullable=False, primary_key=True)
-    source = Column(String(50), nullable=False, primary_key=True, comment="'google_trends', 'youtube', etc.")
+    # Use a surrogate key since title_id can be null for unmatched external titles
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    time = Column(DateTime, nullable=False)
+    
+    title_id = Column(Integer, ForeignKey("titles.id"), nullable=True, comment="Null if catalog title not resolved")
+    external_title_key = Column(String(255), nullable=True, comment="Source identifier (e.g. TMDB:123, Title:Spider-Man)")
+    
+    territory_code = Column(String(10), nullable=False)
+    source = Column(String(255), nullable=False, comment="'google_trends', 'youtube', etc.")
 
-    metric = Column(String(50), nullable=False, comment="'search_interest', 'view_count', etc.")
+    metric = Column(String(255), nullable=False, comment="'search_interest', 'view_count', etc.")
     value = Column(Float, nullable=False)
     unit = Column(String(30), comment="'index_0_100', 'count', 'rating_0_10'")
     metadata_extra = Column(JSONB, comment="Source-specific extra data")
 
     __table_args__ = (
         Index("idx_demand_title_terr_time", "title_id", "territory_code", text("time DESC")),
+        Index("idx_demand_external_key", "external_title_key"),
     )
 
 

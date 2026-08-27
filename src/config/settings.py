@@ -45,6 +45,15 @@ class Settings(BaseSettings):
     rights_staleness_threshold_hours: int = 720  # 30 days
     rights_bitmap_refresh_seconds: int = 60
 
+    # --- Rights Timing (Iteration 2) ---
+    # Number of days before expiry at which a title is considered "expiring soon".
+    # Used by rights intelligence to flag titles for urgency-aware recommendations.
+    rights_expiry_soon_days: int = 90
+    # Maximum number of days into the future to consider for future availability.
+    # Titles with rights starting beyond this window are not surfaced even when
+    # future_availability_ok=True.
+    rights_future_max_days: int = 365
+
     # --- Recommendation Engine ---
     stage2_candidate_count: int = 50  # Out of ~100 movies, top-50 is reasonable
     exploration_fraction: float = 0.10
@@ -66,6 +75,19 @@ class Settings(BaseSettings):
     llm_provider: str = "ollama"  # "ollama" or "gemini" or "rule_based"
     llm_base_url: str = "http://localhost:11434"
     llm_model: str = "llama3.1"  # Or another model deployed to Ollama
+
+    # --- Hybrid Escalation ---
+    # Iteration 1: llm_first_extraction=True makes LLM the primary semantic interpreter.
+    # When True, LLM is called first for all requests (not only on escalation).
+    # Rule-based extractor is kept strictly as an emergency offline fallback.
+    # Set to False to revert to the old hybrid (rule-based first + LLM escalation).
+    llm_first_extraction: bool = True
+
+    # When llm_escalation_enabled=True AND llm_first_extraction=False (legacy mode),
+    # rule-based runs first and LLM is only called when escalation is triggered.
+    llm_escalation_enabled: bool = True
+    # Minimum rule-based confidence below which LLM escalation is triggered (one of many triggers)
+    llm_fallback_threshold: float = 0.50
 
     # --- UI Diagnostics ---
     enable_engine_diagnostics: bool = False

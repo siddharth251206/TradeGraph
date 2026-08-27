@@ -24,7 +24,8 @@ import math
 import yaml
 import structlog
 
-from src.engine.types import BuyerBrief, Candidate
+from src.engine.types import Candidate
+from src.engine.brief import StructuredBrief
 
 logger = structlog.get_logger()
 
@@ -36,9 +37,16 @@ logger = structlog.get_logger()
 class ScoringConfig:
     """Versioned scoring configuration loaded from YAML."""
 
-    def __init__(self, yaml_path: str = "src/config/scoring_weights.yaml"):
-        with open(yaml_path) as f:
-            data = yaml.safe_load(f)
+    def __init__(self, yaml_path: str | None = "src/config/scoring_weights.yaml"):
+        # yaml_path=None → build from the built-in defaults below (used as the API
+        # fallback when scoring_weights.yaml is unreadable). The .get() defaults MUST
+        # mirror scoring_weights.yaml so a defaults-only config is complete and
+        # identical in shape to a loaded one — no missing keys, no silent drift.
+        if yaml_path is None:
+            data = {}
+        else:
+            with open(yaml_path) as f:
+                data = yaml.safe_load(f) or {}
 
         self.version: str = data.get("version", "unknown")
         w = data.get("weights", {})
@@ -46,12 +54,12 @@ class ScoringConfig:
             "semantic_match":  w.get("semantic_match", 0.15),
             "genre_match":     w.get("genre_match", 0.10),
             "language_match":  w.get("language_match", 0.05),
-            "demand_velocity": w.get("demand_velocity", 0.10),
-            "talent_match":    w.get("talent_match", 0.15),
+            "demand_velocity": w.get("demand_velocity", 0.20),
+            "talent_match":    w.get("talent_match", 0.10),
             "star_power":      w.get("star_power", 0.15),
             "asset_readiness": w.get("asset_readiness", 0.10),
-            "buyer_fit":       w.get("buyer_fit", 0.10),
-            "budget_fit":      w.get("budget_fit", 0.10),
+            "buyer_fit":       w.get("buyer_fit", 0.08),
+            "budget_fit":      w.get("budget_fit", 0.07),
         }
 
         t = data.get("thresholds", {})
@@ -137,7 +145,7 @@ def score_star_power(
 def score_asset_readiness(
     title_id: int,
     title_metadata: dict,
-    brief: BuyerBrief,
+    brief: StructuredBrief,
 ) -> float:
     """Score technical asset readiness.
 
@@ -152,8 +160,8 @@ def score_asset_readiness(
     sub_langs = {lang.lower() for lang in meta.get("subtitle_languages", [])}
     dub_langs = {lang.lower() for lang in meta.get("dubbing_languages", [])}
 
-    req_subs = {lang.lower() for lang in getattr(brief, "subtitles_required", [])}
-    req_dubs = {lang.lower() for lang in getattr(brief, "dubbing_required", [])}
+    req_subs = {lang.lower() for lang in (getattr(brief, "subtitles_required", None) or [])}
+    req_dubs = {lang.lower() for lang in (getattr(brief, "dubbing_required", None) or [])}
     
     if not req_subs and not req_dubs:
         # Legacy fallback when no explicit requirement is made
@@ -221,6 +229,8 @@ def score_buyer_fit(
 def score_budget_fit(
     price: float | None,
     budget_max: float | None,
+    price_currency: str | None = None,
+    budget_currency: str | None = None,
     over_budget_decay: float = 0.5,
     over_budget_max: float = 1.5,
 ) -> float:
@@ -232,7 +242,7 @@ def score_budget_fit(
     is typically acceptable in soft negotiations.
 
     - No budget specified → 0.8 (slight preference for priced content)
-    - No price data → 0.5 (neutral)
+    - No price data or currency mismatch → 0.5 (neutral)
     - Under budget → 1.0
     - Over budget up to 1.5x → decays linearly
     - Over budget > 1.5x → 0.0
@@ -240,6 +250,18 @@ def score_budget_fit(
     if budget_max is None:
         return 0.8
     if price is None:
+        return 0.5
+    if price_currency is None or budget_currency is None or price_currency != budget_currency:
+        return 0.5
+
+    # price may arrive as decimal.Decimal (DB NUMERIC); budget_max as float.
+    # Coerce both to float for the ratio (this is a [0,1] fit score, not money math).
+    try:
+        price = float(price)
+        budget_max = float(budget_max)
+    except (TypeError, ValueError):
+        return 0.5
+    if budget_max <= 0:
         return 0.5
 
     ratio = price / budget_max
@@ -299,100 +321,5 @@ def score_language_match(
         return 0.8
     if req_lang in sub_langs:
         return 0.6
-        
+
     return 0.0
-
-
-# ---------------------------------------------------------------------------
-# Full demand intelligence scoring pass
-# ---------------------------------------------------------------------------
-
-def score_candidates(
-    candidates: list[Candidate],
-    brief: BuyerBrief,
-    demand_features: dict,
-    title_metadata: dict,
-    buyer_profile: dict | None,
-    title_embeddings: dict,
-    scoring_config: ScoringConfig,
-) -> list[Candidate]:
-    """Score all candidates and compute final scores.
-
-    Mutates candidates in-place (adds scores), then sorts by final_score desc.
-
-    This is the Demand Intelligence stage — combines:
-    - Demand signals (what is wanted WHERE & NOW)
-    - Star power (regional recognition)
-    - Asset readiness (delivery feasibility)
-    - Buyer fit (historical preference)
-    - Budget fit (commercial alignment)
-
-    The semantic_match score comes from Stage 3 (Content Intelligence)
-    and is already present on each Candidate.
-    """
-    for candidate in candidates:
-        # Stage 4: Demand Intelligence factors
-        req_talent = getattr(brief, "requested_talent", [])
-        match_type = getattr(brief, "talent_match_type", "ALL")
-        score_tm, matched_names = score_talent_match(
-            req_talent,
-            title_metadata.get(candidate.title_id, {}).get("cast_names", []),
-            title_metadata.get(candidate.title_id, {}).get("director_names", []),
-            match_type=match_type,
-        )
-        candidate.talent_match = score_tm
-        candidate.matched_talent = matched_names
-        candidate.unmatched_talent = [t for t in req_talent if t not in matched_names]
-        
-        # Apply the explicit hard gate only when talent is requested
-        if req_talent:
-            # We determine eligibility strictly based on match_type and matched/unmatched talent
-            if match_type == "ALL":
-                candidate.talent_eligible = len(candidate.unmatched_talent) == 0
-            else:  # ANY
-                candidate.talent_eligible = len(candidate.matched_talent) > 0
-        else:
-            candidate.talent_eligible = True
-        candidate.genre_match = score_genre_match(
-            brief.genres, candidate.genres
-        )
-        candidate.language_match = score_language_match(
-            brief.language if hasattr(brief, 'language') else None,
-            title_metadata.get(candidate.title_id, {}).get("language"),
-            title_metadata.get(candidate.title_id, {}).get("has_subtitles", False),
-            title_metadata.get(candidate.title_id, {}).get("has_dubbing", False),
-        )
-        candidate.demand_velocity = score_demand_velocity(
-            candidate.title_id, brief.territory, demand_features
-        )
-        candidate.star_power = score_star_power(
-            candidate.title_id, title_metadata
-        )
-        candidate.asset_readiness = score_asset_readiness(
-            candidate.title_id, title_metadata, brief
-        )
-        candidate.buyer_fit = score_buyer_fit(
-            candidate.title_id,
-            brief_embedding=None,  # passed in from Stage 3
-            buyer_profile=buyer_profile,
-            title_embedding=title_embeddings.get(candidate.title_id, []),
-        )
-        candidate.budget_fit = score_budget_fit(
-            price=candidate.price,
-            budget_max=brief.budget_max,
-            over_budget_decay=scoring_config.over_budget_decay,
-            over_budget_max=scoring_config.over_budget_max,
-        )
-
-        # Filter by minimum semantic score or budget blowout
-        if candidate.semantic_match < scoring_config.min_semantic_score:
-            candidate.final_score = 0.0
-        elif candidate.budget_fit == 0.0 and brief.budget_max is not None:
-            # Hard filter: if budget_fit is exactly 0.0 (way over budget), drop it
-            candidate.final_score = 0.0
-        else:
-            candidate.final_score = scoring_config.compute_final_score(candidate)
-
-    # Sort by final_score descending
-    candidates.sort(key=lambda c: c.final_score, reverse=True)
-    return candidates
