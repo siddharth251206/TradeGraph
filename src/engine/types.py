@@ -116,6 +116,8 @@ class Slate:
     # --- Bundle strategy metadata (Iteration 3) ---
     bundle_selection_mode: str | None = None  # 'strategic_value_function' or 'greedy_top_n'
     bundle_value_weights: dict | None = None  # Value weights when strategic mode used
+    bundle_rejected_candidates: list[dict] = field(default_factory=list)  # Evidence for why candidates were not selected
+    bundle_stop_reason: str | None = None     # Why selection terminated (e.g. 'budget_exhausted', 'max_titles_reached')
 
     # --- Latency ---
     stage1_ms: int = 0

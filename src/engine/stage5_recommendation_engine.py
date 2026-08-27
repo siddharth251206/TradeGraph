@@ -121,6 +121,8 @@ def build_slate(
 
     slate.bundle_selection_mode = bundle_metadata.get("selection_mode", "unknown")
     slate.bundle_value_weights = bundle_metadata.get("value_weights")
+    slate.bundle_rejected_candidates = bundle_metadata.get("rejected_candidates", [])
+    slate.bundle_stop_reason = bundle_metadata.get("bundle_stop_reason")
 
     # Assign slate roles based on configuration thresholds
     SEMANTIC_DIRECT = scoring_config.semantic_direct_match

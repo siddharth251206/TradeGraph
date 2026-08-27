@@ -1,0 +1,593 @@
+<title>Engine Verification Panel</title>
+<style>
+:root {
+  --ground: #fafafa;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --text-sub: #666666;
+  --accent: #0052cc;
+  --accent-dim: #e3f2fd;
+  --border: #e0e0e0;
+  --pass: #2e7d32;
+  --fail: #c62828;
+  --warning: #f57c00;
+  --warn-bg: #fff3e0;
+  --mono: 'SF Mono', 'Consolas', 'Monaco', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0d0d0d;
+    --surface: #1a1a1a;
+    --text: #e8e8e8;
+    --text-sub: #999999;
+    --accent: #4a9eff;
+    --accent-dim: #1a2a3a;
+    --border: #2a2a2a;
+    --pass: #4caf50;
+    --fail: #ef5350;
+    --warning: #ff9800;
+    --warn-bg: #2a2214;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground: #0d0d0d;
+  --surface: #1a1a1a;
+  --text: #e8e8e8;
+  --text-sub: #999999;
+  --accent: #4a9eff;
+  --accent-dim: #1a2a3a;
+  --border: #2a2a2a;
+  --pass: #4caf50;
+  --fail: #ef5350;
+  --warning: #ff9800;
+  --warn-bg: #2a2214;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--ground);
+  color: var(--text);
+  padding: 24px;
+  line-height: 1.6;
+}
+
+.header { margin-bottom: 32px; }
+.header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+.header p { color: var(--text-sub); font-size: 14px; }
+
+.input-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 180px;
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  resize: vertical;
+  background: var(--ground);
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+button:hover { opacity: 0.9; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.results { display: grid; gap: 24px; }
+
+.funnel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.funnel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--accent-dim);
+  border-radius: 6px;
+}
+
+.funnel-stage { text-align: center; flex: 1; }
+.funnel-count { font-size: 28px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.funnel-label { font-size: 11px; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+.funnel-arrow { font-size: 20px; color: var(--text-sub); }
+
+.rec-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.rec-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.section {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--ground);
+  border-radius: 6px;
+  border-left: 3px solid var(--accent);
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.data-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.data-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-row:last-child { border-bottom: none; }
+
+.data-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.data-value {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.score-table th {
+  text-align: left;
+  padding: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-sub);
+  border-bottom: 2px solid var(--border);
+}
+
+.score-table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-table tr:last-child td {
+  border-bottom: 2px solid var(--accent);
+  font-weight: 700;
+}
+
+.fallback-mark {
+  color: var(--warning);
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.gates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.gate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.gate-pass { color: var(--pass); font-weight: 700; }
+.gate-fail { color: var(--fail); font-weight: 700; }
+
+.warning-box {
+  background: var(--warn-bg);
+  border-left: 4px solid var(--warning);
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--text);
+  margin-top: 16px;
+}
+
+.warning-box strong { display: block; margin-bottom: 8px; color: var(--warning); }
+.warning-box ul { margin-left: 20px; margin-top: 8px; }
+
+.bundle-box {
+  background: var(--accent-dim);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.bundle-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.bundle-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.bundle-row:not(:last-child) { border-bottom: 1px solid var(--border); }
+
+.bundle-total {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--accent);
+  padding-top: 12px;
+  margin-top: 8px;
+  border-top: 2px solid var(--accent);
+}
+
+.error {
+  background: var(--surface);
+  border-left: 4px solid var(--fail);
+  padding: 16px;
+  border-radius: 4px;
+  color: var(--fail);
+  margin-top: 16px;
+}
+
+details {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-weight: 600;
+  background: var(--ground);
+  user-select: none;
+  font-size: 13px;
+}
+
+summary:hover { background: var(--accent-dim); }
+
+details[open] summary { border-bottom: 1px solid var(--border); }
+
+pre {
+  background: var(--ground);
+  color: var(--text);
+  padding: 16px;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: 12px;
+  font-family: var(--mono);
+  margin: 0;
+}
+</style>
+
+<div class="header">
+  <h1>🔍 Engine Verification Panel</h1>
+  <p>Verify every recommendation is grounded in actual database values and pipeline logic</p>
+</div>
+
+<div class="input-section">
+  <textarea id="brief-input" placeholder='{"territory": "US", "platform": "SVOD", "genres": ["Action"], ...}'></textarea>
+  <button id="run-btn" onclick="runVerification()">Run &amp; Verify</button>
+</div>
+
+<div id="results"></div>
+
+<script>
+async function runVerification() {
+  var resultsDiv = document.getElementById('results');
+  var btn = document.getElementById('run-btn');
+
+  resultsDiv.innerHTML = '<div style="text-align:center; padding:40px; color:var(--text-sub);">Running pipeline...</div>';
+  btn.disabled = true;
+
+  try {
+    var briefData = JSON.parse(document.getElementById('brief-input').value);
+    var res = await fetch('http://127.0.0.1:8002/run_with_verification', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(briefData)
+    });
+
+    if (!res.ok) {
+      var err = await res.json();
+      resultsDiv.innerHTML = '<div class="error">Error: ' + (err.error || 'Unknown error') + '</div>';
+      return;
+    }
+
+    var data = await res.json();
+    renderVerification(data);
+  } catch (err) {
+    resultsDiv.innerHTML = '<div class="error">Error: ' + err.message + '</div>';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderVerification(data) {
+  var slate = data.slate;
+  var brief = data.brief;
+  var weights = data.weights;
+  var funnel = data.funnel;
+  var bundle_info = data.bundle_info;
+
+  var html = '';
+
+  // Pipeline funnel card
+  html += '<div class="funnel-card">';
+  html += '  <div class="section-title">Pipeline Funnel</div>';
+  html += '  <div class="funnel">';
+  html += '    <div class="funnel-stage"><div class="funnel-count">' + funnel.total_catalog + '</div><div class="funnel-label">Catalog</div></div>';
+  html += '    <div class="funnel-arrow">&#8594;</div>';
+  html += '    <div class="funnel-stage"><div class="funnel-count">' + funnel.titles_after_rights + '</div><div class="funnel-label">Rights OK</div></div>';
+  html += '    <div class="funnel-arrow">&#8594;</div>';
+  html += '    <div class="funnel-stage"><div class="funnel-count">' + funnel.titles_after_semantic + '</div><div class="funnel-label">Scored</div></div>';
+  html += '    <div class="funnel-arrow">&#8594;</div>';
+  html += '    <div class="funnel-stage"><div class="funnel-count">' + slate.length + '</div><div class="funnel-label">Final Slate</div></div>';
+  html += '  </div>';
+  if (bundle_info) {
+    html += renderBundle(bundle_info);
+  }
+  html += '</div>';
+
+  // Per-recommendation cards
+  slate.forEach(function(rec, i) {
+    var warnings = [];
+    if (rec.semantic_fallback) warnings.push('Semantic search unavailable (neutral fallback)');
+    if (rec.demand_is_fallback) warnings.push('No demand data for this territory (neutral fallback)');
+    if (rec.buyer_fit_is_fallback) warnings.push('No buyer history (cold-start)');
+    if (rec.rights_data_type && rec.rights_data_type.indexOf('Mock') !== -1) warnings.push('Rights data is MOCK/DEVELOPMENT (not commercially confirmed)');
+
+    html += '<div class="rec-card">';
+    html += '  <div class="rec-title">#' + (rec.rank || (i + 1)) + ' ' + (rec.title_name || 'Unknown Title') + '</div>';
+
+    // ======== SELLER-FACING SUMMARY ========
+    html += '  <div class="section" style="border-left-color: var(--pass);">';
+    html += '    <div class="section-title">Seller Summary</div>';
+    html += '    <div class="data-grid">';
+    html += dataRow('Role', (rec.slate_role || '').toUpperCase());
+    html += dataRow('Match Quality', (rec.final_score * 100).toFixed(1) + '%');
+    html += dataRow('Price', rec.price ? (rec.price + ' ' + (rec.currency || '')) : 'Contact Sales');
+    html += dataRow('Rights', rec.rights_timing_status || 'Available');
+    if (rec.matched_talent && rec.matched_talent.length) {
+       html += dataRow('Talent Fit', 'Matches: ' + rec.matched_talent.join(', '));
+    }
+    html += '    </div>';
+    html += '  </div>';
+
+    if (warnings.length) {
+      html += '  <div class="warning-box"><strong>&#9888; Grounding Warnings</strong><ul>';
+      warnings.forEach(function(w) { html += '<li>' + w + '</li>'; });
+      html += '  </ul></div>';
+    }
+
+    // ======== FORENSIC AUDIT (Expandable) ========
+    html += '  <details class="forensic-details" style="margin-top: 16px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden;">';
+    html += '    <summary style="cursor: pointer; padding: 12px 16px; font-weight: 600; background: var(--ground); font-size: 13px; font-family: var(--mono);">Forensic Audit Details (Click to Expand)</summary>';
+    html += '    <div style="padding: 16px; background: var(--surface);">';
+
+    // Data Lineage
+    html += '      <div class="section">';
+    html += '        <div class="section-title">Deep Lineage Integrity</div>';
+    html += '        <div class="data-grid">';
+    html += dataRow('Title ID', rec.title_id);
+    html += dataRow('Rights Source ID', rec.rights_source_id || 'N/A');
+    html += dataRow('Rights Data Type', rec.rights_data_type || 'Unknown');
+    html += dataRow('Territory', rec.territory || brief.territory);
+    html += dataRow('Platform', rec.platform || brief.platform);
+    html += dataRow('Language', rec.rights_language || 'N/A');
+    html += dataRow('Exclusivity', rec.rights_exclusivity ? 'Yes' : 'No');
+    if (rec.demand_is_territory_specific !== undefined) {
+      html += dataRow('Demand Territory', rec.demand_is_territory_specific ? (brief.territory || 'Territory') : 'GLOBAL');
+    }
+    html += '        </div>';
+    html += '      </div>';
+
+    // Hard Gates
+    html += '      <div class="section">';
+    html += '        <div class="section-title">Hard-Gate Evidence</div>';
+    html += '        <div class="gates">';
+    html += gate('Rights', rec.rights_passed);
+    html += gate('Territory', rec.territory_passed);
+    html += gate('Platform', rec.platform_passed);
+    if (brief.exclusivity) html += gate('Exclusivity', rec.exclusivity_passed);
+    if (brief.language) html += gate('Language', rec.language_passed);
+    if (brief.budget_max) html += gate('Budget', rec.budget_passed);
+    if (brief.negative_preferences && brief.negative_preferences.length) html += gate('Neg Prefs', rec.negative_prefs_passed);
+    if (brief.requested_talent && brief.requested_talent.length) html += gate('Talent', rec.talent_passed);
+    html += '        </div>';
+    html += '      </div>';
+
+    // Ranking Evidence
+    html += '      <div class="section">';
+    html += '        <div class="section-title">Ranking Verification</div>';
+    html += '        <div class="data-grid">';
+    html += dataRow('Rank Position', '#' + (rec.rank || (i + 1)));
+    if (rec.nearest_competitor_score !== undefined && rec.nearest_competitor_score !== null) {
+       html += dataRow('Nearest Competitor', rec.nearest_competitor_score.toFixed(4));
+       html += dataRow('Win Margin', (rec.final_score - rec.nearest_competitor_score).toFixed(4));
+    } else {
+       html += dataRow('Nearest Competitor', 'None');
+    }
+    if (rec.bundle_value !== undefined && rec.bundle_value !== null) {
+       html += dataRow('Strategic Bundle Value', typeof rec.bundle_value === 'number' ? rec.bundle_value.toFixed(4) : rec.bundle_value);
+    }
+    html += '        </div>';
+    html += '      </div>';
+
+    // Math Verification
+    html += '      <div class="section">';
+    html += '        <div class="section-title">Score Integrity Verification</div>';
+    var sum = 0;
+    var rows = '';
+    sum += (rec.semantic_match || 0) * (weights.semantic_match || 0); rows += scoreRow('Semantic', rec.semantic_match || 0, weights.semantic_match || 0, rec.semantic_fallback);
+    sum += (rec.genre_match || 0) * (weights.genre_match || 0); rows += scoreRow('Genre', rec.genre_match || 0, weights.genre_match || 0, false);
+    sum += (rec.language_match || 0) * (weights.language_match || 0); rows += scoreRow('Language', rec.language_match || 0, weights.language_match || 0, false);
+    sum += (rec.demand_velocity || 0) * (weights.demand_velocity || 0); rows += scoreRow('Demand', rec.demand_velocity || 0, weights.demand_velocity || 0, rec.demand_is_fallback);
+    sum += (rec.talent_match || 0) * (weights.talent_match || 0); rows += scoreRow('Talent', rec.talent_match || 0, weights.talent_match || 0, false);
+    sum += (rec.star_power || 0) * (weights.star_power || 0); rows += scoreRow('Star Power', rec.star_power || 0, weights.star_power || 0, false);
+    sum += (rec.asset_readiness || 0) * (weights.asset_readiness || 0); rows += scoreRow('Asset Ready', rec.asset_readiness || 0, weights.asset_readiness || 0, false);
+    sum += (rec.buyer_fit || 0) * (weights.buyer_fit || 0); rows += scoreRow('Buyer Fit', rec.buyer_fit || 0, weights.buyer_fit || 0, rec.buyer_fit_is_fallback);
+    sum += (rec.budget_fit || 0) * (weights.budget_fit || 0); rows += scoreRow('Budget Fit', rec.budget_fit || 0, weights.budget_fit || 0, rec.budget_fit_is_fallback);
+
+    html += '        <table class="score-table"><thead><tr><th>Component</th><th style="text-align:right;">Subscore</th><th style="text-align:right;">Weight</th><th style="text-align:right;">Contribution</th></tr></thead><tbody>';
+    html += rows;
+    html += '        <tr><td><strong>COMPUTED SUM</strong></td><td></td><td></td><td style="text-align:right;"><strong>' + sum.toFixed(4) + '</strong></td></tr>';
+    html += '        <tr><td><strong>FINAL SCORE</strong></td><td></td><td></td><td style="text-align:right;"><strong>' + (rec.final_score || 0).toFixed(4) + '</strong></td></tr>';
+    html += '        </tbody></table>';
+
+    var diff = Math.abs(sum - (rec.final_score || 0));
+    if (diff < 0.001) {
+        html += '        <div style="margin-top: 12px; color: var(--pass); font-weight: bold; font-family: var(--mono);">Score integrity: &#10003; VERIFIED</div>';
+    } else {
+        html += '        <div style="margin-top: 12px; color: var(--fail); font-weight: bold; font-family: var(--mono);">Score integrity: &#10007; FAILED (Diff: ' + diff.toFixed(6) + ')</div>';
+    }
+
+    html += '      </div>';
+
+    // Raw Evidence
+    html += '      <details style="margin-top:20px;">';
+    html += '        <summary style="cursor:pointer; font-weight:600;">View Raw JSON Details</summary>';
+    html += '        <pre>' + escapeHtml(JSON.stringify(rec, null, 2)) + '</pre>';
+    html += '      </details>';
+
+    html += '    </div>';
+    html += '  </details>';
+
+    html += '</div>';
+  });
+
+  document.getElementById('results').innerHTML = html;
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function dataRow(label, value) {
+  return '<div class="data-row"><div class="data-label">' + label + '</div><div class="data-value">' + value + '</div></div>';
+}
+
+function scoreRow(name, value, weight, isFallback) {
+  var contribution = value * weight;
+  var fallbackMark = isFallback ? '<span class="fallback-mark" title="Fallback value">&#9888;</span>' : '';
+  return '<tr><td>' + name + fallbackMark + '</td>'
+    + '<td style="text-align:right;">' + value.toFixed(3) + '</td>'
+    + '<td style="text-align:right;">' + weight.toFixed(2) + '</td>'
+    + '<td style="text-align:right;">' + contribution.toFixed(4) + '</td></tr>';
+}
+
+function gate(label, passed) {
+  var cls = passed ? 'gate-pass' : 'gate-fail';
+  var icon = passed ? '&#10003;' : '&#10007;';
+  return '<div class="gate"><span class="' + cls + '">' + icon + '</span><span>' + label + '</span></div>';
+}
+
+function renderBundle(info) {
+  var h = '';
+  h += '<div class="bundle-box">';
+  h += '  <div class="bundle-title">Bundle Selection Evidence</div>';
+  h += '  <div class="bundle-row"><span>Selection Mode</span><span style="font-weight:600;">' + (info.selection_mode || 'Unknown') + '</span></div>';
+  h += '  <div class="bundle-row"><span>Bundle Intent</span><span>' + (info.bundle_intent ? 'Yes' : 'No') + '</span></div>';
+  h += '  <div class="bundle-row"><span>Titles Selected</span><span>' + (info.titles_count || 0) + '</span></div>';
+  h += '  <div class="bundle-row"><span>Stop Reason</span><span style="font-family:var(--mono); color:var(--warning);">' + (info.stop_reason || 'N/A') + '</span></div>';
+  h += '  <div class="bundle-row bundle-total"><span>Aggregate Price</span><span>' + (info.total_price || 0).toFixed(2) + ' ' + (info.currency||'') + '</span></div>';
+  if (info.budget_cap) {
+    var capColor = info.total_price <= info.budget_cap ? 'var(--pass)' : 'var(--fail)';
+    h += '  <div class="bundle-row"><span>Budget Cap</span><span style="color:' + capColor + '; font-weight:600;">' + info.budget_cap + ' ' + (info.currency||'') + '</span></div>';
+    h += '  <div class="bundle-row"><span>Within Cap</span><span style="color:' + capColor + '; font-weight:600;">' + (info.total_price <= info.budget_cap ? '&#10003; YES' : '&#10007; NO') + '</span></div>';
+    var remaining = Math.max(0, info.budget_cap - info.total_price);
+    h += '  <div class="bundle-row"><span>Remaining Budget</span><span>' + remaining.toFixed(2) + ' ' + (info.currency||'') + '</span></div>';
+    if (remaining > 0 && info.stop_reason) {
+        h += '  <div style="font-size:12px; color:var(--text-sub); margin-top:4px;">Unused budget proven intentional (Stop reason: ' + info.stop_reason + ')</div>';
+    }
+  } else {
+    h += '  <div class="bundle-row"><span>Budget Type</span><span>Soft Target (no aggregate cap)</span></div>';
+  }
+
+  if (info.rejected_candidates && info.rejected_candidates.length > 0) {
+      h += '  <details style="margin-top: 16px; border: 1px solid var(--accent); border-radius: 4px;">';
+      h += '    <summary style="padding: 8px 12px; font-weight: 600; cursor: pointer; background: var(--surface);">View ' + info.rejected_candidates.length + ' Optimizer Rejections</summary>';
+      h += '    <div style="padding: 12px; font-size: 12px; background: var(--ground); max-height: 200px; overflow-y: auto;">';
+      h += '      <table style="width: 100%; border-collapse: collapse;"><thead><tr>';
+      h += '        <th style="text-align:left; padding-bottom:4px; border-bottom:1px solid var(--border);">Title</th>';
+      h += '        <th style="text-align:left; padding-bottom:4px; border-bottom:1px solid var(--border);">Price</th>';
+      h += '        <th style="text-align:left; padding-bottom:4px; border-bottom:1px solid var(--border);">Rejection Reason</th>';
+      h += '      </tr></thead><tbody>';
+      info.rejected_candidates.forEach(function(rej) {
+          var priceStr = rej.price ? (rej.price + ' ' + (rej.currency||'')) : 'N/A';
+          h += '      <tr>';
+          h += '        <td style="padding: 4px 0;">' + escapeHtml(rej.title_name||'Unknown') + '</td>';
+          h += '        <td style="padding: 4px 0; font-family:var(--mono);">' + priceStr + '</td>';
+          h += '        <td style="padding: 4px 0; font-family:var(--mono); color:var(--fail);">' + escapeHtml(rej.reason||'Unknown') + '</td>';
+          h += '      </tr>';
+      });
+      h += '      </tbody></table>';
+      h += '    </div>';
+      h += '  </details>';
+  }
+
+  h += '</div>';
+  return h;
+}
+</script>

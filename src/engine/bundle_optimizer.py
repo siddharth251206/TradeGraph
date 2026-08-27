@@ -57,7 +57,7 @@ def compute_candidate_value(
     # Only meaningful when price is known; neutral otherwise
     if candidate.price and candidate.price > 0 and not candidate.budget_fit_is_fallback:
         # Normalize to [0, 1] using a reasonable max (e.g. $1M as ceiling)
-        commercial_value = min(1.0, candidate.price / 1_000_000.0)
+        commercial_value = min(1.0, float(candidate.price) / 1_000_000.0)
     else:
         commercial_value = 0.5  # Neutral when price unknown
 
@@ -75,7 +75,7 @@ def compute_candidate_value(
     # Efficiency: content quality per dollar (when budget matters)
     if candidate.price and candidate.price > 0 and brief.budget_max:
         # Quality per thousand dollars
-        efficiency = content_quality / (candidate.price / 1000.0)
+        efficiency = content_quality / (float(candidate.price) / 1000.0)
     else:
         efficiency = 0.5  # Neutral
 
@@ -103,7 +103,7 @@ def select_bundle_strategic(
     value_weights: dict[str, float],
     max_same_genre_fraction: float = 0.5,
     min_recency_diversity: int = 3,  # Require at least 3 different release years if possible
-) -> list[Candidate]:
+) -> tuple[list[Candidate], list[dict], str | None]:
     """
     Strategic bundle selection using the value function.
 
@@ -112,15 +112,15 @@ def select_bundle_strategic(
     - Actively enforces diversity constraints during selection
     - Can prefer a lower-scored title if it improves overall bundle value
 
-    Returns selected candidates with value components attached.
+    Returns (selected_candidates, rejected_candidates_metadata, stop_reason).
     """
     if not candidates:
-        return []
+        return [], [], "no_candidates"
 
     # Filter to eligible only (final_score > 0)
     eligible = [c for c in candidates if c.final_score > 0]
     if not eligible:
-        return []
+        return [], [], "no_eligible_sub_scores"
 
     # Compute value for each candidate
     for cand in eligible:
@@ -130,6 +130,7 @@ def select_bundle_strategic(
         cand.bundle_value = value_comp.total_value
 
     selected: list[Candidate] = []
+    rejected: list[dict] = []
     genre_count: dict[str, int] = {}
     release_years: set[int] = set()
     total_price = 0.0
@@ -142,26 +143,61 @@ def select_bundle_strategic(
     # Sort by bundle value descending (not final_score)
     eligible_sorted = sorted(eligible, key=lambda c: c.bundle_value, reverse=True)
 
+    stop_reason = "exhausted_eligible_list"
+
     for candidate in eligible_sorted:
         if len(selected) >= max_titles:
-            break
+            stop_reason = "max_titles_reached"
+            rejected.append({
+                "title_id": candidate.title_id,
+                "title_name": candidate.title_name,
+                "final_score": candidate.final_score,
+                "bundle_value": candidate.bundle_value,
+                "price": candidate.price,
+                "currency": candidate.currency,
+                "reason": "max_titles_reached"
+            })
+            continue
 
         # Budget hard cap check
         if budget_cap and candidate.price:
             if candidate.currency != brief.budget_currency:
-                continue  # Cannot safely add — currency mismatch
-            if total_price + candidate.price > budget_cap:
+                rejected.append({
+                    "title_id": candidate.title_id,
+                    "title_name": candidate.title_name,
+                    "final_score": candidate.final_score,
+                    "bundle_value": candidate.bundle_value,
+                    "price": candidate.price,
+                    "currency": candidate.currency,
+                    "reason": "currency_mismatch"
+                })
+                continue  # Cannot safely add � currency mismatch
+            if total_price + float(candidate.price) > budget_cap:
+                rejected.append({
+                    "title_id": candidate.title_id,
+                    "title_name": candidate.title_name,
+                    "final_score": candidate.final_score,
+                    "bundle_value": candidate.bundle_value,
+                    "price": candidate.price,
+                    "currency": candidate.currency,
+                    "reason": "aggregate HARD_CAP exceeded"
+                })
                 continue  # Would violate hard cap
 
         # Genre diversity check
         primary_genre = candidate.genres[0] if candidate.genres else "unknown"
         max_allowed_per_genre = max(1, int(max_titles * max_same_genre_fraction))
         if genre_count.get(primary_genre, 0) >= max_allowed_per_genre:
+            rejected.append({
+                "title_id": candidate.title_id,
+                "title_name": candidate.title_name,
+                "final_score": candidate.final_score,
+                "bundle_value": candidate.bundle_value,
+                "price": candidate.price,
+                "currency": candidate.currency,
+                "reason": "genre_limit_exceeded"
+            })
             continue  # Over genre limit
-
-        # Recency diversity: prefer diverse release years when bundle_intent=True
-        # This is a SOFT preference — we don't hard-block but we deprioritize
-        # (already sorted by value, so this is implicitly handled by the sort)
 
         # Accept candidate
         selected.append(candidate)
@@ -169,7 +205,7 @@ def select_bundle_strategic(
         if candidate.release_year:
             release_years.add(candidate.release_year)
         if candidate.price and candidate.currency == brief.budget_currency:
-            total_price += candidate.price
+            total_price += float(candidate.price)
 
     # Compute diversity bonuses retroactively for explainability
     if len(selected) > 1:
@@ -198,7 +234,7 @@ def select_bundle_strategic(
         total_budget_used=total_price if budget_cap else None,
     )
 
-    return selected
+    return selected, rejected, stop_reason
 
 
 def build_bundle_with_value_function(
@@ -221,8 +257,11 @@ def build_bundle_with_value_function(
         "efficiency": 0.20,
     }
 
+    rejected = []
+    stop_reason = None
+
     if bundle_intent:
-        selected = select_bundle_strategic(
+        selected, rejected, stop_reason = select_bundle_strategic(
             candidates=candidates,
             brief=brief,
             max_titles=max_titles,
@@ -235,13 +274,64 @@ def build_bundle_with_value_function(
         eligible = [c for c in candidates if c.final_score > 0]
         # Sort by final_score descending (greedy)
         eligible_sorted = sorted(eligible, key=lambda c: c.final_score, reverse=True)
-        selected = eligible_sorted[:max_titles]
+
+        budget_cap = None
+        if brief.budget_type == BudgetConstraintType.HARD_CAP and brief.budget_max:
+            budget_cap = brief.budget_max
+
+        selected = []
+        rejected = []
+        total_price = 0.0
+        stop_reason = "exhausted_eligible_list"
+
+        for candidate in eligible_sorted:
+            if len(selected) >= max_titles:
+                stop_reason = "max_titles_reached"
+                rejected.append({
+                    "title_id": candidate.title_id,
+                    "title_name": candidate.title_name,
+                    "final_score": candidate.final_score,
+                    "price": candidate.price,
+                    "currency": candidate.currency,
+                    "reason": "lower ranking"
+                })
+                continue
+
+            # Budget hard cap check for greedy mode
+            if budget_cap and candidate.price:
+                if candidate.currency != brief.budget_currency:
+                    rejected.append({
+                        "title_id": candidate.title_id,
+                        "title_name": candidate.title_name,
+                        "final_score": candidate.final_score,
+                        "price": candidate.price,
+                        "currency": candidate.currency,
+                        "reason": "currency_mismatch"
+                    })
+                    continue  # Currency mismatch fail-closed
+                if total_price + float(candidate.price) > budget_cap:
+                    rejected.append({
+                        "title_id": candidate.title_id,
+                        "title_name": candidate.title_name,
+                        "final_score": candidate.final_score,
+                        "price": candidate.price,
+                        "currency": candidate.currency,
+                        "reason": "aggregate HARD_CAP exceeded"
+                    })
+                    continue  # Would violate hard cap
+
+            selected.append(candidate)
+            if candidate.price and candidate.currency == brief.budget_currency:
+                total_price += float(candidate.price)
+
         selection_mode = "greedy_top_n"
 
     metadata = {
         "selection_mode": selection_mode,
         "bundle_intent_used": bundle_intent,
         "value_weights": value_weights if bundle_intent else None,
+        "rejected_candidates": rejected,
+        "bundle_stop_reason": stop_reason
     }
 
     return selected, metadata
