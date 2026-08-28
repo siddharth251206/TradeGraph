@@ -261,6 +261,28 @@ class RecommendationPipeline:
         # Load content profiles for eligible titles
         profiles = load_content_profiles(eligible_ids, self._db)
 
+        # Apply negative preferences hard-gate against genres
+        if hasattr(brief, "negative_preferences") and brief.negative_preferences:
+            neg_prefs = {np.strip().lower() for np in brief.negative_preferences}
+            surviving_ids = []
+            for tid in eligible_ids:
+                p = profiles.get(tid)
+                if p and getattr(p, "genres", None):
+                    p_genres_lower = {g.lower() for g in p.genres}
+                    # If this title has a negative genre, exclude it completely.
+                    if p_genres_lower.intersection(neg_prefs):
+                        continue
+                surviving_ids.append(tid)
+            eligible_ids = surviving_ids
+
+        # If everything was excluded, return early
+        if not eligible_ids:
+            logger.warning("No eligible titles after negative preferences filter")
+            result.slate = Slate(request_id=request_id, buyer_account_id=buyer_account_id, profile_mode="cold_start")
+            result.slate.titles_after_rights = len(rights_by_title)
+            result.slate.titles_after_semantic = 0
+            return result
+
         # Brief text is already built above
 
         # Run semantic search — ONLY on eligible_ids
@@ -450,6 +472,8 @@ class RecommendationPipeline:
                 cand.rights_exclusivity = rights_ev.exclusivity
                 cand.rights_buyer_licensee = rights_ev.buyer_licensee
                 cand.rights_source_id = rights_ev.source_rights_id
+                cand.rights_unit_id = rights_ev.rights_record_id
+                cand.rights_availability_id = rights_ev.rights_availability_id
                 cand.holdback_days = rights_ev.holdback_days
                 cand.rights_language = rights_ev.rights_language
 
@@ -491,9 +515,11 @@ class RecommendationPipeline:
                     title_id, safe_territory, demand_features_legacy
                 )
                 cand.demand_is_fallback = False
+                cand.demand_is_territory_specific = getattr(demand, 'is_territory_specific', True)
             else:
                 cand.demand_velocity = 0.5  # neutral placeholder
                 cand.demand_is_fallback = True
+                cand.demand_is_territory_specific = False
 
             cand.star_power = score_star_power(title_id, title_metadata)
             cand.asset_readiness = score_asset_readiness(title_id, title_metadata, brief)

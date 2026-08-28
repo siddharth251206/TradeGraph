@@ -66,8 +66,14 @@ def build_slate(
 
     max_titles = brief.max_titles
 
+    # Rejection tracking for full funnel accountability
+    rejected = []
+
     # Filter to candidates with non-zero scores
     eligible = [c for c in candidates if c.final_score > 0]
+    for c in candidates:
+        if c.final_score <= 0:
+            rejected.append({"title_id": c.title_id, "title_name": c.title_name, "reason": "zero_score", "final_score": c.final_score})
 
     # Hard Gate: Explicit Talent
     has_talent_req = bool(getattr(brief, "requested_talent", []))
@@ -75,6 +81,9 @@ def build_slate(
         talent_eligible = [c for c in eligible if getattr(c, "talent_eligible", True)]
         slate.talent_matching_candidates = len(talent_eligible)
         slate.talent_nonmatching_candidates = len(eligible) - len(talent_eligible)
+        for c in eligible:
+            if not getattr(c, "talent_eligible", True):
+                rejected.append({"title_id": c.title_id, "title_name": c.title_name, "reason": "talent_gate_failed", "final_score": c.final_score})
         eligible = talent_eligible
 
     # Global Deduplication by title_id
@@ -84,6 +93,8 @@ def build_slate(
         if c.title_id not in seen:
             seen.add(c.title_id)
             unique_eligible.append(c)
+        else:
+            rejected.append({"title_id": c.title_id, "title_name": c.title_name, "reason": "duplicate_title_id", "final_score": c.final_score})
     eligible = unique_eligible
 
     # Near-duplicate filtering (if embeddings provided)
@@ -105,10 +116,14 @@ def build_slate(
                             sim = np.dot(v1, v2) / (v1_norm * v2_norm)
                             if sim > max_similarity:
                                 is_duplicate = True
+                                rejected.append({"title_id": candidate.title_id, "title_name": candidate.title_name, "reason": "near_duplicate_embedding", "final_score": candidate.final_score, "similar_to": sel_cand.title_id})
                                 break
             if not is_duplicate:
                 filtered.append(candidate)
         eligible = filtered
+
+    # Store pre-optimizer rejections on slate
+    slate.stage5_rejected_candidates = rejected
 
     # Bundle selection: strategic value function or greedy fallback
     bundle_intent = getattr(brief, "bundle_intent", False)

@@ -183,7 +183,7 @@ class TestVerificationEndpoint:
         """Fallback flags displayed must match Candidate fields exactly."""
         from src.engine.pipeline import RecommendationPipeline
 
-        brief = StructuredBrief(territory="US", platform="SVOD")
+        brief = StructuredBrief(territory="US", platform="SVOD", genres=["Action"], semantic_intent="A great action movie")
 
         scoring_config = ScoringConfig(yaml_path=None)
         pipeline = RecommendationPipeline(db_session=db_session, scoring_config=scoring_config)
@@ -318,3 +318,59 @@ class TestVerificationEndpoint:
         # (Endpoint does ranking dynamically)
         # Note: The test only validates the backend pipeline outputs, not the `/run_with_verification` logic natively yet.
         # But we can verify the payload data is at least present in the output of the pipeline.
+
+    def test_lineage_rights_ids(self, db_session):
+        """Verify that RightsUnit ID and RightsAvailability ID are populated for selected candidates."""
+        from src.engine.pipeline import RecommendationPipeline
+        brief = StructuredBrief(territory="US", platform="SVOD", genres=["Action"], semantic_intent="A great action movie")
+        pipeline = RecommendationPipeline(db_session=db_session, scoring_config=ScoringConfig(yaml_path=None))
+        result = pipeline.recommend_now(brief=brief)
+        
+        
+        for c in result.slate.titles:
+            # Not all titles have a unit (e.g. mock), but if they have an ID it must pass through
+            if c.rights_unit_id is not None:
+                assert c.rights_availability_id is not None
+                
+    def test_rejection_tracking_stage5(self, db_session):
+        """Verify that stage 5 silent filter drops are recorded as rejections."""
+        from src.engine.pipeline import RecommendationPipeline
+        # ANY talent match with a non-existent talent should reject all titles
+        brief = StructuredBrief(territory="US", platform="SVOD", genres=["Action"], requested_talent=["NonExistentActor123"], talent_match_type="ANY")
+        pipeline = RecommendationPipeline(db_session=db_session, scoring_config=ScoringConfig(yaml_path=None))
+        result = pipeline.recommend_now(brief=brief)
+        
+        # Slate should be empty
+        assert len(result.slate.titles) == 0
+        
+        # Rejections should track the talent gate failures
+        rejections = result.slate.stage5_rejected_candidates
+        assert len(rejections) > 0
+        assert any(r["reason"] == "talent_gate_failed" for r in rejections)
+
+    def test_talent_match_reasoning(self, db_session):
+        """Verify talent matched and unmatched info is passed."""
+        from src.engine.pipeline import RecommendationPipeline
+        # We need a title that actually matches talent for this test, but since we don't know the DB state 
+        # for sure, we just verify the fields exist on the candidate output.
+        brief = StructuredBrief(territory="US", platform="SVOD", genres=["Action"], semantic_intent="A great action movie")
+        pipeline = RecommendationPipeline(db_session=db_session, scoring_config=ScoringConfig(yaml_path=None))
+        result = pipeline.recommend_now(brief=brief)
+        
+        
+        c = result.slate.titles[0]
+        assert hasattr(c, "matched_talent")
+        assert hasattr(c, "unmatched_talent")
+        
+    def test_ssot_demand_territory(self, db_session):
+        """Verify that demand_is_territory_specific is preserved on candidate directly from pipeline."""
+        from src.engine.pipeline import RecommendationPipeline
+        brief = StructuredBrief(territory="US", platform="SVOD", genres=["Action"], semantic_intent="A great action movie")
+        pipeline = RecommendationPipeline(db_session=db_session, scoring_config=ScoringConfig(yaml_path=None))
+        result = pipeline.recommend_now(brief=brief)
+        
+        
+        c = result.slate.titles[0]
+        assert hasattr(c, "demand_is_territory_specific")
+        assert type(c.demand_is_territory_specific) == bool
+

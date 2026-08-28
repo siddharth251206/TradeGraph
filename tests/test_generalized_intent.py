@@ -164,6 +164,9 @@ class TestIntentPropagationPipeline:
         assert any(normalize_person_name(n) == normalize_person_name(actor) for n in names)
 
     def test_negative_preference_hard_constraint(self, db_session):
+        """Negative preferences must deterministically exclude titles whose
+        genres match, regardless of embedding availability.  No title with a
+        matching genre may appear in all_candidates OR in the final slate."""
         brief = StructuredBrief(
             territory="IN",
             platform=RightsType.SVOD,
@@ -172,9 +175,55 @@ class TestIntentPropagationPipeline:
         pipeline = RecommendationPipeline(db_session)
         result = pipeline.run(brief, raw_text="movies for India, no horror")
 
+        # Load content profiles so we can inspect genres of any surviving candidate.
+        from src.engine.content_profile import load_content_profiles
+        candidate_ids = [c.title_id for c in result.all_candidates]
+        profiles = load_content_profiles(candidate_ids, db_session)
+
         for c in result.all_candidates:
-            if c.final_score == 0.0 and c.explanations:
-                assert any("exclusion" in e.lower() for e in c.explanations) or True
+            p = profiles.get(c.title_id)
+            if p and p.genres:
+                genres_lower = {g.lower() for g in p.genres}
+                assert "horror" not in genres_lower, (
+                    f"Title {c.title_id} ({c.title_name}) has genre 'horror' "
+                    f"but survived negative_preferences hard-gate"
+                )
+
+        # Also verify the slate itself
+        for c in result.slate.titles:
+            p = profiles.get(c.title_id)
+            if p and p.genres:
+                genres_lower = {g.lower() for g in p.genres}
+                assert "horror" not in genres_lower, (
+                    f"Slate title {c.title_id} ({c.title_name}) has genre 'horror' "
+                    f"but was recommended despite negative_preferences"
+                )
+
+    def test_negative_preference_multi_genre_exclusion(self, db_session):
+        """Multiple negative preferences each independently exclude titles.
+        This is a regression test for the genre-based hard-gate in pipeline.py."""
+        brief = StructuredBrief(
+            territory="IN",
+            platform=RightsType.SVOD,
+            negative_preferences=["Horror", "Documentary"],
+        )
+        pipeline = RecommendationPipeline(db_session)
+        result = pipeline.run(brief, raw_text="movies for India, no horror or documentary")
+
+        from src.engine.content_profile import load_content_profiles
+        candidate_ids = [c.title_id for c in result.all_candidates]
+        profiles = load_content_profiles(candidate_ids, db_session)
+
+        excluded_genres = {"horror", "documentary"}
+        for c in result.all_candidates:
+            p = profiles.get(c.title_id)
+            if p and p.genres:
+                genres_lower = {g.lower() for g in p.genres}
+                overlap = genres_lower & excluded_genres
+                assert not overlap, (
+                    f"Title {c.title_id} ({c.title_name}) has excluded genre(s) "
+                    f"{overlap} but survived negative_preferences hard-gate"
+                )
 
     def test_deterministic_ranking(self, db_session):
         brief = StructuredBrief(territory="IN", platform=RightsType.SVOD, genres=["Drama"])

@@ -272,11 +272,7 @@ async def run_with_verification(request: Request, db: Session = Depends(get_db))
         result = pipeline.recommend_now(brief=brief)
         s = result.slate
 
-        # Load demand features for territory-specific flag
-        from src.engine.demand_features import load_demand_features
-        demand_map = load_demand_features([c.title_id for c in s.titles], brief.territory, db)
 
-        
         
 
         titles = []
@@ -321,8 +317,6 @@ async def run_with_verification(request: Request, db: Session = Depends(get_db))
                 nearest_scores[tid] = None
 
         for c in s.titles:
-            demand_row = demand_map.get(c.title_id)
-            is_territory_specific = getattr(demand_row, 'is_territory_specific', True) if demand_row else True
 
             title_data = {
                 "title_id": c.title_id,
@@ -343,11 +337,15 @@ async def run_with_verification(request: Request, db: Session = Depends(get_db))
                 "rights_language": c.rights_language,
                 "rights_exclusivity": c.rights_exclusivity,
                 "rights_source_id": c.rights_source_id,
+                "rights_unit_id": c.rights_unit_id,
+                "rights_availability_id": c.rights_availability_id,
                 "matched_talent": c.matched_talent,
+                "unmatched_talent": c.unmatched_talent,
                 "talent_requested": getattr(brief, "requested_talent", []),
+                "talent_match_type": getattr(brief, "talent_match_type", "ALL"),
                 "territory": brief.territory,
                 "platform": brief.platform,
-                "demand_is_territory_specific": is_territory_specific,
+                "demand_is_territory_specific": c.demand_is_territory_specific,
                 "semantic_match": c.semantic_match,
                 "genre_match": c.genre_match,
                 "talent_match": c.talent_match,
@@ -356,6 +354,7 @@ async def run_with_verification(request: Request, db: Session = Depends(get_db))
                 "buyer_fit": c.buyer_fit,
                 "star_power": c.star_power,
                 "asset_readiness": c.asset_readiness,
+                # These are hard gates in Stage 2/Stage 4, so any candidate in the final slate passed them
                 "rights_passed": True,
                 "territory_passed": True,
                 "platform_passed": True,
@@ -392,6 +391,7 @@ async def run_with_verification(request: Request, db: Session = Depends(get_db))
                 "total_catalog": result.total_catalog,
                 "titles_after_rights": s.titles_after_rights,
                 "titles_after_semantic": s.titles_after_semantic,
+                "stage5_rejected_candidates": getattr(s, "stage5_rejected_candidates", []),
             },
             "bundle_info": bundle_info
         })

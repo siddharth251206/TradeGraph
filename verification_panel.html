@@ -389,6 +389,29 @@ function renderVerification(data) {
   }
   html += '</div>';
 
+  // Stage 5 pre-optimizer rejection tracking (full funnel accountability)
+  var stage5Rejected = (funnel.stage5_rejected_candidates || []);
+  if (stage5Rejected.length > 0) {
+    html += '<div class="rec-card">';
+    html += '  <div class="section-title">Stage 5 Pre-Optimizer Rejections (' + stage5Rejected.length + ')</div>';
+    html += '  <details>';
+    html += '    <summary style="padding: 8px 12px; font-weight: 600; cursor: pointer; background: var(--surface);">View ' + stage5Rejected.length + ' Pre-Optimizer Rejections</summary>';
+    html += '    <div style="padding: 8px 12px;">';
+    html += '      <table style="width: 100%; border-collapse: collapse; font-size: 13px;">';
+    html += '        <tr style="border-bottom: 1px solid var(--border);"><th style="text-align:left;padding:4px 8px;">Title</th><th style="text-align:left;padding:4px 8px;">Reason</th><th style="text-align:right;padding:4px 8px;">Score</th></tr>';
+    stage5Rejected.forEach(function(rej) {
+      html += '        <tr style="border-bottom: 1px solid var(--border);">';
+      html += '          <td style="padding:4px 8px;">' + (rej.title_name || rej.title_id) + '</td>';
+      html += '          <td style="padding:4px 8px;"><span class="badge" style="background: #ffebee; color: #c62828;">' + rej.reason + '</span></td>';
+      html += '          <td style="padding:4px 8px;text-align:right;">' + (rej.final_score != null ? rej.final_score.toFixed(3) : 'N/A') + '</td>';
+      html += '        </tr>';
+    });
+    html += '      </table>';
+    html += '    </div>';
+    html += '  </details>';
+    html += '</div>';
+  }
+
   // Per-recommendation cards
   slate.forEach(function(rec, i) {
     var warnings = [];
@@ -411,6 +434,24 @@ function renderVerification(data) {
     if (rec.matched_talent && rec.matched_talent.length) {
        html += dataRow('Talent Fit', 'Matches: ' + rec.matched_talent.join(', '));
     }
+    if (rec.talent_requested && rec.talent_requested.length) {
+       html += dataRow('Talent Requested', rec.talent_requested.join(', '));
+       html += dataRow('Talent Match Type', rec.talent_match_type || 'ALL');
+       if (rec.unmatched_talent && rec.unmatched_talent.length) {
+         html += dataRow('Unmatched Talent', rec.unmatched_talent.join(', '));
+       }
+       var talentReason = '';
+       if (rec.talent_match_type === 'ANY') {
+         talentReason = rec.matched_talent && rec.matched_talent.length > 0
+           ? 'Passes: at least one requested talent matched (' + rec.matched_talent.join(', ') + ')'
+           : 'No talent matched';
+       } else {
+         talentReason = (rec.unmatched_talent && rec.unmatched_talent.length === 0)
+           ? 'Passes: all requested talent matched'
+           : 'Passes: partial match (' + (rec.matched_talent || []).length + '/' + rec.talent_requested.length + ')';
+       }
+       html += dataRow('Talent Gate Reasoning', talentReason);
+    }
     html += '    </div>';
     html += '  </div>';
 
@@ -431,6 +472,8 @@ function renderVerification(data) {
     html += '        <div class="data-grid">';
     html += dataRow('Title ID', rec.title_id);
     html += dataRow('Rights Source ID', rec.rights_source_id || 'N/A');
+    html += dataRow('Rights Unit ID', rec.rights_unit_id != null ? rec.rights_unit_id : 'N/A');
+    html += dataRow('Rights Availability ID', rec.rights_availability_id != null ? rec.rights_availability_id : 'N/A');
     html += dataRow('Rights Data Type', rec.rights_data_type || 'Unknown');
     html += dataRow('Territory', rec.territory || brief.territory);
     html += dataRow('Platform', rec.platform || brief.platform);

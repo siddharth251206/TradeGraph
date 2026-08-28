@@ -89,6 +89,7 @@ class RightsEvaluation:
     source_rights_id: Optional[str] = None
     holdback_days: Optional[int] = None
     rights_language: Optional[str] = None  # Language of the resolved rights unit
+    rights_availability_id: Optional[int] = None  # RightsAvailability PK for the resolved record
 
     # Iteration 3: Rights availability window from RightsAvailability table
     avail_window_start: Optional[date] = None  # RightsAvailability.available_from
@@ -306,6 +307,7 @@ def _resolve_rights_inner(
             price=getattr(best, 'price', None),
             currency=getattr(best, 'currency', None),
             rights_record_id=best.id,
+            rights_availability_id=getattr(best, 'avail_id', None),
             exclusivity=getattr(best, 'exclusivity', None),
             rights_display_status=timing_res.display_status,
             rights_display_detail=timing_res.display_detail,
@@ -323,6 +325,7 @@ def _resolve_rights_inner(
             price=getattr(best, 'price', None),
             currency=getattr(best, 'currency', None),
             rights_record_id=best.id,
+            rights_availability_id=getattr(best, 'avail_id', None),
             exclusivity=getattr(best, 'exclusivity', None),
             rights_display_status=timing_res.display_status,
             rights_display_detail=timing_res.display_detail,
@@ -349,6 +352,7 @@ def _resolve_rights_inner(
             price=getattr(best, 'price', None),
             currency=getattr(best, 'currency', None),
             rights_record_id=best.id,
+            rights_availability_id=getattr(best, 'avail_id', None),
             exclusivity=getattr(best, 'exclusivity', None),
             rights_display_status=timing_res.display_status,
             rights_display_detail=timing_res.display_detail,
@@ -370,6 +374,7 @@ def _resolve_rights_inner(
                 price=getattr(best, 'price', None),
                 currency=getattr(best, 'currency', None),
                 rights_record_id=best.id,
+            rights_availability_id=getattr(best, 'avail_id', None),
             exclusivity=getattr(best, 'exclusivity', None),
             rights_display_status=timing_res.display_status,
             rights_display_detail=timing_res.display_detail,
@@ -395,6 +400,7 @@ def _resolve_rights_inner(
             price=getattr(best, 'price', None),
             currency=getattr(best, 'currency', None),
                 rights_record_id=best.id,
+            rights_availability_id=getattr(best, 'avail_id', None),
             exclusivity=getattr(best, 'exclusivity', None),
             rights_display_status=timing_res.display_status,
             rights_display_detail=timing_res.display_detail,
@@ -419,6 +425,7 @@ def _resolve_rights_inner(
             price=getattr(best, 'price', None),
             currency=getattr(best, 'currency', None),
                     rights_record_id=best.id,
+            rights_availability_id=getattr(best, 'avail_id', None),
             exclusivity=getattr(best, 'exclusivity', None),
             rights_display_status=timing_res.display_status,
             rights_display_detail=timing_res.display_detail,
@@ -443,6 +450,7 @@ def _resolve_rights_inner(
             price=getattr(best, 'price', None),
             currency=getattr(best, 'currency', None),
                 rights_record_id=best.id,
+            rights_availability_id=getattr(best, 'avail_id', None),
             exclusivity=getattr(best, 'exclusivity', None),
             rights_display_status=timing_res.display_status,
             rights_display_detail=timing_res.display_detail,
@@ -473,6 +481,7 @@ def _resolve_rights_inner(
             price=getattr(best, 'price', None),
             currency=getattr(best, 'currency', None),
         rights_record_id=best.id,
+            rights_availability_id=getattr(best, 'avail_id', None),
         exclusivity=getattr(best, 'exclusivity', None),
         rights_display_status=timing_res.display_status,
         rights_display_detail=timing_res.display_detail,
@@ -718,6 +727,7 @@ class RightsIntelligenceService:
                 self.source_rights_id = getattr(unit, 'source_rights_id', None)
                 self.holdback_days = getattr(unit, 'holdback_days', None)
                 self.language = getattr(unit, 'language', None)
+                self.avail_id = avail.id if avail else None  # RightsAvailability PK
 
         records_by_title: dict[int, list] = {}
         for unit, avail in all_records:

@@ -435,7 +435,23 @@
                     </select>
                 </div>
 
-                <button id="search-btn">Recommend</button>
+                <div class="input-group">
+                    <label for="buyer-account">Buyer Account</label>
+                    <select id="buyer-account">
+                        <option value="">Unknown / Cold-Start</option>
+                        <option value="1" selected>Acme Corp (ID: 1)</option>
+                        <option value="2">Globex Media (ID: 2)</option>
+                    </select>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+                        <input type="checkbox" id="include-history" style="accent-color: var(--secondary-accent);">
+                        <label for="include-history" style="color: var(--text-light); text-transform: none; letter-spacing: normal; cursor: pointer;">Include buyer history</label>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 10px; justify-content: flex-end;">
+                    <button id="search-btn">Recommend Now</button>
+                    <button id="auto-recommend-btn" style="background: rgba(255, 255, 255, 0.1); color: var(--text-main); font-size: 0.85rem; height: 35px; border: 1px solid rgba(255, 255, 255, 0.2);">Auto Recommend...</button>
+                </div>
             </div>
         </div>
 
@@ -464,6 +480,15 @@
             </div>
         </div>
 
+        <!-- LIVE PIPELINE PANEL -->
+        <div id="pipeline-panel" style="display: none; margin-bottom: 24px; background: rgba(11,12,16,0.9); border: 1px solid var(--secondary-accent); border-radius: 12px; overflow: hidden;">
+            <div style="background: rgba(69,162,158,0.2); padding: 8px 16px; font-weight: 600; font-size: 0.85rem; color: var(--primary-accent); display: flex; justify-content: space-between; align-items: center;">
+                <span>⚡ LIVE PIPELINE</span>
+                <span id="pipeline-status" style="font-size: 0.75rem; color: var(--text-main);">Initializing...</span>
+            </div>
+            <div id="pipeline-stages" style="padding: 12px 16px; font-family: monospace; font-size: 0.82rem;"></div>
+        </div>
+
         <!-- Loader -->
         <div class="loader" id="loader">
             <div class="spinner"></div>
@@ -485,6 +510,16 @@
                 <!-- Exclusion cards injected here -->
             </div>
 
+            <!-- Follow-up input -->
+            <div id="followup-section" style="margin-top: 32px; background: rgba(31,40,51,0.6); border: 1px solid var(--surface-border); border-radius: 12px; padding: 20px;">
+                <div style="font-size: 0.85rem; color: var(--secondary-accent); margin-bottom: 12px; font-weight: 600;">🔄 FOLLOW-UP</div>
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <input type="text" id="followup-input" placeholder="Refine your query... e.g. What about Salman Khan instead?" style="flex:1; background: rgba(11,12,16,0.8); border: 1px solid var(--surface-border); border-radius: 8px; padding: 10px 14px; color: var(--text-light); font-size: 0.9rem; outline: none;">
+                    <button id="followup-btn" style="background: var(--secondary-accent); color: #000; border: none; border-radius: 8px; padding: 10px 20px; font-weight: 600; cursor: pointer; white-space: nowrap;">Follow-up</button>
+                </div>
+                <div style="font-size: 0.75rem; color: #666; margin-top: 8px;">Your previous brief context will be preserved. Only your explicit changes will be applied.</div>
+            </div>
+
         </div>
 
     </main>
@@ -497,6 +532,9 @@
         const resultsArea = document.getElementById('results-area');
         const slateContainer = document.getElementById('slate-container');
         const exclusionsContainer = document.getElementById('exclusions-container');
+        const pipelinePanel = document.getElementById('pipeline-panel');
+        const pipelineStages = document.getElementById('pipeline-stages');
+        const pipelineStatus = document.getElementById('pipeline-status');
 
         const modeNlBtn = document.getElementById('mode-nl');
         const modeJsonBtn = document.getElementById('mode-json');
@@ -505,6 +543,7 @@
         const jsonPayloadTextarea = document.getElementById('json-payload');
         const jsonSearchBtn = document.getElementById('json-search-btn');
         let currentMode = 'nl';
+        let lastRequestId = null;  // for follow-up
 
         modeNlBtn.addEventListener('click', () => {
             currentMode = 'nl';
@@ -522,7 +561,6 @@
             nlModeDiv.style.display = 'none';
         });
 
-        // Default JSON Payload Example
         const defaultPayload = {
             "brief_text": "Patriotic action movies with major Bollywood actors after 2018",
             "territory": null,
@@ -535,21 +573,140 @@
         };
         jsonPayloadTextarea.value = JSON.stringify(defaultPayload, null, 2);
 
-        // Allow pressing Enter to search
         briefInput.addEventListener('keypress', function (e) {
             if (e.key === 'Enter' && currentMode === 'nl') {
                 searchBtn.click();
             }
         });
 
+        // Stage name map
+        const STAGE_NAMES = {
+            0: 'Buyer Intelligence',
+            1: 'Rights Intelligence',
+            2: 'Content Intelligence',
+            3: 'Demand Intelligence',
+            4: 'Scoring & Ranking',
+            5: 'Slate & Explainability',
+        };
+
+        function initPipelinePanel() {
+            pipelinePanel.style.display = 'block';
+            pipelineStages.innerHTML = '';
+            pipelineStatus.textContent = 'Running...';
+            // Pre-create stage rows
+            for (let i = 0; i <= 5; i++) {
+                const row = document.createElement('div');
+                row.id = `stage-row-${i}`;
+                row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid rgba(69,162,158,0.1);';
+                row.innerHTML = `<span style="color:#555;font-size:1.1rem;" id="stage-icon-${i}">⏳</span>
+                    <span style="color:var(--text-main);min-width:180px;">${STAGE_NAMES[i]}</span>
+                    <span style="color:#555;font-size:0.78rem;" id="stage-detail-${i}">waiting...</span>
+                    <span style="color:#444;margin-left:auto;font-size:0.75rem;" id="stage-ms-${i}"></span>`;
+                pipelineStages.appendChild(row);
+            }
+        }
+
+        function handlePipelineEvent(event) {
+            if (event.event === 'pipeline_start') {
+                pipelineStatus.textContent = 'Processing...';
+                const brief = event.brief_summary || {};
+                const talent = brief.requested_talent && brief.requested_talent.length ? brief.requested_talent.join(', ') : null;
+                const detail = [
+                    brief.territory ? `Territory: ${brief.territory}` : null,
+                    brief.genres && brief.genres.length ? `Genres: ${brief.genres.join(', ')}` : null,
+                    talent ? `Talent: ${talent}` : null,
+                ].filter(Boolean).join(' | ') || 'Discovery mode';
+                const briefRow = document.createElement('div');
+                briefRow.style.cssText = 'padding:6px 0 10px;color:var(--primary-accent);font-size:0.78rem;border-bottom:1px solid rgba(69,162,158,0.2);margin-bottom:4px;';
+                briefRow.textContent = '📋 Brief: ' + detail;
+                pipelineStages.insertBefore(briefRow, pipelineStages.firstChild);
+            }
+            if (event.event === 'stage_start') {
+                const icon = document.getElementById(`stage-icon-${event.stage}`);
+                if (icon) icon.textContent = '⚙️';
+            }
+            if (event.event === 'stage_complete') {
+                const s = event.stage;
+                const icon = document.getElementById(`stage-icon-${s}`);
+                const detail = document.getElementById(`stage-detail-${s}`);
+                const ms = document.getElementById(`stage-ms-${s}`);
+                if (icon) icon.textContent = '✅';
+                if (ms) ms.textContent = `${event.duration_ms}ms`;
+                if (detail && event.result) {
+                    const r = event.result;
+                    if (s === 0) {
+                        const mode = r.mode === 'llm_fallback' ? `🤖 LLM (${r.escalation_reason})` : '⚡ rule-based';
+                        const talent = r.requested_talent && r.requested_talent.length ? ` | talent: ${r.requested_talent.join(', ')}` : '';
+                        detail.textContent = `${mode}${talent} | conf: ${r.confidence}`;
+                        detail.style.color = r.mode === 'llm_fallback' ? '#f0a500' : '#66fcf1';
+                    } else if (s === 1) {
+                        detail.textContent = `${r.eligible} eligible, ${r.excluded} excluded`;
+                    } else if (s === 2) {
+                        detail.textContent = `${r.candidates} candidates${r.semantic_fallback ? ' [FALLBACK]' : ''}`;
+                    } else if (s === 3) {
+                        detail.textContent = `${r.demand_found} with data, ${r.demand_missing} missing | ${r.buyer_profile}`;
+                    } else if (s === 4) {
+                        const gate = r.talent_gate_active ? ' | talent gate active' : '';
+                        detail.textContent = `${r.candidates_scored} scored, top: ${(r.top_score * 100).toFixed(1)}%${gate}`;
+                    } else if (s === 5) {
+                        detail.textContent = `${r.slate_size} titles in slate`;
+                        detail.style.color = '#66fcf1';
+                    }
+                }
+            }
+            if (event.event === 'pipeline_complete') {
+                pipelineStatus.textContent = `Done in ${event.total_ms}ms — ${event.slate_size} titles`;
+                pipelineStatus.style.color = 'var(--primary-accent)';
+            }
+            if (event.event === 'pipeline_error') {
+                pipelineStatus.textContent = 'Error: ' + event.error;
+                pipelineStatus.style.color = '#ff4c4c';
+            }
+        }
+
         async function performSearch(payload) {
-            // UI State change
             searchBtn.disabled = true;
             jsonSearchBtn.disabled = true;
             resultsArea.style.display = 'none';
             loader.style.display = 'block';
             slateContainer.innerHTML = '';
             exclusionsContainer.innerHTML = '';
+            lastRequestId = null;
+
+            // Start SSE streaming for live pipeline
+            initPipelinePanel();
+            let sseSource = null;
+            try {
+                const ssePayload = JSON.stringify(payload);
+                const sseResp = await fetch('http://localhost:8000/api/v1/recommend/stream', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: ssePayload,
+                });
+                if (sseResp.ok) {
+                    const reader = sseResp.body.getReader();
+                    const decoder = new TextDecoder();
+                    let buffer = '';
+                    while (true) {
+                        const { done, value } = await reader.read();
+                        if (done) break;
+                        buffer += decoder.decode(value, { stream: true });
+                        const lines = buffer.split('\n');
+                        buffer = lines.pop();
+                        for (const line of lines) {
+                            if (line.startsWith('data: ')) {
+                                try {
+                                    const ev = JSON.parse(line.slice(6));
+                                    handlePipelineEvent(ev);
+                                    if (ev.event === 'pipeline_complete' || ev.event === 'pipeline_error') break;
+                                } catch (_) {}
+                            }
+                        }
+                    }
+                }
+            } catch (e) {
+                // SSE failed silently — still proceed with normal fetch
+            }
 
             try {
                 const response = await fetch('http://localhost:8000/api/v1/recommend', {
@@ -564,6 +721,7 @@
                 }
 
                 const data = await response.json();
+                lastRequestId = data.request_id;
                 renderResults(data);
 
             } catch (error) {
@@ -580,10 +738,47 @@
         searchBtn.addEventListener('click', () => {
             const briefText = briefInput.value.trim();
             const territory = territorySelect.value;
+            const buyerAccount = document.getElementById('buyer-account').value;
+            const includeHistory = document.getElementById('include-history').checked;
+            
             if (!briefText) return;
-            const payload = { brief_text: briefText, buyer_account_id: 1 };
+            
+            const payload = { 
+                brief_text: briefText, 
+                buyer_account_id: buyerAccount ? parseInt(buyerAccount) : null,
+                include_buyer_history: includeHistory
+            };
             if (territory) payload.territory = territory;
             performSearch(payload);
+        });
+
+        document.getElementById('auto-recommend-btn').addEventListener('click', async () => {
+            const briefText = briefInput.value.trim();
+            const buyerAccount = document.getElementById('buyer-account').value;
+            
+            if (!briefText) {
+                alert('Please enter a brief to queue an auto-recommendation.');
+                return;
+            }
+            if (!buyerAccount) {
+                alert('Please select a buyer account for Auto Recommend scheduling.');
+                return;
+            }
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/v1/recommend/auto', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        buyer_account_id: parseInt(buyerAccount),
+                        triggers: [briefText]
+                    })
+                });
+                const data = await response.json();
+                alert(`[Auto Recommend Scheduled]\n\n${data.status}\nAccount: ${data.buyer_account_id}\n\nNote: The background recommendation process relies on a scheduled queue worker that is not running in this environment.`);
+            } catch(e) {
+                alert('Failed to schedule Auto Recommend');
+            }
         });
 
         jsonSearchBtn.addEventListener('click', () => {
@@ -596,6 +791,28 @@
             }
         });
 
+        // Follow-up handler
+        document.getElementById('followup-btn').addEventListener('click', () => {
+            const followupText = document.getElementById('followup-input').value.trim();
+            if (!followupText || !lastRequestId) {
+                alert('Please run a recommendation first, then type your follow-up.');
+                return;
+            }
+            const territory = territorySelect.value;
+            const payload = {
+                brief_text: followupText,
+                buyer_account_id: 1,
+                previous_request_id: lastRequestId,
+            };
+            if (territory) payload.territory = territory;
+            document.getElementById('followup-input').value = '';
+            performSearch(payload);
+        });
+
+        document.getElementById('followup-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') document.getElementById('followup-btn').click();
+        });
+
         function renderResults(data) {
             resultsArea.style.display = 'block';
 
@@ -603,32 +820,46 @@
             const diagPanel = document.getElementById('diagnostics-panel');
             if (data.metadata && data.metadata.extraction_mode) {
                 diagPanel.style.display = 'block';
-                document.getElementById('diag-provider').innerText = data.metadata.extraction_mode;
-                document.getElementById('diag-model').innerText = data.metadata.extraction_model || 'N/A';
+                const modeStr = data.metadata.extraction_mode + (data.metadata.escalation_reason ? ` [${data.metadata.escalation_reason}]` : '');
+                const llmStr = data.metadata.llm_attempted ? `LLM called: YES${data.metadata.llm_fallback_reason ? ' (fell back: ' + data.metadata.llm_fallback_reason + ')' : ''}` : 'LLM called: NO';
+                document.getElementById('diag-provider').innerText = modeStr + ' | ' + llmStr;
+                document.getElementById('diag-model').innerText = data.metadata.extraction_model || 'N/A (rule-based)';
                 document.getElementById('diag-brief').innerText = data.metadata.extracted_brief_json ? JSON.stringify(data.metadata.extracted_brief_json, null, 2) : 'None';
-                document.getElementById('diag-llm').innerText = data.metadata.raw_llm_output || 'None';
+                document.getElementById('diag-llm').innerText = data.metadata.raw_llm_output || 'None (rule-based path)';
                 document.getElementById('diag-latency').innerText = JSON.stringify(data.metadata.latency_breakdown, null, 2);
             } else {
                 diagPanel.style.display = 'none';
             }
 
             // 1. Render Slate
-            if (!data.slate || data.slate.length === 0) {
+            const targetSlate = (data.bundle && data.bundle.titles) ? data.bundle.titles : data.slate;
+            if (!targetSlate || targetSlate.length === 0) {
                 slateContainer.innerHTML = `
                     <div class="empty-state">
                         <h3>No eligible titles found.</h3>
                         <p>All candidates were either legally blocked or did not meet minimum semantic relevance thresholds.</p>
                     </div>`;
             } else {
-                data.slate.forEach(title => {
+                if (data.bundle && data.bundle.rationale) {
+                    slateContainer.innerHTML = `
+                        <div style="grid-column: 1 / -1; background: rgba(102, 252, 241, 0.05); border-left: 3px solid var(--primary-accent); padding: 16px 20px; border-radius: 4px; margin-bottom: 8px;">
+                            <h4 style="margin: 0 0 8px 0; color: var(--primary-accent); font-size: 0.9rem; text-transform: uppercase;">Bundle Rationale</h4>
+                            <p style="margin: 0; color: var(--text-light); font-size: 0.95rem; line-height: 1.5;">${data.bundle.rationale}</p>
+                        </div>
+                    `;
+                }
+
+                targetSlate.forEach(title => {
                     const genres = title.genres ? title.genres.join(', ') : 'Mixed';
                     const explHTML = title.explanations.map(e => `<li>${e}</li>`).join('');
+                    const headlineHtml = title.headline ? `<div style="color:var(--primary-accent);font-size:0.85rem;margin-bottom:10px;font-style:italic;border-left:2px solid var(--secondary-accent);padding-left:8px;">${title.headline}</div>` : '';
+                    const talentBadge = title.matched_talent && title.matched_talent.length ? `<span style="font-size:0.7rem;background:rgba(102,252,241,0.15);color:var(--primary-accent);padding:2px 8px;border-radius:12px;margin-left:8px;">⭐ ${title.matched_talent.join(', ')}</span>` : '';
 
                     const card = `
                         <div class="card">
                             <div class="card-header">
                                 <div>
-                                    <h3 class="card-title">${title.title}</h3>
+                                    <h3 class="card-title">${title.title}${talentBadge}</h3>
                                     <div class="meta">
                                         <span>${title.release_year || 'N/A'}</span>
                                         <span>${genres}</span>
@@ -636,7 +867,7 @@
                                 </div>
                                 <div class="badge">${title.slate_role}</div>
                             </div>
-                            
+                            ${headlineHtml}
                             <ul class="explanations">
                                 ${explHTML}
                             </ul>

@@ -60,6 +60,7 @@ class Candidate:
     # Truthfulness flags — set when a score is a neutral placeholder, not real data
     semantic_fallback: bool = False       # True when embedding model unavailable
     demand_is_fallback: bool = False      # True when no demand data exists for territory
+    demand_is_territory_specific: bool = True  # False when demand data is GLOBAL fallback
     buyer_fit_is_fallback: bool = False   # True when buyer has no history (cold-start)
     budget_fit_is_fallback: bool = False  # True when price is unknown
 
@@ -77,6 +78,8 @@ class Candidate:
     rights_exclusivity: str | None = None
     rights_buyer_licensee: str | None = None
     rights_source_id: str | None = None  # Source rights ID (RR-xxxx)
+    rights_unit_id: int | None = None     # RightsUnit PK (DB primary key for the resolved record)
+    rights_availability_id: int | None = None  # RightsAvailability PK for the resolved record
     holdback_days: int | None = None     # Holdback period in days from source data
     rights_language: str | None = None   # Language of the resolved rights unit (provenance for surfaced price)
 
@@ -118,6 +121,9 @@ class Slate:
     bundle_value_weights: dict | None = None  # Value weights when strategic mode used
     bundle_rejected_candidates: list[dict] = field(default_factory=list)  # Evidence for why candidates were not selected
     bundle_stop_reason: str | None = None     # Why selection terminated (e.g. 'budget_exhausted', 'max_titles_reached')
+
+    # --- Stage 5 pre-optimizer rejection tracking (Gap 2) ---
+    stage5_rejected_candidates: list[dict] = field(default_factory=list)  # All pre-optimizer rejections with reasons
 
     # --- Latency ---
     stage1_ms: int = 0
