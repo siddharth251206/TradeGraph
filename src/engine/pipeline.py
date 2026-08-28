@@ -44,7 +44,7 @@ from src.engine.demand_features import (
     load_buyer_profile,
     NEUTRAL_SCORE,
 )
-from src.engine.explainer import generate_explanations, generate_rejection_reason, generate_headline
+from src.engine.explainer import generate_explanations, generate_rejection_reason, generate_headline, generate_seller_pitch, generate_bundle_pitch
 from src.engine.rights_intelligence import RightsIntelligenceService
 from src.engine.rights_domain import RightsTimingStatus
 from src.engine.types import Candidate, Slate
@@ -655,6 +655,13 @@ class RecommendationPipeline:
                     buyer_profile=buyer_profile,
                 )
                 candidate.headline = generate_headline(
+                    candidate=candidate,
+                    profile=profile,
+                    demand=demand,
+                    brief=brief,
+                    buyer_profile=buyer_profile,
+                )
+                candidate.seller_pitch = generate_seller_pitch(
                     candidate=candidate,
                     profile=profile,
                     demand=demand,

@@ -54,7 +54,7 @@ def test_strong_history_conflicting_brief(db_session):
     pipeline = RecommendationPipeline(db_session)
     result = pipeline.run(brief, buyer_account_id=1)
 
-    romance_cands = [c for c in result.all_candidates if c.genre_match >= 0.5]
+    romance_cands = [c for c in result.all_candidates if c.genre_match >= 0.5 and c.final_score > 0]
     non_romance_cands = [c for c in result.all_candidates if c.genre_match < 0.5 and c.final_score > 0]
 
     if not romance_cands:

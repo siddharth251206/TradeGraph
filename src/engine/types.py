@@ -43,6 +43,7 @@ class Candidate:
     confidence: float = 0.0
     headline: str = ""   # Single-sentence summary explanation (two-tier explainability)
     explanations: list[str] = field(default_factory=list)
+    seller_pitch: dict = field(default_factory=dict)
 
     # --- Talent match details ---
     talent_eligible: bool | None = None
@@ -120,7 +121,8 @@ class Slate:
     bundle_selection_mode: str | None = None  # 'strategic_value_function' or 'greedy_top_n'
     bundle_value_weights: dict | None = None  # Value weights when strategic mode used
     bundle_rejected_candidates: list[dict] = field(default_factory=list)  # Evidence for why candidates were not selected
-    bundle_stop_reason: str | None = None     # Why selection terminated (e.g. 'budget_exhausted', 'max_titles_reached')
+    bundle_stop_reason: str | None = None
+    bundle_pitch: dict = field(default_factory=dict)     # Why selection terminated (e.g. 'budget_exhausted', 'max_titles_reached')
 
     # --- Stage 5 pre-optimizer rejection tracking (Gap 2) ---
     stage5_rejected_candidates: list[dict] = field(default_factory=list)  # All pre-optimizer rejections with reasons

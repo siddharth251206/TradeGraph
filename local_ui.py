@@ -11,8 +11,22 @@ from src.engine.brief import StructuredBrief
 from src.engine.stage4_demand_intelligence import ScoringConfig
 
 from fastapi.middleware.cors import CORSMiddleware
+from contextlib import asynccontextmanager
+import time
+import asyncio
+from src.engine.stage3_content_intelligence import load_embedding_model, load_title_embeddings
 
-app = FastAPI(title="Recommendation Engine Local UI")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    print("Loading embedding model...")
+    loop = asyncio.get_event_loop()
+    await loop.run_in_executor(None, load_embedding_model)
+    with SessionLocal() as db:
+        await loop.run_in_executor(None, load_title_embeddings, db)
+    print("Embedding model loaded.")
+    yield
+
+app = FastAPI(title="Recommendation Engine Local UI", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -209,11 +223,17 @@ HTML_CONTENT = """
 
 @app.get("/", response_class=HTMLResponse)
 def read_root():
-    return HTML_CONTENT
+    with open("seller_panel.html", "r", encoding="utf-8") as f:
+        return f.read()
 
 @app.get("/verify", response_class=HTMLResponse)
 def read_verify_panel():
     with open("verification_panel.html", "r", encoding="utf-8") as f:
+        return f.read()
+
+@app.get("/seller", response_class=HTMLResponse)
+def read_seller_panel():
+    with open("seller_panel.html", "r", encoding="utf-8") as f:
         return f.read()
 
 @app.post("/run")
@@ -225,7 +245,7 @@ async def run_pipeline(request: Request, db: Session = Depends(get_db)):
         scoring_config = ScoringConfig(yaml_path=None)
         pipeline = RecommendationPipeline(db_session=db, scoring_config=scoring_config)
 
-        result = pipeline.recommend_now(brief=brief)
+        result = pipeline.recommend_now(brief=brief, buyer_account_id=buyer_account_id)
         s = result.slate
 
         titles = []
@@ -242,6 +262,7 @@ async def run_pipeline(request: Request, db: Session = Depends(get_db)):
                 "rights_data_type": c.rights_data_type,
                 "headline": c.headline,
                 "explanations": c.explanations,
+                "seller_pitch": getattr(c, "seller_pitch", []),
                 "semantic_fallback": getattr(c, "semantic_fallback", False),
                 "demand_is_fallback": getattr(c, "demand_is_fallback", False),
                 "buyer_fit_is_fallback": getattr(c, "buyer_fit_is_fallback", False)
@@ -261,7 +282,7 @@ async def run_pipeline(request: Request, db: Session = Depends(get_db)):
         return JSONResponse(status_code=500, content={"error": str(e), "trace": traceback.format_exc()})
 
 @app.post("/run_with_verification")
-async def run_with_verification(request: Request, db: Session = Depends(get_db)):
+async def run_with_verification(request: Request, buyer_account_id: int | None = None, db: Session = Depends(get_db)):
     try:
         data = await request.json()
         brief = StructuredBrief(**data)
@@ -269,7 +290,7 @@ async def run_with_verification(request: Request, db: Session = Depends(get_db))
         scoring_config = ScoringConfig(yaml_path=None)
         pipeline = RecommendationPipeline(db_session=db, scoring_config=scoring_config)
 
-        result = pipeline.recommend_now(brief=brief)
+        result = pipeline.recommend_now(brief=brief, buyer_account_id=buyer_account_id)
         s = result.slate
 
 
@@ -302,6 +323,7 @@ async def run_with_verification(request: Request, db: Session = Depends(get_db))
             }
 
         if bundle_info is not None:
+            bundle_info["bundle_pitch"] = getattr(s, "bundle_pitch", [])
             bundle_info["rejected_candidates"] = getattr(s, "bundle_rejected_candidates", [])
             bundle_info["stop_reason"] = getattr(s, "bundle_stop_reason", None)
 
@@ -330,6 +352,7 @@ async def run_with_verification(request: Request, db: Session = Depends(get_db))
                 "rights_data_type": c.rights_data_type,
                 "headline": c.headline,
                 "explanations": c.explanations,
+                "seller_pitch": getattr(c, "seller_pitch", []),
                 "semantic_fallback": c.semantic_fallback,
                 "demand_is_fallback": c.demand_is_fallback,
                 "buyer_fit_is_fallback": c.buyer_fit_is_fallback,

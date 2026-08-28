@@ -145,7 +145,7 @@ def test_budget_hard_cap_respected():
         make_candidate(3, "C", 0.8, price=15000.0, currency="USD", semantic_match=0.8),
     ]
 
-    selected = select_bundle_strategic(
+    selected, rejected, stop_reason = select_bundle_strategic(
         candidates, brief, max_titles=10,
         value_weights={"commercial_value": 0.25, "content_quality": 0.40, "diversity": 0.15, "efficiency": 0.20}
     )
@@ -189,7 +189,7 @@ def test_genre_diversity_enforced():
         make_candidate(6, "Drama1", 0.65, genres=["Drama"]),
     ]
 
-    selected = select_bundle_strategic(
+    selected, rejected, stop_reason = select_bundle_strategic(
         candidates, brief, max_titles=6,
         value_weights={"commercial_value": 0.25, "content_quality": 0.40, "diversity": 0.15, "efficiency": 0.20},
         max_same_genre_fraction=0.5,
