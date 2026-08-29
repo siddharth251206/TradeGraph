@@ -20,6 +20,7 @@ export default function StructuredBriefEditor({ onSubmit, loading }: { onSubmit:
       const parsed = JSON.parse(jsonText);
       setError(null);
       // We wrap it in a RecommendRequest schema shape
+      if (!parsed.brief_text) { parsed.brief_text = "DEV-OVERRIDE"; }
       onSubmit(parsed);
     } catch (e: any) {
       setError(`Invalid JSON: ${e.message}`);
