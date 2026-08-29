@@ -98,7 +98,8 @@ class RightsEvaluation:
 
     @property
     def is_eligible(self) -> bool:
-        return self.resolution_state in (ResolutionState.AVAILABLE, ResolutionState.UNVERIFIED_DISCOVERY)
+        return self.resolution_state in (ResolutionState.AVAILABLE, ResolutionState.UNVERIFIED_DISCOVERY) or \
+               (self.resolution_state == ResolutionState.FUTURE and self.is_eligible_with_future)
 
 
 # ---------------------------------------------------------------------------
@@ -412,7 +413,7 @@ def _resolve_rights_inner(
             rights_display_status=timing_res.display_status,
             rights_display_detail=timing_res.display_detail,
                 rights_data_version=rights_data_version,
-                is_eligible_with_future=True,
+                is_eligible_with_future=future_availability_ok,
                 data_type=getattr(best, 'data_type', None),
             )
 

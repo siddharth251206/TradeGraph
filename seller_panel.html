@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Workspace - Recommendation Engine</title>
+    <!-- Use Inter font for a polished look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-hover: #1e293b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --warning: #f59e0b;
+            --warning-bg: #fef3c7;
+            --danger: #ef4444;
+            --danger-bg: #fee2e2;
+            --mock-bg: #ffedd5;
+            --mock-text: #c2410c;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Layout */
+        .sidebar {
+            width: 320px;
+            background-color: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: var(--surface);
+            padding: 20px 32px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .scroll-area {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+        }
+
+        /* Controls */
+
+        /* Toggles */
+        .toggle-switch { display: flex; align-items: center; cursor: pointer; gap: 8px; font-size: 0.875rem; font-weight: 500; margin-bottom: 12px; }
+        .toggle-switch input { display: none; }
+        .toggle-slider { width: 36px; height: 20px; background-color: var(--border); border-radius: 20px; position: relative; transition: 0.2s; }
+        .toggle-slider::before { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background-color: white; top: 2px; left: 2px; transition: 0.2s; }
+        .toggle-switch input:checked + .toggle-slider { background-color: var(--accent); }
+        .toggle-switch input:checked + .toggle-slider::before { transform: translateX(16px); }
+
+        h2 { font-size: 1rem; font-weight: 600; margin-top: 0; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 8px; }
+
+        .preset-grid { display: flex; flex-direction: column; gap: 8px; }
+        .preset-btn {
+            background: var(--surface); border: 1px solid var(--border); color: var(--text-main);
+            padding: 10px 12px; border-radius: 6px; cursor: pointer; text-align: left; font-size: 0.875rem; transition: background 0.2s;
+        }
+        .preset-btn:hover { background: var(--bg-color); }
+        .preset-btn.active { border-color: var(--accent); background: #eff6ff; color: var(--accent); font-weight: 500; }
+
+        textarea {
+            width: 100%; height: 180px; font-family: monospace; font-size: 0.875rem;
+            padding: 12px; border: 1px solid var(--border); border-radius: 6px;
+            box-sizing: border-box; resize: vertical; color: var(--text-main);
+        }
+        textarea:focus { outline: none; border-color: var(--accent); }
+
+        .btn-primary, .btn-secondary {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 12px; border-radius: 6px; font-size: 0.875rem; font-weight: 600; cursor: pointer; border: none; transition: background 0.2s;
+        }
+        .btn-primary { background-color: var(--accent); color: white; margin-bottom: 12px; }
+        .btn-primary:hover { background-color: var(--accent-hover); }
+
+        .btn-secondary { background-color: var(--surface); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-secondary:hover { background-color: var(--bg-color); }
+
+        /* Loader */
+        .loader-container { display: none; align-items: center; justify-content: center; height: 100%; flex-direction: column; color: var(--text-muted); }
+        .spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 16px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Main View State */
+        #empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--text-muted); text-align: center; }
+        #empty-state svg { width: 48px; height: 48px; margin-bottom: 16px; color: #cbd5e1; }
+
+        #results-container { display: none; max-width: 1000px; margin: 0 auto; }
+
+        /* Summary / Bundle Panel */
+        .summary-panel {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+            padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .summary-panel.bundle-active { border-top: 4px solid var(--accent); }
+        .summary-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+        .summary-title { font-size: 1.125rem; font-weight: 600; margin: 0; }
+        .summary-metrics { display: flex; gap: 24px; }
+        .metric { display: flex; flex-direction: column; }
+        .metric-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+        .metric-value { font-size: 1.25rem; font-weight: 700; }
+        .metric-value.budget-ok { color: var(--success); }
+        .metric-value.budget-warn { color: var(--warning); }
+
+        .global-warning {
+            background-color: var(--warning-bg); border: 1px solid #fcd34d; padding: 12px 16px;
+            border-radius: 6px; color: #b45309; font-size: 0.875rem; font-weight: 500; margin-top: 16px; display: flex; gap: 8px; align-items: start;
+        }
+
+        /* Slate Grid */
+        .slate-grid { display: flex; flex-direction: column; gap: 16px; }
+
+        /* Card */
+        .card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+            overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: box-shadow 0.2s;
+        }
+        .card:hover { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+
+        .card-header { padding: 20px 24px; display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border); }
+
+        .card-main-info { flex: 1; }
+        .title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+        .card-title { font-size: 1.125rem; font-weight: 600; margin: 0; }
+        .score-badge { font-weight: 700; font-size: 0.875rem; background: var(--success-bg); color: var(--success); padding: 4px 10px; border-radius: 12px; }
+        .role-badge { font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--accent); background: #eff6ff; padding: 4px 8px; border-radius: 4px; }
+
+        .card-headline { font-size: 0.95rem; color: var(--text-main); margin: 0 0 16px 0; line-height: 1.5; font-weight: 500; }
+
+        .specs-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pill { font-size: 0.75rem; font-weight: 500; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-color); color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px; }
+        .pill.highlight { border-color: #bbf7d0; background: var(--success-bg); color: #166534; }
+        .pill.warning { border-color: #fde68a; background: var(--warning-bg); color: #92400e; }
+        .pill.mock { border-color: #fed7aa; background: var(--mock-bg); color: var(--mock-text); }
+
+        .card-commercial { text-align: right; margin-left: 24px; display: flex; flex-direction: column; gap: 8px; }
+        .price-tag { font-size: 1.125rem; font-weight: 700; color: var(--text-main); }
+
+        /* Drawer */
+        .drawer-toggle { border-top: 1px solid var(--border); padding: 12px 24px; background: #fdfdfd; cursor: pointer; color: var(--accent); font-size: 0.875rem; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 4px; border-bottom: none; border-left: none; border-right: none; width: 100%; transition: background 0.2s;}
+        .drawer-toggle:hover { background: var(--bg-color); }
+
+        .drawer-content { display: none; border-top: 1px solid var(--border); background: var(--bg-color); padding: 24px; font-size: 0.875rem; }
+        .drawer-content.open { display: block; }
+
+        .forensic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .forensic-col h4 { margin-top: 0; margin-bottom: 12px; font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); }
+        .forensic-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+        .forensic-list li { display: flex; justify-content: space-between; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+        .forensic-list li .f-label { color: var(--text-muted); }
+        .forensic-list li .f-val { font-weight: 500; font-family: monospace; }
+
+        .explanation-bullets { margin-top: 16px; padding-left: 20px; color: var(--text-muted); }
+        .explanation-bullets li { margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Sales Workspace</h2>
+
+        <div class="form-group">
+            <label>Load Buyer Request</label>
+            <div class="preset-grid" id="presets-container"></div>
+        </div>
+
+        
+        <div class="form-group">
+            <label>Buyer Profile Configuration</label>
+            <label class="toggle-switch">
+                <input type="checkbox" id="include-history-toggle">
+                <div class="toggle-slider"></div>
+                Include Buyer History (ID: 1)
+            </label>
+        </div>
+
+        <div class="form-group" style="flex:1; display:flex; flex-direction:column;">
+            <label>Structured Brief (Advanced)</label>
+            <textarea id="brief-input" spellcheck="false"></textarea>
+        </div>
+
+        <button class="btn-primary" onclick="runRecommendNow()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            RECOMMEND NOW
+        </button>
+
+        <button class="btn-secondary" onclick="runAutoRecommend()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-10.05l5.67-5.67"></path></svg>
+            AUTO RECOMMEND
+        </button>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Recommendation Output</h1>
+            <div style="font-size: 0.875rem; color: var(--text-muted); display:flex; gap:16px;">
+                <span>Logged in as: <strong>AE-US-East</strong></span>
+            </div>
+        </div>
+
+        <div class="scroll-area">
+            <div id="empty-state">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                <h3>No recommendations generated yet</h3>
+                <p>Select a buyer request and click Recommend Now to generate a slate.</p>
+            </div>
+
+            <div class="loader-container" id="loader">
+                <div class="spinner"></div>
+                <div>Analyzing buyer brief against global catalog...</div>
+            </div>
+
+            <div id="results-container">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const formatMoney = (amount, currency) => {
+            if (amount === null || amount === undefined) return 'Price TBD';
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: currency || 'USD', maximumFractionDigits: 0 }).format(amount);
+        };
+
+        const presets = {
+            "Exact Fit (Standard)": {
+                territory: "US", platform: "SVOD", genres: ["Action"], exclusivity: "Non-Exclusive"
+            },
+            "Bundle Cap (Strategic)": {
+                territory: "AE", platform: "SVOD", bundle_intent: true, budget_max: 50000.0, budget_currency: "USD", budget_type: "hard_budget_cap", max_titles: 5
+            },
+            "Talent Search": {
+                territory: "GB", platform: "LINEAR", requested_talent: ["Tom Hanks", "Meryl Streep"], talent_match_type: "ANY"
+            },
+            "Discovery (No Platform)": {
+                territory: "IN"
+            }
+        };
+
+        const presetsContainer = document.getElementById('presets-container');
+        for (const [name, data] of Object.entries(presets)) {
+            const btn = document.createElement('button');
+            btn.className = 'preset-btn';
+            btn.textContent = name;
+            btn.onclick = (e) => {
+                document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                document.getElementById('brief-input').value = JSON.stringify(data, null, 2);
+            };
+            presetsContainer.appendChild(btn);
+        }
+        // Select first automatically
+        presetsContainer.firstChild.classList.add('active');
+        document.getElementById('brief-input').value = JSON.stringify(presets["Exact Fit (Standard)"], null, 2);
+
+        async function fetchPipeline(workflowLabel) {
+            document.getElementById('empty-state').style.display = 'none';
+            document.getElementById('results-container').style.display = 'none';
+            document.getElementById('loader').style.display = 'flex';
+
+
+            try {
+                const briefData = JSON.parse(document.getElementById('brief-input').value);
+                
+                // Inject the boolean directly into the brief if it handles it (or we can inject it via query string)
+                if (document.getElementById('include-history-toggle').checked) {
+                    briefData.include_buyer_history = true;
+                } else {
+                    briefData.include_buyer_history = false;
+                }
+                
+                const qs = document.getElementById('include-history-toggle').checked ? '?buyer_account_id=1' : '';
+                const res = await fetch('/run_with_verification' + qs, {
+
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(briefData)
+                });
+
+                const data = await res.json();
+                document.getElementById('loader').style.display = 'none';
+
+                if (!res.ok) throw new Error(data.error || 'Server error');
+                renderResults(data, briefData, workflowLabel);
+
+            } catch (err) {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('results-container').style.display = 'block';
+                document.getElementById('results-container').innerHTML = `
+                    <div class="global-warning" style="background:var(--danger-bg); border-color:var(--danger); color:#991b1b;">
+                        <div>
+                            <strong>Pipeline Error</strong>
+                            <div style="font-family:monospace; margin-top:8px;">${err.message}</div>
+                        </div>
+                    </div>`;
+            }
+        }
+
+        function runRecommendNow() { fetchPipeline("RECOMMEND NOW"); }
+        function runAutoRecommend() { fetchPipeline("AUTO RECOMMEND"); }
+
+        function renderResults(data, brief, workflowLabel) {
+            const container = document.getElementById('results-container');
+            container.style.display = 'block';
+
+            const slate = data.slate || [];
+            const bi = data.bundle_info;
+
+            let html = ``;
+
+            // SUMMARY PANEL
+            const isBundle = bi && bi.bundle_intent;
+            html += `
+                <div class="summary-panel ${isBundle ? 'bundle-active' : ''}">
+                    <div class="summary-header">
+                        <div>
+                            <h2 class="summary-title">Request Summary (${workflowLabel})</h2>
+                            <div style="color:var(--text-muted); font-size:0.875rem; margin-top:4px;">
+                                ${brief.territory || 'Global'} &bull; ${brief.platform || 'Any Platform'}
+                                ${brief.genres ? '&bull; ' + brief.genres.join(', ') : ''}
+                                ${brief.budget_type === 'HARD_CAP' ? `&bull; Hard Cap: ${formatMoney(brief.budget_max, brief.budget_currency)}` : ''}
+                            </div>
+                        </div>
+
+                        <div class="summary-metrics">
+                            <div class="metric">
+                                <span class="metric-label">ELIGIBLE</span>
+                                <span class="metric-value">${data.funnel.titles_after_rights} titles</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">SELECTED</span>
+                                <span class="metric-value">${slate.length} titles</span>
+                            </div>
+                            ${isBundle ? `
+                            <div class="metric">
+                                <span class="metric-label">TOTAL BUNDLE COST</span>
+                                <span class="metric-value ${bi.budget_cap && bi.total_price <= bi.budget_cap ? 'budget-ok' : ''}">${formatMoney(bi.total_price, bi.currency)}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+            `;
+
+            if (data.fallback_warning) {
+                html += `
+                    <div class="global-warning">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-top:2px; flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <div>
+                            <strong>Slate Adjustment:</strong>
+                            <div>${data.fallback_warning}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (isBundle && bi.stop_reason) {
+                 html += `<div style="font-size:0.875rem; color:var(--text-muted); margin-top:16px;"><strong>Bundle logic:</strong> Uses strategic value function. Stopped because: ${bi.stop_reason}</div>`;
+            }
+
+            if (bi && bi.bundle_pitch && Object.keys(bi.bundle_pitch).length > 0) {
+                 html += `
+                    <div style="margin-top:20px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:6px; padding:16px;">
+                        <h4 style="margin:0 0 12px 0; color:#0369a1; font-size:0.875rem; text-transform:uppercase;">Why sell this package?</h4>
+                        <div style="color:#0c4a6e; font-size:0.875rem; margin-bottom: 8px;">
+                            <strong>Rationale:</strong> ${bi.bundle_pitch.why_sell_this_package || ''}
+                        </div>
+                        <div style="color:#0c4a6e; font-size:0.875rem; margin-bottom: 8px;">
+                            <strong>Anchors:</strong> ${bi.bundle_pitch.anchor_analysis || ''}
+                        </div>
+                        <div style="color:#0c4a6e; font-size:0.875rem; margin-bottom: 8px;">
+                            <strong>Volume:</strong> ${bi.bundle_pitch.volume_analysis || ''}
+                        </div>
+                        <div style="color:#0c4a6e; font-size:0.875rem; margin-bottom: 12px;">
+                            <strong>Economics:</strong> ${bi.bundle_pitch.economics || ''}
+                        </div>
+                        <strong style="color:#0369a1; font-size:0.875rem; text-transform:uppercase;">Positioning Points:</strong>
+                        <ul style="margin:6px 0 0 0; padding-left:20px; color:#0c4a6e; font-size:0.875rem;">
+                            ${(bi.bundle_pitch.positioning_points || []).map(p => `<li style="margin-bottom:6px;">${p}</li>`).join('')}
+                        </ul>
+                    </div>
+                 `;
+            }
+
+            html += `</div><div class="slate-grid">`;
+
+            if (slate.length === 0) {
+                html += `<div class="card"><div class="card-header"><h3>No titles matched the strict request criteria.</h3></div></div>`;
+            }
+
+            // SLATE CARDS
+            slate.forEach((item, i) => {
+                const scorePct = Math.round(item.final_score * 100);
+                const isMock = item.rights_data_type && item.rights_data_type.includes("Mock");
+                const demandIsGlobal = item.demand_is_territory_specific === false;
+
+                html += `
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-main-info">
+                                <div class="title-row">
+                                    <h3 class="card-title">#${i+1} ${item.title_name}</h3>
+                                    <div class="score-badge">${scorePct}% MATCH</div>
+                                    <div class="role-badge">${item.slate_role.replace('_', ' ')}</div>
+                                </div>
+                                <p class="card-headline">${item.headline}</p>
+
+                                ${item.seller_pitch && Object.keys(item.seller_pitch).length > 0 ? `
+                                <div style="margin-top:12px; margin-bottom:16px; font-size:0.875rem; color:var(--text-main);">
+                                    <strong style="color:var(--text-muted); text-transform:uppercase; font-size:0.75rem; letter-spacing:0.05em;">Why this title:</strong>
+                                    <p style="margin-top:4px; margin-bottom:12px;">${item.seller_pitch.why_this_title || ''}</p>
+
+                                    <strong style="color:var(--text-muted); text-transform:uppercase; font-size:0.75rem; letter-spacing:0.05em;">Selling Points:</strong>
+                                    <ul style="margin-top:6px; margin-bottom:12px; padding-left:20px; line-height:1.4;">
+                                        ${(item.seller_pitch.selling_points || []).map(p => `<li style="margin-bottom:4px;">${p}</li>`).join('')}
+                                    </ul>
+
+                                    ${item.seller_pitch.caveats && item.seller_pitch.caveats.length > 0 ? `
+                                    <strong style="color:#991b1b; text-transform:uppercase; font-size:0.75rem; letter-spacing:0.05em;">Caveats to disclose:</strong>
+                                    <ul style="margin-top:6px; margin-bottom:0; padding-left:20px; line-height:1.4; color:#991b1b;">
+                                        ${item.seller_pitch.caveats.map(c => `<li style="margin-bottom:4px;">${c}</li>`).join('')}
+                                    </ul>
+                                    ` : ''}
+                                </div>
+                                ` : ''}
+
+                                <div class="specs-row">
+                                    <span class="pill tooltip" title="Rights Status">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                        ${item.rights_timing_status}
+                                    </span>
+                                    ${isMock ? `<span class="pill mock">[MOCK RIGHTS DATA]</span>` : ''}
+
+                                    <span class="pill ${demandIsGlobal ? 'warning' : 'highlight'}">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                                        ${demandIsGlobal ? 'Demand: Global Base' : 'Demand: Local'} (${item.demand_velocity.toFixed(2)})
+                                    </span>
+
+                                    ${item.semantic_fallback ? `<span class="pill warning">Fallback Semantic Scoring</span>` : ''}
+                                </div>
+                            </div>
+
+                            <div class="card-commercial">
+                                <div class="price-tag">${formatMoney(item.price, item.currency)}</div>
+                                ${item.budget_fit_is_fallback ? `<div style="font-size:0.75rem; color:var(--warning); font-weight:500;">Missing valid price config</div>` : ''}
+                            </div>
+                        </div>
+
+                        <button class="drawer-toggle" onclick="toggleDrawer(${i})">
+                            Why this recommendation? / View details
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+
+                        <div class="drawer-content" id="drawer-${i}">
+                            <div class="forensic-grid">
+                                <div class="forensic-col">
+                                    <h4>Forensic Trace</h4>
+                                    <ul class="forensic-list">
+                                        <li><span class="f-label">Title ID</span> <span class="f-val">${item.title_id}</span></li>
+                                        <li><span class="f-label">Rights Unit ID</span> <span class="f-val">${item.rights_unit_id}</span></li>
+                                        <li><span class="f-label">Availability ID</span> <span class="f-val">${item.rights_availability_id}</span></li>
+                                        <li><span class="f-label">Rights Source ID</span> <span class="f-val">${item.rights_source_id}</span></li>
+                                        <li><span class="f-label">Language Provenance</span> <span class="f-val">${item.rights_language || '--'}</span></li>
+                                        <li><span class="f-label">Exclusivity</span> <span class="f-val">${item.rights_exclusivity || '--'}</span></li>
+                                    </ul>
+                                </div>
+                                <div class="forensic-col">
+                                    <h4>Score Decomposition</h4>
+                                    <ul class="forensic-list">
+                                        <li><span class="f-label">Semantic Match</span> <span class="f-val">${item.semantic_match.toFixed(3)}</span></li>
+                                        <li><span class="f-label">Genre Match</span> <span class="f-val">${item.genre_match.toFixed(3)}</span></li>
+                                        <li><span class="f-label">Talent Match</span> <span class="f-val">${item.talent_match.toFixed(3)}</span></li>
+                                        <li><span class="f-label">Asset Readiness</span> <span class="f-val">${item.asset_readiness.toFixed(3)}</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 16px;">
+                                <h4>Pipeline Log</h4>
+                                <ul class="explanation-bullets">
+                                    ${item.explanations.map(e => `<li>${e}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            
+            // --- WHY NOT SECTION ---
+            const stage5Rejects = data.funnel && data.funnel.stage5_rejected_candidates ? data.funnel.stage5_rejected_candidates : [];
+            const bundleRejects = (bi && bi.rejected_candidates) ? bi.rejected_candidates : [];
+            const rightsRejects = data.funnel && data.funnel.rights_exclusions ? data.funnel.rights_exclusions : [];
+
+            if (stage5Rejects.length > 0 || bundleRejects.length > 0 || rightsRejects.length > 0) {
+                html += \`<div style="margin-top: 40px; margin-bottom: 24px; padding-top: 24px; border-top: 2px solid var(--border);">
+                    <h2 style="margin: 0 0 16px 0; font-size: 1.25rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        Why Not? (Exclusions & Rejections)
+                    </h2>
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 16px;">\`;
+                
+                // Rights Exclusions (Stage 2)
+                if (rightsRejects.length > 0) {
+                    html += \`<div style="background:var(--danger-bg); border:1px solid #fca5a5; padding:16px; border-radius:8px;">
+                        <h3 style="margin: 0 0 12px 0; font-size: 0.9rem; color: #991b1b; text-transform: uppercase; font-weight: 700;">Legal / Rights Exclusions (\${rightsRejects.length})</h3>
+                        <div style="max-height: 250px; overflow-y: auto;">
+                            <ul style="margin:0; padding-left:20px; color:#991b1b; font-size:0.875rem;">\`;
+                    
+                    const showRights = rightsRejects; 
+                    showRights.forEach(r => {
+                        html += \`<li style="margin-bottom: 8px;"><strong>Title ID \${r.title_id}:</strong> \${r.reason}</li>\`;
+                    });
+                    
+                    html += \`</ul></div></div>\`;
+                }
+
+                // Stage 5 / Content Logic Rejections
+                if (stage5Rejects.length > 0) {
+                    html += \`<div style="background:var(--warning-bg); border:1px solid #fcd34d; padding:16px; border-radius:8px;">
+                        <h3 style="margin: 0 0 12px 0; font-size: 0.9rem; color: #b45309; text-transform: uppercase; font-weight: 700;">Content Logic Rejections (\${stage5Rejects.length})</h3>
+                        <div style="max-height: 250px; overflow-y: auto;">
+                            <ul style="margin:0; padding-left:20px; color:#b45309; font-size:0.875rem;">\`;
+                    stage5Rejects.forEach(r => {
+                        html += \`<li style="margin-bottom: 8px;"><strong>\${r.title_name || 'Title ID ' + r.title_id}:</strong> \${r.reason} (Score reached: \${r.final_score ? r.final_score.toFixed(3) : 'N/A'})</li>\`;
+                    });
+                    html += \`</ul></div></div>\`;
+                }
+
+                // Bundle Rejections
+                if (bundleRejects.length > 0) {
+                    html += \`<div style="background:var(--warning-bg); border:1px solid #fcd34d; padding:16px; border-radius:8px;">
+                        <h3 style="margin: 0 0 12px 0; font-size: 0.9rem; color: #b45309; text-transform: uppercase; font-weight: 700;">Bundle Optimizer Rejections (\${bundleRejects.length})</h3>
+                        <div style="max-height: 250px; overflow-y: auto;">
+                            <ul style="margin:0; padding-left:20px; color:#b45309; font-size:0.875rem;">\`;
+                    bundleRejects.forEach(r => {
+                        html += \`<li style="margin-bottom: 8px;"><strong>\${r.title_name || 'Title ID ' + r.title_id}:</strong> \${r.reason} (Score reached: \${r.final_score ? r.final_score.toFixed(3) : 'N/A'})</li>\`;
+                    });
+                    html += \`</ul></div></div>\`;
+                }
+
+                html += \`</div></div>\`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        window.toggleDrawer = function(index) {
+            const drawer = document.getElementById(`drawer-${index}`);
+            drawer.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

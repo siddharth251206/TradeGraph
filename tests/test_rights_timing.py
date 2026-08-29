@@ -413,7 +413,7 @@ class TestResolveRights:
         )
         assert ev.resolution_state == ResolutionState.FUTURE
         assert not ev.is_eligible
-        assert ev.is_eligible_with_future
+        assert not ev.is_eligible_with_future
 
     def test_future_availability_included_when_permitted(self):
         """FUTURE rights → eligible_with_future when buyer permits."""

@@ -212,8 +212,7 @@ class StructuredBrief(BaseModel):
     # -----------------------------------------------------------------------
     exclusivity: Optional[ExclusivityType] = Field(
         None,
-        description="Whether the buyer requires exclusive rights. Extracted and preserved. "
-                    "Not enforced as a hard gate until Iteration 2 rights schema redesign.",
+        description="Whether the buyer requires exclusive rights. Extracted and preserved. Enforced as a hard gate.",
     )
     sublicensing_required: Optional[bool] = Field(
         None,

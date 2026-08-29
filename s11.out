@@ -1,0 +1,1676 @@
+{
+  "request_id": "8af8f465-38c9-4484-945d-092ceea024fc",
+  "buyer_account": {
+    "id": null,
+    "name": null,
+    "profile_mode": "cold_start",
+    "history_used": false
+  },
+  "bundle": null,
+  "slate": [],
+  "metadata": {
+    "titles_after_rights_filter": 0,
+    "titles_after_semantic_search": 0,
+    "latency_ms": 0,
+    "latency_breakdown": {
+      "stage1_ms": 9,
+      "stage2_ms": 0,
+      "stage3_ms": 0,
+      "stage4_ms": 0,
+      "stage5_ms": 0
+    },
+    "rights_bitmap_version": "20260816124209",
+    "scoring_weights_version": "v1.0",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "rights_exclusions": [
+      {
+        "title_id": 95,
+        "title": "RRR",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 96,
+        "title": "KGF: Chapter 2",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 97,
+        "title": "Pushpa 2: The Rule",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 98,
+        "title": "Adipurush",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 198,
+        "title": "Mock Title 1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 362,
+        "title": "Hollywood_30",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 363,
+        "title": "Hollywood_31",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 364,
+        "title": "Hollywood_32",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 365,
+        "title": "Hollywood_33",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 366,
+        "title": "Hollywood_34",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 367,
+        "title": "Hollywood_35",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 99,
+        "title": "Salaar: Part 1 - Ceasefire",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 100,
+        "title": "Devara: Part 1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 101,
+        "title": "Dhurandhar 2",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 102,
+        "title": "Singham Again",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 210,
+        "title": "Mock Title 1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 368,
+        "title": "Hollywood_36",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 369,
+        "title": "Hollywood_37",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 370,
+        "title": "Hollywood_38",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 371,
+        "title": "Hollywood_39",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 372,
+        "title": "Hollywood_40",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 373,
+        "title": "Hollywood_41",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 103,
+        "title": "Dhurandhar",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 104,
+        "title": "Kantara: Chapter 1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 105,
+        "title": "Leo",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 106,
+        "title": "Coolie",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 107,
+        "title": "Jawan",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 108,
+        "title": "Thug Life",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 109,
+        "title": "The Greatest of All Time (GOAT)",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 110,
+        "title": "Game Changer",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 111,
+        "title": "Pathaan",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 112,
+        "title": "2.0",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 113,
+        "title": "AA22xA6 (Working Title)",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 125,
+        "title": "Dark City 41",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 126,
+        "title": "Dark Mission 13",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 114,
+        "title": "Munjya",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 127,
+        "title": "Silent Shadow 75",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 128,
+        "title": "Hidden Destiny 96",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 129,
+        "title": "Secret Destiny 28",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 130,
+        "title": "Final Shadow 80",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 131,
+        "title": "Red Weapon 97",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 374,
+        "title": "Hollywood_42",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 375,
+        "title": "Hollywood_43",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 115,
+        "title": "Stree 2",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 376,
+        "title": "Hollywood_44",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 377,
+        "title": "Hollywood_45",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 378,
+        "title": "Hollywood_46",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 379,
+        "title": "Hollywood_47",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 380,
+        "title": "Hollywood_48",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 94,
+        "title": "Kalki 2898 AD",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 132,
+        "title": "Lethal Weapon 89",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 133,
+        "title": "Lost Weapon 8",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 134,
+        "title": "Silent Protocol 85",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 135,
+        "title": "Red Destiny 46",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 136,
+        "title": "Lost Agent 80",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 137,
+        "title": "Dark Shadow 45",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 138,
+        "title": "Lethal Agent 94",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 139,
+        "title": "Silent Protocol 39",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 140,
+        "title": "Lethal City 3",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 141,
+        "title": "Red Shadow 60",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 142,
+        "title": "Secret Protocol 84",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 143,
+        "title": "Silent Shadow 82",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 144,
+        "title": "Hidden Destiny 21",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 145,
+        "title": "Secret Agent 50",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 146,
+        "title": "Dark Mission 35",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 147,
+        "title": "Red City 72",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 148,
+        "title": "Hidden City 15",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 149,
+        "title": "Final Force 79",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 381,
+        "title": "Hollywood_49",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 506,
+        "title": "Obsession",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 507,
+        "title": "The Odyssey",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 508,
+        "title": "Disclosure Day",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 509,
+        "title": "The End of Oak Street",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 510,
+        "title": "Supergirl",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 511,
+        "title": "Toy Story 5",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 382,
+        "title": "Spider-Man: Brand New Day",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 383,
+        "title": "The Invite",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 384,
+        "title": "Minions & Monsters",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 385,
+        "title": "The Last House",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 386,
+        "title": "Obsession",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 387,
+        "title": "The Odyssey",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 388,
+        "title": "Disclosure Day",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 389,
+        "title": "The End of Oak Street",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 390,
+        "title": "Supergirl",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 391,
+        "title": "Toy Story 5",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 392,
+        "title": "Jackass: Best and Last",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 393,
+        "title": "Spider-Man: No Way Home",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 394,
+        "title": "Project Hail Mary",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 395,
+        "title": "Evil Dead Burn",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 396,
+        "title": "Backrooms",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 397,
+        "title": "Masters of the Universe",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 398,
+        "title": "The Devil Wears Prada 2",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 399,
+        "title": "The Mandalorian and Grogu",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 400,
+        "title": "Spider-Man: Homecoming",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 401,
+        "title": "Soulm8te",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 402,
+        "title": "Camp Rock 3",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 403,
+        "title": "Spider-Man: Far From Home",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 404,
+        "title": "Avengers: Endgame",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 405,
+        "title": "Avatar Aang: The Last Airbender",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 406,
+        "title": "Avengers: Infinity War",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 407,
+        "title": "Michael",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 408,
+        "title": "Iron Man",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 409,
+        "title": "The Death of Robin Hood",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 410,
+        "title": "Young Washington",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 202,
+        "title": "Mock Title 1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 512,
+        "title": "Jackass: Best and Last",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 513,
+        "title": "Spider-Man: No Way Home",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 514,
+        "title": "Project Hail Mary",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 515,
+        "title": "Evil Dead Burn",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 411,
+        "title": "Don't Say Good Luck",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 412,
+        "title": "The Fantastic 4: First Steps",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 413,
+        "title": "The Sheep Detectives",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 414,
+        "title": "Spider-Man",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 415,
+        "title": "The Drama",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 416,
+        "title": "Scary Movie",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 417,
+        "title": "X-Men",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 418,
+        "title": "Captain America: The First Avenger",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 419,
+        "title": "The Avengers",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 420,
+        "title": "Spider-Man 2",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 421,
+        "title": "Mortal Kombat II",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 422,
+        "title": "Iron Man 2",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 423,
+        "title": "Thunderbolts*",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 424,
+        "title": "Deadpool & Wolverine",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 425,
+        "title": "Guardians of the Galaxy",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 426,
+        "title": "The Punisher: One Last Kill",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 427,
+        "title": "Avengers: Age of Ultron",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 428,
+        "title": "The Super Mario Galaxy Movie",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 429,
+        "title": "Tuner",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 430,
+        "title": "Spider-Man: Across the Spider-Verse",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 431,
+        "title": "Thor",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 516,
+        "title": "Backrooms",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 517,
+        "title": "Masters of the Universe",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 518,
+        "title": "The Devil Wears Prada 2",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 150,
+        "title": "Silent City 15",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 151,
+        "title": "Red Shadow 19",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 152,
+        "title": "Secret Protocol 95",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 153,
+        "title": "Secret Shadow 30",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 154,
+        "title": "Lost Destiny 21",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 155,
+        "title": "Secret Weapon 87",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 156,
+        "title": "Dark Protocol 98",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 157,
+        "title": "Lost Mission 9",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 158,
+        "title": "Dark Shadow 64",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 159,
+        "title": "Lethal Weapon 42",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 160,
+        "title": "Lethal Destiny 89",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 161,
+        "title": "Silent Shadow 52",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 162,
+        "title": "Silent Destiny 62",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 163,
+        "title": "Final City 20",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 164,
+        "title": "Silent Agent 94",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 165,
+        "title": "Lethal Weapon 7",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 166,
+        "title": "Secret Shadow 37",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 167,
+        "title": "Hidden Weapon 41",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 168,
+        "title": "Silent Agent 81",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 169,
+        "title": "Silent Protocol 88",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 170,
+        "title": "Hidden Weapon 32",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 171,
+        "title": "Final City 92",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 172,
+        "title": "Final Agent 48",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 173,
+        "title": "Final Mission 96",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 174,
+        "title": "Lost Weapon 51",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 175,
+        "title": "Lethal Mission 90",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 176,
+        "title": "Dark Protocol 86",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 177,
+        "title": "Final Agent 23",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 178,
+        "title": "Lethal Destiny 23",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 179,
+        "title": "Red Protocol 15",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 116,
+        "title": "Gadar 2",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 117,
+        "title": "Animal",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 180,
+        "title": "Secret Protocol 32",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 181,
+        "title": "Lost Mission 24",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 182,
+        "title": "Secret City 61",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 183,
+        "title": "Hidden Mission 93",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 184,
+        "title": "Red Destiny 22",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 185,
+        "title": "Lethal Destiny 25",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 186,
+        "title": "Secret Weapon 36",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 187,
+        "title": "Final Weapon 76",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 188,
+        "title": "Silent Protocol 86",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 189,
+        "title": "Red Weapon 16",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 190,
+        "title": "Final Mission 36",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 191,
+        "title": "Lost City 33",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 192,
+        "title": "Secret Weapon 4",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 193,
+        "title": "Red Destiny 56",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 194,
+        "title": "Lethal Agent 91",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 502,
+        "title": "Spider-Man: Brand New Day",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 503,
+        "title": "The Invite",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 504,
+        "title": "Minions & Monsters",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 505,
+        "title": "The Last House",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 118,
+        "title": "Fighter",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 119,
+        "title": "Baahubali 2: The Conclusion",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 120,
+        "title": "War",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 121,
+        "title": "Tiger 3",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 122,
+        "title": "Sam Bahadur",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 123,
+        "title": "Vikram Vedha (Hindi remake)",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 206,
+        "title": "Mock Title 1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 332,
+        "title": "Hollywood_0",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 333,
+        "title": "Hollywood_1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 334,
+        "title": "Hollywood_2",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 335,
+        "title": "Hollywood_3",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 336,
+        "title": "Hollywood_4",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 337,
+        "title": "Hollywood_5",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 338,
+        "title": "Hollywood_6",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 339,
+        "title": "Hollywood_7",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 340,
+        "title": "Hollywood_8",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 341,
+        "title": "Hollywood_9",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 342,
+        "title": "Hollywood_10",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 343,
+        "title": "Hollywood_11",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 344,
+        "title": "Hollywood_12",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 345,
+        "title": "Hollywood_13",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 346,
+        "title": "Hollywood_14",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 347,
+        "title": "Hollywood_15",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 348,
+        "title": "Hollywood_16",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 349,
+        "title": "Hollywood_17",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 350,
+        "title": "Hollywood_18",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 351,
+        "title": "Hollywood_19",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 352,
+        "title": "Hollywood_20",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 353,
+        "title": "Hollywood_21",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 354,
+        "title": "Hollywood_22",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 355,
+        "title": "Hollywood_23",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 356,
+        "title": "Hollywood_24",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 357,
+        "title": "Hollywood_25",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 358,
+        "title": "Hollywood_26",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 359,
+        "title": "Hollywood_27",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 360,
+        "title": "Hollywood_28",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 361,
+        "title": "Hollywood_29",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 519,
+        "title": "The Mandalorian and Grogu",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 520,
+        "title": "Spider-Man: Homecoming",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 521,
+        "title": "Soulm8te",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 522,
+        "title": "Camp Rock 3",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 523,
+        "title": "Spider-Man: Far From Home",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 524,
+        "title": "Avengers: Endgame",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 525,
+        "title": "Avatar Aang: The Last Airbender",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 526,
+        "title": "Avengers: Infinity War",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 527,
+        "title": "Michael",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 528,
+        "title": "Iron Man",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 529,
+        "title": "The Death of Robin Hood",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 530,
+        "title": "Young Washington",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 531,
+        "title": "Don't Say Good Luck",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 532,
+        "title": "The Fantastic 4: First Steps",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 533,
+        "title": "The Sheep Detectives",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 534,
+        "title": "Spider-Man",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 535,
+        "title": "The Drama",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 536,
+        "title": "Scary Movie",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 537,
+        "title": "X-Men",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 538,
+        "title": "Captain America: The First Avenger",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 539,
+        "title": "The Avengers",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 540,
+        "title": "Spider-Man 2",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 541,
+        "title": "Mortal Kombat II",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 542,
+        "title": "Iron Man 2",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 543,
+        "title": "Thunderbolts*",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 544,
+        "title": "Deadpool & Wolverine",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 545,
+        "title": "Guardians of the Galaxy",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 546,
+        "title": "The Punisher: One Last Kill",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 547,
+        "title": "Avengers: Age of Ultron",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 548,
+        "title": "The Super Mario Galaxy Movie",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 549,
+        "title": "Tuner",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 550,
+        "title": "Spider-Man: Across the Spider-Verse",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 551,
+        "title": "Thor",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 1216,
+        "title": "Mock Title 1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 1353,
+        "title": "Mock Title 1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 1410,
+        "title": "Mock Title 1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 1030,
+        "title": "Mock Title 1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 561,
+        "title": "Mock Title 1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 1296,
+        "title": "Mock Title 1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      },
+      {
+        "title_id": 787,
+        "title": "Mock Title 1",
+        "state": "WRONG_TERRITORY",
+        "reason": "Territory 'UK' not found in our territory catalog"
+      }
+    ],
+    "unresolved_requirements": [],
+    "optional_fields_missing": [],
+    "semantic_fallback": false,
+    "extraction_mode": "rule_based_fallback",
+    "extraction_model": null,
+    "raw_llm_output": null,
+    "extracted_brief_json": {
+      "buyer_name": null,
+      "requested_by": null,
+      "territory": "UK",
+      "platform": "AVOD",
+      "channel_name": null,
+      "rights_start": null,
+      "rights_end": null,
+      "exclusivity": null,
+      "sublicensing_required": null,
+      "language": null,
+      "subtitles_required": null,
+      "dubbing_required": null,
+      "genres": [],
+      "content_preferences": "AVOD content for UK, looking for solid filler titles.",
+      "positive_preferences": [
+        "Solid Filler"
+      ],
+      "requested_talent": [
+        "Solid Filler"
+      ],
+      "talent_match_type": "ALL",
+      "negative_preferences": [],
+      "budget_max": null,
+      "budget_currency": "USD",
+      "budget_type": "unknown",
+      "title_requirements": null,
+      "release_year_min": null,
+      "release_year_max": null,
+      "episode_from": null,
+      "episode_to": null,
+      "max_titles": 10,
+      "audience_description": "solid filler titles",
+      "similarity_titles": [],
+      "semantic_intent": null,
+      "unresolved_notes": [],
+      "urgency": null,
+      "rights_expiry_interest": false,
+      "future_availability_ok": false,
+      "bundle_intent": false,
+      "bundle_size_preference": null,
+      "include_buyer_history": false,
+      "provenance": {
+        "territory": "explicit",
+        "platform": "explicit",
+        "genres": "unknown",
+        "budget_max": "unknown",
+        "language": "unknown",
+        "include_buyer_history": "explicit",
+        "rights_start": "unknown",
+        "rights_end": "unknown",
+        "content_preferences": "inferred",
+        "negative_preferences": "unknown",
+        "audience_description": "explicit",
+        "exclusivity": "unknown",
+        "buyer_name": "unknown",
+        "budget_type": "unknown",
+        "release_year_min": "unknown",
+        "release_year_max": "unknown",
+        "positive_preferences": "explicit",
+        "similarity_titles": "unknown",
+        "urgency": "unknown",
+        "semantic_intent": "unknown",
+        "bundle_intent": "unknown",
+        "rights_expiry_interest": "unknown"
+      }
+    },
+    "talent_match_type": "ALL",
+    "talent_matching_candidates": null,
+    "talent_nonmatching_candidates": null,
+    "llm_attempted": true,
+    "escalation_reason": null,
+    "llm_fallback_reason": "ollama_unavailable: RuntimeError: Ollama API call failed: HTTPConnectionPool(host='127.0.0.1', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x00000162DA3DA690>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))"
+  },
+  "warnings": [],
+  "slate_empty_reason": "No titles passed rights clearance for territory=UK, platform=RightsType.AVOD. Catalog evaluated: 261. Exclusions: 261.",
+  "slate_fallback_warning": null
+}
