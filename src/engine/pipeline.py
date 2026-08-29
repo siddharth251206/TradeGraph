@@ -275,6 +275,56 @@ class RecommendationPipeline:
                 surviving_ids.append(tid)
             eligible_ids = surviving_ids
 
+        # Apply release year hard-gates
+        if getattr(brief, "release_year_min", None) is not None or getattr(brief, "release_year_max", None) is not None:
+            surviving_ids = []
+            for tid in eligible_ids:
+                p = profiles.get(tid)
+                if p:
+                    y = p.release_year
+                    if y is not None:
+                        if brief.release_year_min is not None and y < brief.release_year_min:
+                            continue
+                        if brief.release_year_max is not None and y > brief.release_year_max:
+                            continue
+                surviving_ids.append(tid)
+            eligible_ids = surviving_ids
+
+        # Apply subtitles/dubbing hard-gates
+        if getattr(brief, "subtitles_required", None):
+            req_subs = {s.lower().strip() for s in brief.subtitles_required}
+            surviving_ids = []
+            for tid in eligible_ids:
+                p = profiles.get(tid)
+                if p:
+                    avail = getattr(p, "subtitle_languages", [])
+                    if isinstance(avail, list):
+                        avail_subs = {s.lower().strip() for s in avail if isinstance(s, str)}
+                    else:
+                        avail_subs = set()
+
+                    if not req_subs.issubset(avail_subs):
+                        continue
+                surviving_ids.append(tid)
+            eligible_ids = surviving_ids
+
+        if getattr(brief, "dubbing_required", None):
+            req_dubs = {d.lower().strip() for d in brief.dubbing_required}
+            surviving_ids = []
+            for tid in eligible_ids:
+                p = profiles.get(tid)
+                if p:
+                    avail = getattr(p, "dubbing_languages", [])
+                    if isinstance(avail, list):
+                        avail_dubs = {d.lower().strip() for d in avail if isinstance(d, str)}
+                    else:
+                        avail_dubs = set()
+
+                    if not req_dubs.issubset(avail_dubs):
+                        continue
+                surviving_ids.append(tid)
+            eligible_ids = surviving_ids
+
         # If everything was excluded, return early
         if not eligible_ids:
             logger.warning("No eligible titles after negative preferences filter")

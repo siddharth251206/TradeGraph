@@ -42,6 +42,7 @@ logger = structlog.get_logger()
 
 class ResolutionState(str, Enum):
     AVAILABLE = "AVAILABLE"        # Can be licensed per brief requirements
+    ALREADY_OWNED = "ALREADY_OWNED"    # Already owned/booked by the current buyer
     SOLD = "SOLD"                  # Already licensed to another party
     HELD = "HELD"                  # On hold — conservative exclusion
     EXPIRED = "EXPIRED"            # Rights window has passed
@@ -186,6 +187,7 @@ def _resolve_rights_inner(
     eval_date: Optional[date] = None,
     future_availability_ok: bool = False,
     expiry_soon_days: int = 0,
+    buyer_name_requested: Optional[str] = None,
 ) -> RightsEvaluation:
     """
     Deterministically resolve rights for a title against brief requirements.
@@ -316,11 +318,42 @@ def _resolve_rights_inner(
 
     # Rule 6: HELD
     if best.status in ("held", "on_hold", "blocked", "reserved", "booked"):
+        is_owned_by_current = False
+        desc_deal = None
+        if buyer_name_requested:
+            bn = buyer_name_requested.replace(" ", "").upper()
+            if hasattr(best, 'reserved_for_deal_id') and best.reserved_for_deal_id and bn in best.reserved_for_deal_id:
+                is_owned_by_current = True
+                desc_deal = best.reserved_for_deal_id
+            elif hasattr(best, 'booked_for_deal_id') and best.booked_for_deal_id and bn in best.booked_for_deal_id:
+                is_owned_by_current = True
+                desc_deal = best.booked_for_deal_id
+            elif hasattr(best, 'buyer_licensee') and best.buyer_licensee and buyer_name_requested.lower() in best.buyer_licensee.lower():
+                is_owned_by_current = True
+                desc_deal = best.buyer_licensee
+
+        if is_owned_by_current:
+            return RightsEvaluation(
+                title_id=title_id,
+                title_name=title_name,
+                resolution_state=ResolutionState.ALREADY_OWNED,
+                resolution_reason=f"Rights are already {best.status.upper()} for YOU (Deal: {desc_deal})",
+                crm_contract_no=best.crm_contract_no,
+                price=getattr(best, 'price', None),
+                currency=getattr(best, 'currency', None),
+                rights_record_id=best.id,
+                rights_availability_id=getattr(best, 'avail_id', None),
+                exclusivity=getattr(best, 'exclusivity', None),
+                rights_display_status="ALREADY_OWNED",
+                rights_display_detail=f"Reserved for {buyer_name_requested}",
+                rights_data_version=rights_data_version,
+            )
+
         return RightsEvaluation(
             title_id=title_id,
             title_name=title_name,
             resolution_state=ResolutionState.HELD,
-            resolution_reason=f"Rights are ON HOLD per contract {best.crm_contract_no}",
+            resolution_reason=f"Rights are {best.status.upper()} per contract {best.crm_contract_no}",
             crm_contract_no=best.crm_contract_no,
             price=getattr(best, 'price', None),
             currency=getattr(best, 'currency', None),
@@ -511,6 +544,7 @@ def resolve_rights(
     eval_date: Optional[date] = None,
     future_availability_ok: bool = False,
     expiry_soon_days: int = 0,
+    buyer_name_requested: Optional[str] = None,
 ) -> RightsEvaluation:
     ev = _resolve_rights_inner(
         title_id=title_id,
@@ -527,6 +561,7 @@ def resolve_rights(
         eval_date=eval_date,
         future_availability_ok=future_availability_ok,
         expiry_soon_days=expiry_soon_days,
+        buyer_name_requested=buyer_name_requested,
     )
     
     # Try to find the best record matching the returned contract number if possible, or just look through records
@@ -615,9 +650,10 @@ class RightsIntelligenceService:
 
         # Load all titles metadata (for names)
         from src.db.models import Title
-        titles_by_id: dict[int, Title] = {
-            t.id: t
-            for t in self._db.query(Title).filter(Title.id.in_(all_title_ids)).all()
+        # Optimize extraction: only fetch required fields, not the heavy embedding_json
+        titles_by_id: dict[int, dict] = {
+            row.id: {"crm_title_name": row.crm_title_name, "title": row.title}
+            for row in self._db.query(Title.id, Title.crm_title_name, Title.title).filter(Title.id.in_(all_title_ids)).all()
         }
 
         if not territory:
@@ -625,7 +661,7 @@ class RightsIntelligenceService:
             evaluations = [
                 RightsEvaluation(
                     title_id=tid,
-                    title_name=titles_by_id[tid].crm_title_name if tid in titles_by_id else "",
+                    title_name=titles_by_id[tid]["crm_title_name"] if tid in titles_by_id and titles_by_id[tid]["crm_title_name"] else "",
                     resolution_state=ResolutionState.UNVERIFIED_DISCOVERY,
                     resolution_reason="UNVERIFIED: Discovery mode (no territory provided).",
                     rights_data_version=self._version,
@@ -646,7 +682,7 @@ class RightsIntelligenceService:
             evaluations = [
                 RightsEvaluation(
                     title_id=tid,
-                    title_name=titles_by_id[tid].crm_title_name if tid in titles_by_id else "",
+                    title_name=titles_by_id[tid]["crm_title_name"] if tid in titles_by_id and titles_by_id[tid]["crm_title_name"] else "",
                     resolution_state=ResolutionState.WRONG_TERRITORY,
                     resolution_reason=f"Territory '{territory}' not found in our territory catalog",
                     rights_data_version=self._version,
@@ -669,7 +705,7 @@ class RightsIntelligenceService:
                 evaluations = [
                     RightsEvaluation(
                         title_id=tid,
-                        title_name=titles_by_id[tid].crm_title_name if tid in titles_by_id else "",
+                        title_name=titles_by_id[tid]["crm_title_name"] if tid in titles_by_id and titles_by_id[tid]["crm_title_name"] else "",
                         resolution_state=ResolutionState.WRONG_PLATFORM,
                         resolution_reason=f"Rights type '{platform_code}' not found in our catalog",
                         rights_data_version=self._version,
@@ -728,6 +764,8 @@ class RightsIntelligenceService:
                 self.holdback_days = getattr(unit, 'holdback_days', None)
                 self.language = getattr(unit, 'language', None)
                 self.avail_id = avail.id if avail else None  # RightsAvailability PK
+                self.reserved_for_deal_id = getattr(avail, 'reserved_for_deal_id', None) if avail else None
+                self.booked_for_deal_id = getattr(avail, 'booked_for_deal_id', None) if avail else None
 
         records_by_title: dict[int, list] = {}
         for unit, avail in all_records:
@@ -736,8 +774,8 @@ class RightsIntelligenceService:
         # Evaluate each title
         evaluations: list[RightsEvaluation] = []
         for title_id in all_title_ids:
-            title_obj = titles_by_id.get(title_id)
-            title_name = title_obj.title if title_obj else f"Title#{title_id}"
+            title_dict = titles_by_id.get(title_id)
+            title_name = title_dict["title"] if title_dict and title_dict.get("title") else f"Title#{title_id}"
             title_records = records_by_title.get(title_id, [])
 
             evaluation = resolve_rights(
@@ -754,6 +792,7 @@ class RightsIntelligenceService:
                 rights_data_version=self._version,
                 future_availability_ok=getattr(brief, 'future_availability_ok', False),
                 expiry_soon_days=self._expiry_soon_days,
+                buyer_name_requested=getattr(brief, 'buyer_name', None),
             )
             evaluations.append(evaluation)
 
