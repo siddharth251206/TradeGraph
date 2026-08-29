@@ -73,7 +73,8 @@ def build_slate(
     eligible = [c for c in candidates if c.final_score > 0]
     for c in candidates:
         if c.final_score <= 0:
-            rejected.append({"title_id": c.title_id, "title_name": c.title_name, "reason": "zero_score", "final_score": c.final_score})
+            reason_str = c.explanations[0] if getattr(c, "explanations", None) else "Did not meet minimum relevance score threshold"
+            rejected.append({"title_id": c.title_id, "title_name": c.title_name, "reason": reason_str, "final_score": c.final_score})
 
     # Hard Gate: Explicit Talent
     has_talent_req = bool(getattr(brief, "requested_talent", []))
@@ -83,7 +84,9 @@ def build_slate(
         slate.talent_nonmatching_candidates = len(eligible) - len(talent_eligible)
         for c in eligible:
             if not getattr(c, "talent_eligible", True):
-                rejected.append({"title_id": c.title_id, "title_name": c.title_name, "reason": "talent_gate_failed", "final_score": c.final_score})
+                unmatched = getattr(c, "unmatched_talent", [])
+                reason_str = f"Missing requested talent: {', '.join(unmatched)}" if unmatched else "Did not match requested talent constraints"
+                rejected.append({"title_id": c.title_id, "title_name": c.title_name, "reason": reason_str, "final_score": c.final_score})
         eligible = talent_eligible
 
     # Global Deduplication by title_id
@@ -94,7 +97,7 @@ def build_slate(
             seen.add(c.title_id)
             unique_eligible.append(c)
         else:
-            rejected.append({"title_id": c.title_id, "title_name": c.title_name, "reason": "duplicate_title_id", "final_score": c.final_score})
+            rejected.append({"title_id": c.title_id, "title_name": c.title_name, "reason": "Duplicate title ID removed", "final_score": c.final_score})
     eligible = unique_eligible
 
     # Near-duplicate filtering (if embeddings provided)
@@ -116,7 +119,7 @@ def build_slate(
                             sim = np.dot(v1, v2) / (v1_norm * v2_norm)
                             if sim > max_similarity:
                                 is_duplicate = True
-                                rejected.append({"title_id": candidate.title_id, "title_name": candidate.title_name, "reason": "near_duplicate_embedding", "final_score": candidate.final_score, "similar_to": sel_cand.title_id})
+                                rejected.append({"title_id": candidate.title_id, "title_name": candidate.title_name, "reason": f"Content duplicate (Too similar to {sel_cand.title_name})", "final_score": candidate.final_score})
                                 break
             if not is_duplicate:
                 filtered.append(candidate)

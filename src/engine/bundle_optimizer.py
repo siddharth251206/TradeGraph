@@ -155,7 +155,7 @@ def select_bundle_strategic(
                 "bundle_value": candidate.bundle_value,
                 "price": candidate.price,
                 "currency": candidate.currency,
-                "reason": "max_titles_reached"
+                "reason": f"Max titles limit ({max_titles}) reached by higher-ranked items"
             })
             continue
 
@@ -169,7 +169,7 @@ def select_bundle_strategic(
                     "bundle_value": candidate.bundle_value,
                     "price": candidate.price,
                     "currency": candidate.currency,
-                    "reason": "currency_mismatch"
+                    "reason": f"Currency mismatch (engine expects {brief.budget_currency})"
                 })
                 continue  # Cannot safely add — currency mismatch
             if total_price + float(candidate.price) > budget_cap:
@@ -180,7 +180,7 @@ def select_bundle_strategic(
                     "bundle_value": candidate.bundle_value,
                     "price": candidate.price,
                     "currency": candidate.currency,
-                    "reason": "aggregate HARD_CAP exceeded"
+                    "reason": f"Adding this would exceed the budget cap of {budget_cap} {brief.budget_currency}"
                 })
                 continue  # Would violate hard cap
 
@@ -195,7 +195,7 @@ def select_bundle_strategic(
                 "bundle_value": candidate.bundle_value,
                 "price": candidate.price,
                 "currency": candidate.currency,
-                "reason": "genre_limit_exceeded"
+                "reason": f"Maximum allowed allocation for genre {primary_genre} was reached"
             })
             continue  # Over genre limit
 
@@ -293,7 +293,7 @@ def build_bundle_with_value_function(
                     "final_score": candidate.final_score,
                     "price": candidate.price,
                     "currency": candidate.currency,
-                    "reason": "lower ranking"
+                    "reason": f"Excluded because max titles ({max_titles}) was reached by higher-scoring titles"
                 })
                 continue
 
@@ -306,7 +306,7 @@ def build_bundle_with_value_function(
                         "final_score": candidate.final_score,
                         "price": candidate.price,
                         "currency": candidate.currency,
-                        "reason": "currency_mismatch"
+                        "reason": f"Currency mismatch (engine expects {brief.budget_currency})"
                     })
                     continue  # Currency mismatch fail-closed
                 if total_price + float(candidate.price) > budget_cap:
@@ -316,7 +316,7 @@ def build_bundle_with_value_function(
                         "final_score": candidate.final_score,
                         "price": candidate.price,
                         "currency": candidate.currency,
-                        "reason": "aggregate HARD_CAP exceeded"
+                        "reason": f"Adding this would exceed the budget cap of {budget_cap} {brief.budget_currency}"
                     })
                     continue  # Would violate hard cap
 

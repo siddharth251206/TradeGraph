@@ -55,7 +55,7 @@ export default function WhyNotSection({ rejections, exclusions, totals }: { reje
                  <li key={i} className="text-sm">
                    <div className="font-semibold text-gray-800">{rej.title_name || `Title ID ${rej.title_id}`}</div>
                    <div className="text-orange-700 bg-orange-50 p-1.5 rounded inline-block mt-1">[X] {rej.reason || 'Not disclosed by engine'}</div>
-                   {rej.final_score && <div className="text-xs text-gray-500 mt-1">Score reached: {rej.final_score.toFixed(3)}</div>}
+                   {rej.final_score !== undefined && rej.final_score !== null && rej.final_score !== 0 && <div className="text-xs text-gray-500 mt-1">Score reached: {rej.final_score.toFixed(3)}</div>}
                  </li>
                ))}
              </ul>
