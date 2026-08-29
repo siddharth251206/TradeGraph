@@ -597,15 +597,15 @@ class TestRightsProxyBoundary:
         # Setup mock db.query().filter().first() / all()
         def mock_query_side_effect(model, *args):
             query_mock = MagicMock()
-            if model.__name__ == "Title":
+            if getattr(model, 'class_', model).__name__ == "Title":
                 query_mock.filter.return_value.all.return_value = [mock_title]
-            elif model.__name__ == "Territory":
+            elif getattr(model, 'class_', model).__name__ == "Territory":
                 query_mock.filter.return_value.first.return_value = mock_terr
-            elif model.__name__ == "RightsTypeLookup":
+            elif getattr(model, 'class_', model).__name__ == "RightsTypeLookup":
                 mock_rt = MagicMock()
                 mock_rt.id = 1
                 query_mock.filter.return_value.first.return_value = mock_rt
-            elif model.__name__ == "RightsUnit":
+            elif getattr(model, 'class_', model).__name__ == "RightsUnit":
                 # Create two distinct eligible RightsUnits to ensure the resolver 
                 # picks one deterministically and preserves its exact fields.
                 
@@ -695,15 +695,15 @@ class TestRightsProxyBoundary:
         
         def mock_query_side_effect(model, *args):
             query_mock = MagicMock()
-            if model.__name__ == "Title":
+            if getattr(model, 'class_', model).__name__ == "Title":
                 query_mock.filter.return_value.all.return_value = [mock_title]
-            elif model.__name__ == "Territory":
+            elif getattr(model, 'class_', model).__name__ == "Territory":
                 query_mock.filter.return_value.first.return_value = mock_terr
-            elif model.__name__ == "RightsTypeLookup":
+            elif getattr(model, 'class_', model).__name__ == "RightsTypeLookup":
                 mock_rt = MagicMock()
                 mock_rt.id = 1
                 query_mock.filter.return_value.first.return_value = mock_rt
-            elif model.__name__ == "RightsUnit":
+            elif getattr(model, 'class_', model).__name__ == "RightsUnit":
                 unit_none = MagicMock()
                 unit_none.id = 1
                 unit_none.title_id = 100
@@ -754,15 +754,15 @@ class TestRightsProxyBoundary:
         
         def mock_query_side_effect(model, *args):
             query_mock = MagicMock()
-            if model.__name__ == "Title":
+            if getattr(model, 'class_', model).__name__ == "Title":
                 query_mock.filter.return_value.all.return_value = [mock_title]
-            elif model.__name__ == "Territory":
+            elif getattr(model, 'class_', model).__name__ == "Territory":
                 query_mock.filter.return_value.first.return_value = mock_terr
-            elif model.__name__ == "RightsTypeLookup":
+            elif getattr(model, 'class_', model).__name__ == "RightsTypeLookup":
                 mock_rt = MagicMock()
                 mock_rt.id = 1
                 query_mock.filter.return_value.first.return_value = mock_rt
-            elif model.__name__ == "RightsUnit":
+            elif getattr(model, 'class_', model).__name__ == "RightsUnit":
                 # Create two distinct eligible RightsUnits with same window/status
                 
                 # Unit A: Mock
@@ -845,15 +845,15 @@ class TestRightsProxyBoundary:
 
         def mock_query_side_effect(model, *args):
             query_mock = MagicMock()
-            if model.__name__ == "Title":
+            if getattr(model, 'class_', model).__name__ == "Title":
                 query_mock.filter.return_value.all.return_value = [mock_title]
-            elif model.__name__ == "Territory":
+            elif getattr(model, 'class_', model).__name__ == "Territory":
                 query_mock.filter.return_value.first.return_value = mock_terr
-            elif model.__name__ == "RightsTypeLookup":
+            elif getattr(model, 'class_', model).__name__ == "RightsTypeLookup":
                 mock_rt = MagicMock()
                 mock_rt.id = 1
                 query_mock.filter.return_value.first.return_value = mock_rt
-            elif model.__name__ == "RightsUnit":
+            elif getattr(model, 'class_', model).__name__ == "RightsUnit":
                 # Unit A: wider window → selected. holdback=30.
                 unit_a = MagicMock()
                 unit_a.id = 1
@@ -926,15 +926,15 @@ class TestRightsProxyBoundary:
 
         def mock_query_side_effect(model, *args):
             query_mock = MagicMock()
-            if model.__name__ == "Title":
+            if getattr(model, 'class_', model).__name__ == "Title":
                 query_mock.filter.return_value.all.return_value = [mock_title]
-            elif model.__name__ == "Territory":
+            elif getattr(model, 'class_', model).__name__ == "Territory":
                 query_mock.filter.return_value.first.return_value = mock_terr
-            elif model.__name__ == "RightsTypeLookup":
+            elif getattr(model, 'class_', model).__name__ == "RightsTypeLookup":
                 mock_rt = MagicMock()
                 mock_rt.id = 1
                 query_mock.filter.return_value.first.return_value = mock_rt
-            elif model.__name__ == "RightsUnit":
+            elif getattr(model, 'class_', model).__name__ == "RightsUnit":
                 unit = MagicMock()
                 unit.id = 1
                 unit.title_id = 100
@@ -988,15 +988,15 @@ class TestRightsProxyBoundary:
 
         def mock_query_side_effect(model, *args):
             query_mock = MagicMock()
-            if model.__name__ == "Title":
+            if getattr(model, 'class_', model).__name__ == "Title":
                 query_mock.filter.return_value.all.return_value = [mock_title]
-            elif model.__name__ == "Territory":
+            elif getattr(model, 'class_', model).__name__ == "Territory":
                 query_mock.filter.return_value.first.return_value = mock_terr
-            elif model.__name__ == "RightsTypeLookup":
+            elif getattr(model, 'class_', model).__name__ == "RightsTypeLookup":
                 mock_rt = MagicMock()
                 mock_rt.id = 1
                 query_mock.filter.return_value.first.return_value = mock_rt
-            elif model.__name__ == "RightsUnit":
+            elif getattr(model, 'class_', model).__name__ == "RightsUnit":
                 unit = MagicMock()
                 unit.id = 1
                 unit.title_id = 100
@@ -1062,15 +1062,15 @@ class TestConstructorContract:
 
         def mock_query_side_effect(model, *args):
             query_mock = MagicMock()
-            if model.__name__ == "Title":
+            if getattr(model, 'class_', model).__name__ == "Title":
                 query_mock.filter.return_value.all.return_value = [mock_title]
-            elif model.__name__ == "Territory":
+            elif getattr(model, 'class_', model).__name__ == "Territory":
                 query_mock.filter.return_value.first.return_value = mock_terr
-            elif model.__name__ == "RightsTypeLookup":
+            elif getattr(model, 'class_', model).__name__ == "RightsTypeLookup":
                 mock_rt = MagicMock()
                 mock_rt.id = 1
                 query_mock.filter.return_value.first.return_value = mock_rt
-            elif model.__name__ == "RightsUnit":
+            elif getattr(model, 'class_', model).__name__ == "RightsUnit":
                 # Create a unit that expires in exactly 10 days
                 unit = MagicMock()
                 unit.id = 1
@@ -1126,15 +1126,15 @@ class TestConstructorContract:
 
         def mock_query_side_effect(model, *args):
             query_mock = MagicMock()
-            if model.__name__ == "Title":
+            if getattr(model, 'class_', model).__name__ == "Title":
                 query_mock.filter.return_value.all.return_value = [mock_title]
-            elif model.__name__ == "Territory":
+            elif getattr(model, 'class_', model).__name__ == "Territory":
                 query_mock.filter.return_value.first.return_value = mock_terr
-            elif model.__name__ == "RightsTypeLookup":
+            elif getattr(model, 'class_', model).__name__ == "RightsTypeLookup":
                 mock_rt = MagicMock()
                 mock_rt.id = 1
                 query_mock.filter.return_value.first.return_value = mock_rt
-            elif model.__name__ == "RightsUnit":
+            elif getattr(model, 'class_', model).__name__ == "RightsUnit":
                 unit = MagicMock()
                 unit.id = 1
                 unit.title_id = 100

@@ -22,7 +22,7 @@ class MockSession:
     def query(self, *entities):
         mock_query = MagicMock()
         # Handle Territory
-        if entities[0] == Territory:
+        if getattr(entities[0], 'class_', entities[0]) is Territory:
             def filter_terr(*args):
                 mock_q2 = MagicMock()
                 if args[0].right.value == "AE":
@@ -34,7 +34,7 @@ class MockSession:
             return mock_query
         
         # Handle RightsTypeLookup
-        if entities[0] == RightsTypeLookup:
+        if getattr(entities[0], 'class_', entities[0]) is RightsTypeLookup:
             def filter_lookup(*args):
                 code = args[0].right.value
                 mock_q2 = MagicMock()
@@ -44,12 +44,12 @@ class MockSession:
             return mock_query
             
         # Handle Title
-        if entities[0] == Title:
+        if getattr(entities[0], 'class_', entities[0]) is Title:
             mock_query.filter.return_value.all.return_value = list(self.titles.values())
             return mock_query
             
         # Handle RightsUnit, RightsAvailability
-        if entities[0] == RightsUnit:
+        if getattr(entities[0], 'class_', entities[0]) is RightsUnit:
             def all_func():
                 results = []
                 for r in self.records:

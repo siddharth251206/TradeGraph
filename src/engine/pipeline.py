@@ -107,6 +107,7 @@ class PipelineResult:
     content_profiles: dict[int, ContentProfile] = field(default_factory=dict)
     demand_features: dict[int, DemandFeatureRow] = field(default_factory=dict)
     rights_exclusions: list[dict] = field(default_factory=list)
+    stage2_rejections: list[dict] = field(default_factory=list)
 
     # Truthfulness flags for the response layer
     semantic_fallback: bool = False   # True when embedding model was not available
@@ -270,7 +271,13 @@ class RecommendationPipeline:
                 if p and getattr(p, "genres", None):
                     p_genres_lower = {g.lower() for g in p.genres}
                     # If this title has a negative genre, exclude it completely.
-                    if p_genres_lower.intersection(neg_prefs):
+                    overlap = p_genres_lower.intersection(neg_prefs)
+                    if overlap:
+                        result.stage2_rejections.append({
+                            "title_id": tid,
+                            "reason": f"Negative preference match on genre: {', '.join(overlap)}",
+                            "title_name": p.title if p else str(tid)
+                        })
                         continue
                 surviving_ids.append(tid)
             eligible_ids = surviving_ids
@@ -668,7 +675,7 @@ class RecommendationPipeline:
             buyer_account_id=buyer_account_id,
             profile_mode=result.profile_mode,
             titles_after_rights=len(eligible_ids),
-            titles_after_semantic=len(semantic_results),
+            titles_after_semantic=len(candidates),  # All eligible IDs continue, semantic search overlay is non-filtering
             rights_bitmap_version=result.rights_data_version,
             scoring_weights_version=self._scoring.version,
             embedding_model=result.embedding_model,
