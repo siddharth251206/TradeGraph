@@ -37,7 +37,7 @@ export default function WhyNotSection({ rejections, exclusions, totals }: { reje
              <ul className="space-y-3">
                {topExclusions.map((exl, i) => (
                  <li key={i} className="text-sm">
-                   <div className="font-semibold text-gray-800">Title ID: {exl.title_id}</div>
+                   <div className="font-semibold text-gray-800">{exl.title || exl.title_name || `Title ID ${exl.title_id}`}</div>
                    <div className="text-red-700 bg-red-50 p-1.5 rounded inline-block mt-1">[X] {exl.reason}</div>
                  </li>
                ))}
@@ -51,13 +51,13 @@ export default function WhyNotSection({ rejections, exclusions, totals }: { reje
            <h4 className="font-bold text-gray-600 uppercase tracking-wider text-sm mb-3 border-b pb-2">Business/Bundle Constraints</h4>
            {topRejections.length > 0 ? (
              <ul className="space-y-3">
-               {topRejections.map((rej, i) => (
-                 <li key={i} className="text-sm">
-                   <div className="font-semibold text-gray-800">{rej.title_name || `Title ID ${rej.title_id}`}</div>
-                   <div className="text-orange-700 bg-orange-50 p-1.5 rounded inline-block mt-1">[X] {rej.reason || 'Not disclosed by engine'}</div>
-                   {rej.final_score !== undefined && rej.final_score !== null && rej.final_score !== 0 && <div className="text-xs text-gray-500 mt-1">Score reached: {rej.final_score.toFixed(3)}</div>}
-                 </li>
-               ))}
+                {topRejections.map((rej, i) => (
+                  <li key={i} className="text-sm">
+                    <div className="font-semibold text-gray-800">{rej.title || rej.title_name || `Title ID ${rej.title_id}`}</div>
+                    <div className="text-orange-700 bg-orange-50 p-1.5 rounded inline-block mt-1">[X] {rej.reason || 'Not disclosed by engine'}</div>
+                    {rej.final_score !== undefined && rej.final_score !== null && rej.final_score !== 0 && <div className="text-xs text-gray-500 mt-1">Score reached: {rej.final_score.toFixed(3)}</div>}
+                  </li>
+                ))}
              </ul>
            ) : (
              <div className="text-sm text-gray-500 italic">No content or bundle rejections.</div>
