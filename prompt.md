@@ -1,636 +1,823 @@
-/goal
+# FINAL SELLER UI REFINEMENT — SALES INTELLIGENCE WORKSPACE
 
-Perform a COMPLETE BLACK-BOX + WHITE-BOX CONTRACT AUDIT of the recommendation engine starting from StructuredBrief and ending at the seller-visible recommendation output.
+We already have a working Next.js seller-facing UI in `ui/`.
 
-This is NOT a general code review.
+DO NOT rebuild the UI from scratch.
+DO NOT create another frontend.
+DO NOT modify or revive the deprecated HTML UIs.
+DO NOT edit `seller_panel.html`, `verification_panel.html`, or build on `local_ui.py`.
+DO NOT change recommendation-engine business logic, scoring, ranking, rights logic, demand logic, bundle logic, or database data.
 
-The objective is to prove that the recommendation engine actually uses the buyer's StructuredBrief correctly, that every pipeline stage performs its intended job, and that the final recommendations are accurate, explainable, deterministic, rights-safe, budget-safe, and grounded in the real database.
+The existing RecommendationPipeline is the SINGLE SOURCE OF TRUTH.
 
-DO NOT modify production logic during the initial audit.
+Your job is to refine the EXISTING Next.js seller UI so that a real B2B content salesperson can understand, defend, and pitch every recommendation produced by the engine.
 
-First inspect, trace, execute, and report.
+The UI must answer five questions:
 
-Only after the audit is complete may you propose or implement fixes, and only for genuine correctness gaps.
+1. WHY THIS?
+2. HOW DO I PITCH IT?
+3. WHAT DO I NEED TO DISCLOSE?
+4. WHY NOT THE OTHER TITLES?
+5. WHY IS THIS BUNDLE COMMERCIALLY GOOD?
 
-==================================================
-AUTHORITATIVE ARCHITECTURE
-==================================================
+The UI must expose evidence from the actual backend payload. It must NEVER recreate recommendation logic in React/TypeScript.
 
-StructuredBrief
-→ RecommendationPipeline
-→ Rights Intelligence
-→ Content Intelligence
-→ Demand Intelligence + Scoring
-→ Slate / Bundle Optimization
-→ Explainability
-→ API response
-→ Seller UI
+--------------------------------------------------
+PHASE 0 — ORIENTATION / DO NOT TOUCH CODE YET
+--------------------------------------------------
 
-The RecommendationPipeline is the single source of truth.
+First inspect the repository and identify:
 
-The database is the source of factual data.
+- current Next.js app
+- current seller-facing page
+- current components
+- current API client
+- current API response types
+- current RecommendationPipeline
+- current Slate / Candidate / RecommendationMetadata schemas
+- existing seller explainability implementation
+- existing verification/forensic telemetry
+- deprecated HTML UIs
 
-The UI must never recreate recommendation logic.
+Explicitly establish the canonical UI entry point before editing anything.
 
-==================================================
-PHASE 1 — REPOSITORY / ARCHITECTURE DISCOVERY
-==================================================
+The FINAL seller UI is the Next.js application under `ui/`.
 
-Inspect ONLY the files necessary to understand the current production path.
+Legacy UI files are reference/deprecated only.
 
-Start with:
+Do not edit them.
 
-@src/engine/brief.py
-@src/engine/types.py
-@src/engine/pipeline.py
-@src/engine/rights_intelligence.py
-@src/engine/rights_domain.py
-@src/engine/stage3_content_intelligence.py
-@src/engine/stage4_demand_intelligence.py
-@src/engine/demand_features.py
-@src/engine/stage5_recommendation_engine.py
-@src/engine/bundle_optimizer.py
-@src/engine/explainer.py
-@src/api/routes/recommend.py
-@src/api/schemas/recommend.py
+Before implementation, produce a short internal map:
 
-Then inspect DB models only as required:
+Next.js page
+→ API call
+→ RecommendResponse
+→ Slate
+→ candidate/title fields
+→ explainability fields
+→ bundle telemetry
+→ verification/evidence fields
 
-@src/db/models.py
+Only after this is understood should implementation begin.
 
-Do NOT scan unrelated directories.
+--------------------------------------------------
+PHASE 1 — SELLER EXPERIENCE
+--------------------------------------------------
 
-Do NOT inspect deprecated UI files unless necessary to prove they are not on the active path.
+The seller workflow should feel like:
 
-==================================================
-PHASE 2 — STRUCTURED BRIEF FIELD CONTRACT AUDIT
-==================================================
+BUYER REQUEST
+    ↓
+UNDERSTOOD REQUIREMENTS
+    ↓
+RECOMMENDED CONTENT
+    ↓
+WHY THIS
+    ↓
+HOW TO PITCH
+    ↓
+WHAT TO DISCLOSE
+    ↓
+WHY NOT
+    ↓
+BUNDLE ECONOMICS
+    ↓
+EVIDENCE / PROOF
 
-Enumerate EVERY field currently present in StructuredBrief.
+The seller should not need to understand Python, SQL, embeddings, or internal pipeline implementation.
 
-For EACH field, determine:
+Technical evidence should exist behind expandable sections.
 
-1. Where is it defined?
-2. Where is it populated?
-3. Which pipeline stage consumes it?
-4. Which exact function consumes it?
-5. What decision/score/constraint does it influence?
-6. Does it reach the final Candidate/Slate?
-7. Is it visible in the final API response where appropriate?
-8. Is it intentionally metadata-only?
-9. Is it currently unused?
-10. If unused, is that intentional and documented?
+The default view should be clean and commercial.
 
-Create a field-level matrix:
+--------------------------------------------------
+1. BUYER REQUEST SUMMARY
+--------------------------------------------------
 
-FIELD
-→ SOURCE
-→ CONSUMER
-→ STAGE
-→ EFFECT
-→ FINAL OUTPUT
-→ STATUS
-
-STATUS must be one of:
-
-PASS
-INTENTIONALLY UNUSED
-PARTIAL
-BUG
-
-Do not mark something PASS merely because the field is copied through a dataclass.
-
-It must actually influence the intended engine behavior where the architecture says it should.
-
-Pay particular attention to:
-
-buyer_name
-requested_by
-territory
-platform
-exclusivity
-budget_max
-budget_currency
-budget_type
-language/languages
-genres
-content_preferences
-negative_preferences
-positive_preferences
-requested_talent
-talent_match_type
-target_demographic
-release_year_min
-release_year_max if present
-max_titles
-bundle_intent
-bundle_size_preference
-similarity_titles
-semantic_intent
-urgency
-future_availability_ok if present
-include_buyer_history
-previous_request_id
-rights_expiry_interest
-provenance
-any other current StructuredBrief fields
-
-==================================================
-PHASE 3 — STAGE-BY-STAGE EXECUTION TRACE
-==================================================
-
-Construct multiple realistic StructuredBriefs yourself.
-
-Do NOT use only one happy-path brief.
-
-Create briefs designed specifically to isolate individual fields.
-
-At minimum test:
-
-A. Rights isolation
-territory + platform + exclusivity + language
-
-B. Budget isolation
-hard cap + currency
-
-C. Content isolation
-genres + positive preferences + negative preferences
-
-D. Talent isolation
-requested_talent + ANY
-
-E. Semantic isolation
-semantic_intent + similarity_titles
-
-F. Demand isolation
-territory + demand-driven request
-
-G. Timing isolation
-urgency + rights expiry
-
-H. Bundle isolation
-bundle_intent + budget + max_titles
-
-I. Impossible request
-constraints deliberately impossible
-
-J. Mixed realistic commercial request
-multiple simultaneous constraints
-
-For EVERY scenario record the funnel:
-
-active titles
-→ rights evaluated
-→ rights eligible
-→ semantic candidates
-→ scored candidates
-→ final slate
-→ bundle selection if applicable
-
-Then explain every major drop.
-
-==================================================
-PHASE 4 — FIELD MUTATION TESTING
-==================================================
-
-This is critical.
-
-For important StructuredBrief fields, perform controlled mutations.
+At the top of the results page show a concise buyer-request summary.
 
 Example:
 
-Brief A:
-platform = SVOD
+MBC Group
+UAE · SVOD · Exclusive
+Budget: $200K
+Genres: Action · Thriller
+Talent: Salman Khan
+Max titles: 5
 
-Brief B:
-platform = LINEAR
+Also show important constraints when present:
 
-Run both against the same DB.
+- language
+- negative preferences
+- requested talent
+- exclusivity
+- budget type
+- urgency
+- future availability
+- bundle intent
 
-Determine whether the candidate universe changes as expected.
+Do not infer or invent fields.
 
-Repeat for:
+Render exactly what came from the StructuredBrief/API.
 
-territory
-platform
-exclusivity
-language
-budget
-negative_preferences
-genres
-requested_talent
-urgency
-bundle_intent
+If the request came from a transcript, optionally show:
 
-For each mutation answer:
+"AI understood the buyer as..."
 
-DID THE OUTPUT CHANGE?
+This should expose the resulting StructuredBrief so the seller can verify what the system understood.
 
-If yes:
-WHAT changed?
+--------------------------------------------------
+2. RECOMMENDATION CARDS — WHY THIS
+--------------------------------------------------
 
-If no:
-SHOULD it have changed?
+Each recommendation card should answer:
 
-This detects fields that are technically passed through the pipeline but functionally ignored.
+"Why did the engine choose this title?"
 
-==================================================
-PHASE 5 — DATABASE GROUNDING
-==================================================
+Do NOT simply display generic text such as:
 
-For selected recommendations, trace:
+"High demand."
 
-Title
-→ RightsUnit
-→ RightsAvailability
-→ RightsEvaluation
-→ Candidate
-→ Slate
+Instead create a concise evidence-backed explanation.
 
-Verify the actual DB values.
+Example:
 
-For each selected title verify:
+WHY THIS
 
-territory
-rights_type
-platform
-language
-exclusivity
-valid_from
-valid_to
-availability_from
-availability_until
-availability_status
-price
-currency
-contract/source
-data_type
+• Matches the requested Action genre
+• Requested talent: Salman Khan
+• Exclusive AE SVOD rights are eligible
+• Rights expire in 61 days
+• Strong demand signal
+• Price: $52K against a $200K soft target
 
-Demand:
+Only display claims supported by actual backend fields.
 
-DemandSignal
-→ DemandFeature
-→ Candidate
+Never manufacture reasons.
 
-Verify whether demand is:
+If a signal is fallback data, explicitly label it.
 
-territory-specific
-OR
-GLOBAL fallback
+Example:
 
-Never treat GLOBAL as local demand.
+"Demand: Global fallback — no territory-specific AE demand record."
 
-Content:
+Never say:
 
-Title/content profile
-→ embedding/content score
-→ Candidate
+"High demand in UAE"
 
-Talent:
+unless the backend explicitly says the demand is territory-specific.
 
-requested talent
-→ actual title cast/talent data
-→ matched talent
-→ talent score
+--------------------------------------------------
+3. HOW TO PITCH
+--------------------------------------------------
 
-==================================================
-PHASE 6 — SCORING VERIFICATION
-==================================================
+This is a major seller-facing feature.
 
-Trace the exact scoring formula used by production.
+The salesperson should receive a short, useful pitch based ONLY on actual engine evidence.
 
-Do NOT recreate a separate formula.
+Example:
 
-Capture:
+HOW TO PITCH
 
-each sub-score
-each weight
-each contribution
-final score
-ranking
+"Position this as a strong commercial action title for the UAE SVOD window. It directly matches the buyer's requested talent and genre, while the upcoming rights expiry gives you a timely reason to discuss the opportunity."
 
-For several candidates manually verify:
+Then show:
 
-sum(actual contributions) == actual final_score
+SELLING POINTS
 
-within the engine's legitimate precision tolerance.
+• Requested talent match
+• Genre alignment
+• Rights timing
+• Demand
+• Price/value
+• Bundle role
 
-Then verify ranking:
+CRITICAL RULE:
 
-candidate A ranked above B
+The pitch must NEVER invent:
+- audience numbers
+- revenue projections
+- ratings
+- box-office figures
+- exclusivity claims
+- local demand
+- awards
+- performance metrics
+- commercial guarantees
 
-ONLY if the actual final score/value/optimizer logic supports it.
+unless those facts exist in the backend payload.
 
-Identify:
+The pitch is a transformation of engine evidence into salesperson language, NOT a second recommendation model.
 
-- score inflation
-- ignored scores
-- stale weights
-- duplicated factors
-- fallback scores incorrectly treated as real evidence
-- fields that should affect scoring but don't
+--------------------------------------------------
+4. WHAT TO DISCLOSE
+--------------------------------------------------
 
-==================================================
-PHASE 7 — HARD-GATE VERIFICATION
-==================================================
+Create a highly visible but non-alarming disclosure section.
 
-Verify hard constraints are truly hard.
+Separate:
 
-Test:
-
-unknown territory
-wrong platform
-wrong exclusivity
-wrong language
-expired rights
-unavailable rights
-blocked availability
-negative preference
-talent constraint
-hard budget
-currency mismatch
-semantic minimum if applicable
-
-For every hard-gated candidate verify:
-
-candidate excluded
-AND
-candidate cannot re-enter later through semantic search, scoring, or bundle optimization.
-
-This must be fail-closed.
-
-==================================================
-PHASE 8 — AGGREGATE BUDGET VERIFICATION
-==================================================
-
-For HARD_CAP:
-
-sum(selected title prices) <= budget_max
-
-must ALWAYS hold.
-
-Test both:
-
-bundle_intent=false
-bundle_intent=true
-
-Also test:
-
-multiple affordable titles
-one expensive title
-mixed prices
-currency mismatch
-exactly-at-cap
-slightly-over-cap
-
-Verify why unused budget remains.
-
-Do not accept an explanation such as "optimizer chose not to spend it" unless actual optimizer evidence supports that.
-
-==================================================
-PHASE 9 — BUNDLE VERIFICATION
-==================================================
-
-When:
-
-bundle_intent=true
-
-verify:
-
-strategic_value_function is actually invoked.
-
-Verify:
-
-- bundle value components
-- selection order
-- anchor/role assignment
-- diversity behavior
-- aggregate budget
-- max_titles
-- rejection reasons
-- stop reason
-
-Prove that strategic mode is materially different from simply sorting candidates by final_score.
-
-If bundle_intent=false:
-
-verify strategic optimizer is NOT accidentally activated.
-
-==================================================
-PHASE 10 — EXPLAINABILITY VERIFICATION
-==================================================
-
-For every selected candidate verify the seller-visible explanation is grounded in actual engine evidence.
-
-WHY THIS must correspond to facts.
+IMPORTANT DISCLOSURES
 
 Examples:
 
-"High global demand"
-ONLY if actual demand provenance is GLOBAL and score supports it.
+⚠ Rights are MOCK/DEVELOPMENT DATA and are not commercially confirmed.
 
-"High demand in India"
-ONLY if actual IN demand exists.
+⚠ Demand is based on GLOBAL data; territory-specific demand is unavailable.
 
-"Rights expire in 47 days"
-ONLY if actual RightsAvailability/RightsUnit timing supports it.
+⚠ Semantic similarity is using fallback scoring.
 
-"Requested talent matched"
-ONLY if actual talent match exists.
+⚠ Buyer-history fit is unavailable/fallback.
 
-"Within budget"
-ONLY if actual price/currency/aggregate budget supports it.
+Only show disclosures that are actually present in the backend state.
 
-Verify:
+Do not overwhelm the seller with technical warnings.
 
-WHY THIS
-HOW TO PITCH
-WHAT TO DISCLOSE
+Translate technical fallback states into clear commercial language.
 
-Do not accept generic explanations that are disconnected from the actual scoring/rights state.
+Example:
 
-==================================================
-PHASE 11 — WHY NOT VERIFICATION
-==================================================
+Instead of:
 
-For scored-but-not-selected candidates, trace the actual terminal reason.
+semantic_fallback=true
+
+show:
+
+"Content similarity could not be fully evaluated; recommendation confidence is reduced."
+
+But provide the technical flag inside Evidence.
+
+--------------------------------------------------
+5. WHY NOT
+--------------------------------------------------
+
+This is mandatory.
+
+The seller needs to understand why attractive-looking titles did NOT make the final slate.
+
+Create a "Why Not" section.
+
+Group rejected titles by actual terminal reason.
 
 Examples:
 
 RIGHTS
+12 titles excluded
+- Territory rights unavailable
+- Wrong platform
+- Exclusive rights unavailable
+- Expired rights
+
 CONTENT
-BUDGET
+7 titles excluded
+- Negative preference
+- Semantic score below threshold
+- Release-year constraint
+
+COMMERCIAL
+5 titles excluded
+- Aggregate HARD_CAP exceeded
+- Currency mismatch
+- Budget constraint
+
 BUNDLE OPTIMIZATION
-MAX TITLES
-DIVERSITY
-LOW SCORE
-SEMANTIC THRESHOLD
+4 titles considered but not selected
+- Lower strategic value
+- Genre diversity constraint
+- Aggregate budget constraint
+- max_titles reached
 
-The UI must never invent rejection reasons.
+Every reason must come from backend telemetry.
 
-Verify that rejection telemetry corresponds to the actual branch that rejected the candidate.
+Do NOT reconstruct the rejection logic in the UI.
 
-==================================================
-PHASE 12 — FINAL OUTPUT ACCURACY
-==================================================
+If a title was rejected because:
 
-For several complete scenarios compare:
+aggregate HARD_CAP exceeded
 
-StructuredBrief
-VS
-actual engine decisions
-VS
-API response
-VS
-seller-visible output
+display exactly that concept.
 
-Check for information loss between:
+Do not write a guessed explanation like:
 
-StructuredBrief
-→ Candidate
-→ Slate
-→ API schema
-→ UI
+"Too expensive."
 
-Every seller-visible claim must be traceable back to engine state.
+--------------------------------------------------
+6. BUNDLE ECONOMICS
+--------------------------------------------------
 
-==================================================
-PHASE 13 — ADVERSARIAL TESTING
-==================================================
+When `bundle_intent=true`, make the bundle commercially understandable.
 
-Create adversarial briefs designed to expose bugs.
+Show:
+
+PACKAGE VALUE
+
+Selected titles: X
+Total price: $X
+Budget ceiling: $X
+Unused budget: $X
+
+Then:
+
+BUNDLE STRATEGY
+
+Anchor:
+Title A
+
+Volume / Supporting:
+Title B
+Title C
+Title D
+
+Show relevant bundle characteristics available from backend telemetry:
+
+- commercial value
+- content quality
+- diversity
+- efficiency
+- price
+- genre distribution
+- strategic role
+- rights timing
+
+Explain unused budget.
+
+Example:
+
+"$12K remains unused because adding the next eligible title would exceed the aggregate HARD_CAP."
+
+Only make this statement if the backend optimizer actually records that rejection reason.
+
+Never imply the optimizer failed to spend the budget.
+
+The goal is to show that unused budget can be intentional.
+
+--------------------------------------------------
+7. EVIDENCE DRAWER
+--------------------------------------------------
+
+Create a polished expandable "Evidence" / "Show proof" drawer for each recommendation.
+
+The seller sees the commercial explanation by default.
+
+The evidence drawer exposes the forensic truth.
+
+Include where available:
+
+DATA LINEAGE
+
+Title
+Title ID
+RightsUnit ID
+RightsAvailability ID
+Rights data type
+Territory
+Platform
+Exclusivity
+Language
+Availability start
+Availability end
+Rights timing status
+
+DEMAND
+
+Demand score
+Demand source
+Territory-specific vs GLOBAL
+Fallback state
+
+CONTENT
+
+Semantic score
+Semantic fallback
+Genre match
+Requested talent
+Matched talent
+Talent match type
+
+SCORING
+
+For every score component exposed by the backend:
+
+component
+raw value
+weight
+weighted contribution
+
+Show the actual final-score calculation.
+
+Example:
+
+Semantic:
+0.71 × 0.25 = 0.1775
+
+Demand:
+0.94 × 0.30 = 0.2820
+
+Genre:
+1.00 × 0.15 = 0.1500
+
+...
+
+Final:
+0.6785
+
+Then:
+
+Score integrity: VERIFIED
+
+IMPORTANT:
+
+The UI must render the backend's scoring telemetry.
+
+Do NOT reimplement the scoring formula in TypeScript.
+
+If the backend does not expose something necessary, identify the missing backend field instead of recreating the calculation in the frontend.
+
+--------------------------------------------------
+8. TALENT EXPLANATION
+--------------------------------------------------
+
+For requested talent, make the semantics crystal clear.
+
+Example:
+
+REQUESTED TALENT
+
+Salman Khan
+
+MATCHED TALENT
+
+Salman Khan
+
+MATCH TYPE
+
+ANY
+
+RESULT
+
+✓ Direct talent match
+
+For multiple talents:
+
+Requested:
+Shah Rukh Khan
+Salman Khan
+
+Match type:
+ANY
+
+Matched:
+Shah Rukh Khan
+
+Explain:
+
+"ANY means at least one requested talent matched."
+
+For ALL:
+
+"ALL requires every requested talent to match."
+
+Never allow the UI to imply an ALL match when only one person matched.
+
+--------------------------------------------------
+9. RIGHTS EXPLANATION
+--------------------------------------------------
+
+Rights are one of the most important parts of this B2B product.
+
+Make the rights status commercially readable.
 
 Examples:
 
-- exclusive + non-exclusive conflict
-- unknown platform
-- unknown territory
-- budget currency mismatch
-- budget exactly equal to title price
-- budget smaller than every title
-- negative preference matching a genre
-- requested talent that doesn't exist
-- requested talent ANY
-- requested talent ALL if supported
-- expired rights
-- future rights
-- no semantic model
-- no demand data
-- bundle with impossible budget
-- bundle with one obvious anchor
-- max_titles = 1
-- max_titles smaller than strategic bundle preference
-- contradictory preferences
+✓ Available now
 
-Verify the engine fails safely rather than guessing.
+⚠ Expiring soon — 47 days remaining
 
-==================================================
-PHASE 14 — REAL LIVE-DB TEST
-==================================================
+📅 Available from Sep 15
 
-Use the LIVE development DB.
+✕ Not available
 
-Do NOT modify DB data.
+Then expose the underlying evidence in the drawer:
 
-Generate at least 10 realistic StructuredBrief scenarios based on the actual DB coverage.
+RightsUnit ID
+Availability ID
+Territory
+Platform
+Exclusivity
+Validity window
+Resolution state
+Rights data type
 
-Choose scenarios where the DB contains meaningful matching data.
+Mock/development rights must be clearly marked.
 
-Run them through RecommendationPipeline directly.
+--------------------------------------------------
+10. RANKING EXPLANATION
+--------------------------------------------------
 
-Record actual outputs.
+The seller should be able to understand why:
 
-Then independently inspect the underlying records for the top recommendations.
+Title A is #1
+Title B is #2
+Title C is #3
 
-The purpose is to verify that recommendations are actually grounded in current DB data rather than assumptions from documentation.
+Show:
 
-==================================================
-PHASE 15 — FINAL AUDIT REPORT
-==================================================
+Rank #1
+Score 0.678
 
-Produce a markdown report:
+Nearest competitor:
+0.621
 
-docs/structured_brief_engine_contract_audit.md
+Score advantage:
++0.057
 
-Include:
+Only if these values are provided by the backend.
 
-1. Executive verdict
-2. StructuredBrief field matrix
-3. Stage-by-stage pipeline verification
-4. DB lineage verification
-5. Hard-gate verification
-6. Scoring verification
-7. Budget verification
-8. Bundle verification
-9. Explainability verification
-10. WHY NOT verification
-11. Final output verification
-12. Adversarial test results
-13. Live DB scenarios
-14. Genuine defects
-15. Intentionally unused fields
-16. Recommendations
+Do not independently rank candidates in the frontend.
 
-For every defect provide:
+--------------------------------------------------
+11. EMPTY RESULT EXPERIENCE
+--------------------------------------------------
 
-FIELD / COMPONENT
-EXPECTED BEHAVIOR
-ACTUAL BEHAVIOR
-REPRODUCTION
-SEVERITY
-EXACT FILE/FUNCTION
-MINIMUM FIX
+An empty slate should NOT simply say:
 
-==================================================
-IMPORTANT RULES
-==================================================
+"No recommendations."
 
-DO NOT modify recommendation logic during the audit.
+Instead show:
 
-DO NOT modify DB data.
+NO ELIGIBLE RECOMMENDATIONS
 
-DO NOT weaken tests.
+Then explain the actual funnel:
 
-DO NOT change scoring merely because a recommendation "looks wrong".
+261 titles evaluated
+↓
+74 passed rights
+↓
+12 passed content
+↓
+0 passed final constraints
 
-DO NOT judge accuracy by intuition alone.
+Then show the actual dominant rejection reasons.
 
-Use actual DB evidence + actual pipeline behavior.
+Example:
 
-DO NOT trust stale CLAUDE.md counts.
+Why nothing was recommended:
 
-DO NOT resurrect deprecated rights_records logic.
+• 74 titles lacked matching rights
+• 12 failed semantic requirements
+• 5 exceeded the hard budget
+• 3 failed requested talent
 
-DO NOT modify the old HTML UI.
+Only show numbers supplied by backend telemetry.
 
-Do not spend tokens scanning unrelated files.
+If no telemetry exists for a particular stage, do not invent numbers.
 
-Do not create speculative abstractions.
+--------------------------------------------------
+12. CONFIDENCE / DATA QUALITY
+--------------------------------------------------
 
-Do not fix things that are merely optimization preferences.
+Create a simple recommendation confidence indicator based on backend fallback state.
 
-Distinguish:
+Do NOT invent a new confidence formula.
 
-CORRECTNESS BUG
-from
-DATA COVERAGE LIMITATION
-from
-OPTIMIZATION OPPORTUNITY
-from
-INTENTIONALLY UNUSED FIELD
+Use existing engine signals.
 
-Most importantly:
+Example:
 
-DO NOT declare success merely because tests pass.
+HIGH CONFIDENCE
+All major dimensions backed by actual data.
 
-A test can pass while a StructuredBrief field is silently ignored.
+MEDIUM CONFIDENCE
+One major signal uses fallback data.
 
-The central question is:
+LOW CONFIDENCE
+Multiple core dimensions use fallback data.
 
-"Does every buyer requirement represented in StructuredBrief reach the correct stage, influence the intended decision, survive into the final recommendation where appropriate, and produce a truthful seller-visible explanation?"
+The exact classification must either come from the backend or be explicitly derived from existing backend-provided confidence state.
 
-Prove it with code tracing + controlled mutations + live DB execution.
+Do not create a new scoring system.
 
-Do not stop after finding the first issue.
+--------------------------------------------------
+13. DESIGN
+--------------------------------------------------
 
-Continue until the complete field/stage/output contract has been audited.
+The UI should look like a serious B2B sales application.
+
+Not:
+- developer dashboard
+- debug console
+- generic AI chatbot
+- admin panel
+- toy recommendation app
+
+Prioritize:
+
+- clean hierarchy
+- excellent typography
+- restrained color usage
+- clear status indicators
+- strong whitespace
+- compact but information-dense cards
+- obvious actions
+- expandable evidence
+- seller-friendly language
+
+The primary screen should emphasize:
+
+RECOMMEND
+WHY THIS
+HOW TO PITCH
+WHAT TO DISCLOSE
+WHY NOT
+
+Technical evidence should be one interaction away.
+
+--------------------------------------------------
+14. INPUT MODES
+--------------------------------------------------
+
+Preserve the existing two input modes.
+
+MODE A — TRANSCRIPT
+
+Seller pastes buyer conversation/transcript.
+
+Pipeline:
+
+Transcript
+→ Stage 1
+→ StructuredBrief
+→ RecommendationPipeline
+→ Slate
+
+MODE B — STRUCTURED BRIEF
+
+Seller/developer pastes StructuredBrief JSON.
+
+Pipeline:
+
+StructuredBrief
+→ RecommendationPipeline
+→ Slate
+
+The StructuredBrief mode is a development/testing bypass.
+
+Do not remove it.
+
+Make it easy to switch between the two.
+
+--------------------------------------------------
+15. API / ARCHITECTURE RULES
+--------------------------------------------------
+
+CRITICAL:
+
+RecommendationPipeline remains the single source of truth.
+
+The Next.js UI must NOT:
+
+- calculate recommendation scores
+- calculate eligibility
+- filter titles
+- determine rights
+- determine demand
+- decide talent matches
+- decide bundle membership
+- calculate ranking
+- invent rejection reasons
+- infer missing DB values
+
+The UI may:
+
+- format
+- group
+- visualize
+- summarize
+- explain
+- display
+- expand/collapse
+- translate technical telemetry into seller-friendly language
+
+If required evidence does not exist in the API:
+
+STOP and identify the missing API telemetry.
+
+Do not fake it in the UI.
+
+--------------------------------------------------
+16. BACKEND CHANGES
+--------------------------------------------------
+
+Prefer ZERO backend changes.
+
+If the UI requires a piece of evidence that genuinely exists in the engine but is not exposed by the API:
+
+1. Identify the exact source field.
+2. Add the smallest possible API serialization change.
+3. Do not alter engine behavior.
+4. Add a focused API test.
+5. Verify the value matches the engine exactly.
+
+Do not add duplicated calculations.
+
+--------------------------------------------------
+17. TESTING
+--------------------------------------------------
+
+Create/extend UI tests for:
+
+1. Why This renders actual engine evidence.
+2. Seller pitch contains only supported claims.
+3. Fallback disclosures are shown correctly.
+4. Global demand is never displayed as territory-specific.
+5. Why Not renders actual rejection reasons.
+6. Aggregate HARD_CAP and unused budget are displayed correctly.
+7. Talent ANY/ALL semantics are correctly represented.
+8. Rights lineage is displayed correctly.
+9. Score integrity is represented using backend telemetry.
+10. Empty slate explains the actual funnel.
+11. StructuredBrief input works.
+12. Transcript input works.
+13. UI does not duplicate recommendation logic.
+
+Run:
+
+- UI tests
+- backend/API tests if API serialization changes
+- relevant existing engine tests
+- full test suite if practical
+
+Do not weaken or delete existing tests.
+
+--------------------------------------------------
+18. FINAL ACCEPTANCE CRITERIA
+--------------------------------------------------
+
+Do not declare completion until a real StructuredBrief has been run through the actual API and rendered in the Next.js UI.
+
+Verify at least these scenarios:
+
+A. Broad commercial request
+B. Exact talent request
+C. Hard budget request
+D. Exclusive rights request
+E. Negative preferences
+F. Strategic bundle
+G. Future availability
+H. Missing/Global demand fallback
+I. No-result request
+
+For each scenario verify:
+
+StructuredBrief
+→ actual pipeline
+→ actual API response
+→ actual UI
+
+The seller-facing screen must allow me to answer:
+
+WHY THIS TITLE?
+
+WHY THIS BUNDLE?
+
+HOW DO I PITCH IT?
+
+WHAT SHOULD I DISCLOSE?
+
+WHY DIDN'T THIS OTHER TITLE MAKE IT?
+
+HOW MUCH OF THE BUDGET WAS USED?
+
+WHY IS ANY BUDGET LEFT?
+
+CAN I PROVE WHERE THIS RECOMMENDATION CAME FROM?
+
+If any answer cannot be proven from backend telemetry, report the exact missing evidence rather than inventing it.
+
+--------------------------------------------------
+FINAL RULE
+--------------------------------------------------
+
+DO NOT optimize for "looks good".
+
+Optimize for:
+
+SELLER USEFULNESS
++
+TRUTHFUL EXPLAINABILITY
++
+EVIDENCE
++
+COMMERCIAL ACTIONABILITY
+
+The finished product should make a salesperson feel:
+
+"I understand why the engine chose this.
+I know how to sell it.
+I know what caveats to disclose.
+And if someone challenges the recommendation, I can show them the evidence."
+
+First inspect the existing Next.js implementation.
+Then implement the minimum necessary refinements.
+Then test against the real API.
+Then report exactly what was changed and what evidence is now visible.

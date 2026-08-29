@@ -364,6 +364,21 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
             price=candidate.price,
             currency=candidate.currency,
             confidence=round(candidate.confidence or 0.0, 3),
+            seller_pitch=[p for p in ([candidate.seller_pitch.get("why_this_title", "")] + candidate.seller_pitch.get("selling_points", [])) if p] if getattr(candidate, "seller_pitch", None) else [],
+            rights_unit_id=getattr(candidate, "rights_unit_id", None),
+            rights_availability_id=getattr(candidate, "rights_availability_id", None),
+            rights_data_type=getattr(candidate, "rights_data_type", None),
+            rights_timing_status=getattr(candidate, "rights_timing_status", None),
+            rights_display_status=getattr(candidate, "rights_display_status", None),
+            days_until_expiry=getattr(candidate, "days_until_expiry", None),
+            rights_territory=brief.territory,
+            rights_exclusivity=getattr(candidate, "rights_exclusivity", None),
+            rights_language=getattr(candidate, "rights_language", None),
+            avail_window_start=getattr(candidate, "avail_window_start", None),
+            avail_window_end=getattr(candidate, "avail_window_end", None),
+            semantic_fallback=getattr(candidate, "semantic_fallback", False),
+            demand_is_fallback=getattr(candidate, "demand_is_fallback", False),
+            buyer_fit_is_fallback=getattr(candidate, "buyer_fit_is_fallback", False),
         ))
 
     # Determine slate_empty_reason when no titles returned
@@ -434,9 +449,28 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
     from src.api.schemas.recommend import BundleResponse
     bundle_resp = None
     if result.slate.bundle:
+        total_price = sum(float(c.price) for c in slate_items if c.price and c.currency == brief.budget_currency)
+        bundle_pitch_dict = getattr(result.slate, "bundle_pitch", {})
+        pitch_points = []
+        if bundle_pitch_dict:
+            pitch_points.extend([
+                bundle_pitch_dict.get("why_sell_this_package", ""),
+                bundle_pitch_dict.get("anchor_analysis", ""),
+                bundle_pitch_dict.get("volume_analysis", ""),
+                bundle_pitch_dict.get("economics", "")
+            ])
+            pitch_points.extend(bundle_pitch_dict.get("positioning_points", []))
+        pitch_points = [p for p in pitch_points if p]
+        
         bundle_resp = BundleResponse(
             rationale=result.slate.bundle.rationale,
-            titles=slate_items
+            titles=slate_items,
+            rejected_candidates=result.slate.bundle_rejected_candidates or result.slate.stage5_rejected_candidates or [],
+            selection_mode=result.slate.bundle_selection_mode,
+            total_price=total_price,
+            currency=brief.budget_currency or "USD",
+            budget_cap=brief.budget_max,
+            bundle_pitch=pitch_points
         )
 
     return RecommendResponse(

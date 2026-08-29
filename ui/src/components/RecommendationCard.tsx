@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export default function RecommendationCard({ candidate, metadata, requestedTalent }: { candidate: any, metadata?: any, requestedTalent?: string[] }) {
+export default function RecommendationCard({ candidate, metadata, requestedTalent, nearestCompetitorScore }: { candidate: any, metadata?: any, requestedTalent?: string[], nearestCompetitorScore?: number }) {
   const [showEvidence, setShowEvidence] = useState(false);
 
   const isMock = candidate.rights_data_type?.includes('Mock');
@@ -22,20 +22,50 @@ export default function RecommendationCard({ candidate, metadata, requestedTalen
             {candidate.title} <span className="text-gray-400 text-sm font-normal">({candidate.release_year || 'Unknown'})</span>
           </h3>
           <div className="flex gap-2 flex-wrap mt-2">
+            <span className="px-2 py-0.5 rounded text-xs font-bold bg-black text-white">
+              Rank #{candidate.rank}
+            </span>
             <span className={`px-2 auto py-0.5 rounded text-xs font-semibold uppercase tracking-wide border ${roleClass}`}>
               Role: {candidate.slate_role?.replace('_', ' ')}
             </span>
             <span className="px-2 py-0.5 rounded text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200">
               Score: {candidate.final_score.toFixed(3)}
             </span>
+            {nearestCompetitorScore !== undefined && (
+              <span className="px-2 py-0.5 rounded text-xs font-medium text-gray-500 border border-transparent" title="Score advantage over the next ranked title">
+                Advantage: +{(candidate.final_score - nearestCompetitorScore).toFixed(3)}
+              </span>
+            )}
             {candidate.price !== null && (
               <span className="px-2 py-0.5 rounded text-xs font-semibold bg-yellow-50 text-yellow-800 border border-yellow-200">
                 {candidate.price.toLocaleString()} {candidate.currency || 'USD'}
               </span>
             )}
-            <span className={`px-2 py-0.5 rounded text-xs font-semibold border ${isMock ? 'bg-orange-50 text-orange-700 border-orange-200' : 'bg-gray-100 text-gray-700'}`}>
-              Rights: {candidate.rights_timing_status || 'Unknown'} {isMock && <span className="font-bold ml-1">MOCK</span>}
-            </span>
+            {candidate.rights_timing_status === 'AVAILABLE_NOW' && (
+              <span className="px-2 py-0.5 rounded text-xs font-semibold bg-green-50 text-green-700 border border-green-200">
+                ✓ Available now {isMock && <span className="font-bold ml-1">MOCK</span>}
+              </span>
+            )}
+            {candidate.rights_timing_status === 'EXPIRING_SOON' && (
+              <span className="px-2 py-0.5 rounded text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200">
+                ⚠ Expiring soon — {candidate.days_until_expiry} days remaining {isMock && <span className="font-bold ml-1">MOCK</span>}
+              </span>
+            )}
+            {candidate.rights_timing_status === 'FUTURE' && (
+              <span className="px-2 py-0.5 rounded text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                📅 {candidate.rights_display_status || 'Available in future'} {isMock && <span className="font-bold ml-1">MOCK</span>}
+              </span>
+            )}
+            {candidate.rights_timing_status === 'UNAVAILABLE' && (
+              <span className="px-2 py-0.5 rounded text-xs font-semibold bg-red-50 text-red-700 border border-red-200">
+                ✕ Not available {isMock && <span className="font-bold ml-1">MOCK</span>}
+              </span>
+            )}
+            {!['AVAILABLE_NOW', 'EXPIRING_SOON', 'FUTURE', 'UNAVAILABLE'].includes(candidate.rights_timing_status) && (
+              <span className={`px-2 py-0.5 rounded text-xs font-semibold border ${isMock ? 'bg-orange-50 text-orange-700 border-orange-200' : 'bg-gray-100 text-gray-700'}`}>
+                Rights: {candidate.rights_display_status || candidate.rights_timing_status || 'Unknown'} {isMock && <span className="font-bold ml-1">MOCK</span>}
+              </span>
+            )}
             <span className="px-2 py-0.5 rounded text-xs font-semibold bg-purple-50 text-purple-800 border border-purple-200">
               Demand: {candidate.score_breakdown?.demand_velocity?.toFixed(2)}
             </span>
@@ -100,7 +130,7 @@ export default function RecommendationCard({ candidate, metadata, requestedTalen
 
         {candidate.seller_pitch && candidate.seller_pitch.length > 0 && (
           <div>
-             <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">How I'd Pitch This</h4>
+             <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">How I&apos;d Pitch This</h4>
              <ul className="space-y-1">
                 {candidate.seller_pitch.map((pitch: string, idx: number) => (
                   <li key={idx} className="text-sm text-gray-700 flex items-start">
@@ -146,11 +176,18 @@ export default function RecommendationCard({ candidate, metadata, requestedTalen
             <p>Unmatched: {candidate.unmatched_talent?.join(', ') || 'None'}</p>
 
             <h5 className="font-bold text-gray-700 mb-2 mt-4">RIGHTS LINEAGE</h5>
+            <p>Title: {candidate.title}</p>
+            <p>Title ID: {candidate.title_id}</p>
             <p>RightsUnit ID: {candidate.rights_unit_id}</p>
             <p>RightsAvailability ID: {candidate.rights_availability_id}</p>
-            <p>Data Type: {candidate.rights_data_type}</p>
-            <p>Timing Status: {candidate.rights_timing_status}</p>
+            <p>Rights data type: {candidate.rights_data_type}</p>
             <p>Territory: {candidate.rights_territory || 'Unverified'}</p>
+            <p>Platform: {metadata?.extracted_brief_json?.platform || 'Unverified'}</p>
+            <p>Exclusivity: {candidate.rights_exclusivity || 'Unknown'}</p>
+            <p>Language: {candidate.rights_language || 'Any'}</p>
+            <p>Availability start: {candidate.avail_window_start || 'Unknown'}</p>
+            <p>Availability end: {candidate.avail_window_end || 'Unknown'}</p>
+            <p>Rights timing status: {candidate.rights_timing_status}</p>
 
             <h5 className="font-bold text-gray-700 mb-2 mt-4">FLAGS</h5>
             <p>semantic_fallback: {candidate.semantic_fallback ? 'true' : 'false'}</p>

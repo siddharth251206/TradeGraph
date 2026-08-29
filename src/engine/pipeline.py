@@ -733,6 +733,10 @@ class RecommendationPipeline:
                         generate_rejection_reason(candidate, profile, brief, selection_cutoff)
                     ]
 
+        if slate.bundle:
+            total_price = sum(float(c.price) for c in slate.titles if c.price and c.currency == brief.budget_currency)
+            slate.bundle_pitch = generate_bundle_pitch(brief, slate.titles, total_price)
+
         result.stage5_ms = int((time.perf_counter() - t0) * 1000)
         result.total_ms = result.stage1_ms + result.stage2_ms + result.stage3_ms + result.stage4_ms + result.stage5_ms
         result.slate = slate

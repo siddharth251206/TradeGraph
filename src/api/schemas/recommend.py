@@ -155,12 +155,27 @@ class SlateTitle(BaseModel):
     talent_match: float | None = None
     matched_talent: list[str] | None = None
     unmatched_talent: list[str] | None = None
-
+    rank: int = 1
     explanations: list[str] = Field(description="Human-readable reasons for this recommendation")
     headline: str | None = Field(default=None, description="Single-sentence summary explanation")
     price: float | None = None
     currency: str | None = None
     confidence: float | None = None
+    seller_pitch: list[str] = Field(default_factory=list, description="Pitch points for the seller")
+    rights_unit_id: int | None = None
+    rights_availability_id: int | None = None
+    rights_data_type: str | None = None
+    rights_timing_status: str | None = None
+    rights_display_status: str | None = None
+    days_until_expiry: int | None = None
+    rights_territory: str | None = None
+    rights_exclusivity: str | None = None
+    rights_language: str | None = None
+    avail_window_start: date | None = None
+    avail_window_end: date | None = None
+    semantic_fallback: bool = False
+    demand_is_fallback: bool = False
+    buyer_fit_is_fallback: bool = False
 
 
 class BuyerAccountSummary(BaseModel):
@@ -225,6 +240,12 @@ class BundleResponse(BaseModel):
     """The commercial bundle returned to the seller."""
     rationale: str
     titles: list[SlateTitle]
+    rejected_candidates: list[dict] = Field(default_factory=list, description="Titles rejected during bundle optimization")
+    selection_mode: str | None = None
+    total_price: float | None = None
+    currency: str | None = None
+    budget_cap: float | None = None
+    bundle_pitch: list[str] = Field(default_factory=list, description="Pitch points for the bundle")
 
 
 class RecommendResponse(BaseModel):

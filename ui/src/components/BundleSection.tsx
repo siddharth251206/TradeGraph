@@ -33,7 +33,7 @@ export default function BundleSection({ bundle, metadata, requestedTalent }: { b
 
              {bundle.bundle_pitch && bundle.bundle_pitch.length > 0 && (
                <div className="mt-3">
-                  <h4 className="text-xs font-bold text-blue-300 uppercase tracking-wider mb-1">How I'd Pitch This Package</h4>
+                  <h4 className="text-xs font-bold text-blue-300 uppercase tracking-wider mb-1">How I&apos;d Pitch This Package</h4>
                   <ul className="space-y-1">
                     {bundle.bundle_pitch.map((pitch: string, idx: number) => (
                       <li key={idx} className="text-sm text-white flex items-start">

@@ -169,6 +169,7 @@ export default function Home() {
                          candidate={candidate}
                          metadata={result.metadata}
                          requestedTalent={result.metadata?.extracted_brief_json?.requested_talent}
+                         nearestCompetitorScore={result.slate[idx + 1]?.final_score}
                       />
                     ))
                   ) : (
