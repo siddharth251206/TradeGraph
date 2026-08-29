@@ -86,3 +86,37 @@ StructuredBrief (Stage 1: LLM extraction)
 - 632 rights_units, 630 rights_availability rows
 - 626 demand_signals, 194 demand_features (real data, 28/30 titles covered)
 - 46 buyer_accounts / buyer_profiles
+
+# FINAL UI RULES
+
+The old HTML UIs are deprecated.
+
+CURRENT UI:
+Next.js seller application.
+
+DO NOT EDIT:
+seller_panel.html
+verification_panel.html
+legacy UI templates
+unless explicitly required for backend/API compatibility.
+
+RecommendationPipeline is the single source of truth.
+
+UI renders backend evidence.
+UI does not implement recommendation logic.
+
+Current input modes:
+1. Transcript → Stage 1 → StructuredBrief → Pipeline
+2. StructuredBrief → Pipeline (development/testing bypass)
+
+CEO priority:
+Seller needs to understand:
+WHY THIS
+WHY NOT
+HOW TO PITCH IT
+WHAT TO DISCLOSE
+
+Forensic evidence must be available without cluttering the seller experience.
+
+CEO-provided data is authoritative.
+Never modify DB data to improve UI results.
