@@ -223,6 +223,22 @@ class RightsUnit(Base):
             "title_id", "territory_id", "rights_type_id", "language", "window_type", "contract_id",
             name="uq_rights_unit_identity"
         ),
+        CheckConstraint(
+            "window_type IN ('First Window', 'Catch-up', 'Library', 'Exclusive Window', 'Non-exclusive') OR window_type IS NULL",
+            name="ck_rights_unit_window"
+        ),
+        CheckConstraint(
+            "licensee_type IN ('Direct', 'Sub-licensed', 'Aggregator') OR licensee_type IS NULL",
+            name="ck_rights_unit_licensee"
+        ),
+        CheckConstraint(
+            "data_type IN ('Confirmed', 'Draft', 'Estimated') OR data_type IS NULL",
+            name="ck_rights_unit_datatype"
+        ),
+        CheckConstraint(
+            "status IN ('Active', 'Expired', 'Terminated', 'On Hold', 'Reserved')",
+            name="ck_rights_unit_status"
+        ),
     )
 
 
@@ -251,6 +267,13 @@ class RightsAvailability(Base):
     last_checked_at = Column(DateTime, nullable=False, default=datetime.utcnow)
 
     rights_unit = relationship("RightsUnit", lazy="select", backref="availability")
+
+    __table_args__ = (
+        CheckConstraint(
+            "availability_status IN ('available', 'reserved', 'booked', 'on_hold', 'expired', 'blocked')",
+            name="ck_rights_avail_status"
+        ),
+    )
 
 # =============================================================================
 # Rights (Engine's derived view, built from CRM contracts) - DEPRECATED

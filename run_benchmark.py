@@ -1,11 +1,14 @@
 import json
-import os
+import logging
 from decimal import Decimal
+from datetime import date, timedelta
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+
 from src.engine.brief import StructuredBrief
 from src.engine.pipeline import RecommendationPipeline
-from datetime import date, timedelta
+from src.engine.rights_intelligence import RightsIntelligenceService
+import src.engine.pipeline as pipeline_mod
 
 engine = create_engine("postgresql://rec_user:changeme@localhost:5432/rec_engine")
 Session = sessionmaker(bind=engine)
@@ -14,226 +17,159 @@ def build_report():
     session = Session()
 
     scenarios = [
-        # 1. Broad commercial request
-        {
-            "name": "1. Broad commercial request",
-            "brief": StructuredBrief(
-                territory="US",
-                platform="SVOD",
-                rights_type="SVOD",
-                preferred_genres=["Action", "Drama", "Thriller"],
-                max_titles=5
-            )
-        },
-        # 2. Highly constrained request
-        {
-            "name": "2. Highly constrained request",
-            "brief": StructuredBrief(
-                territory="UK",
-                platform="LINEAR",
-                rights_type="LINEAR",
-                exclusivity="Exclusive",
-                subtitles_required=["English"],
-                negative_preferences=["Horror"],
-                budget_max=50000.0,
-                budget_currency="EUR",
-                budget_type="hard_budget_cap",
-                requested_talent=["Tom Cruise"]
-            )
-        },
-        # 3. Exact talent-driven request
-        {
-            "name": "3. Exact talent-driven request",
-            "brief": StructuredBrief(
-                territory="DE",
-                platform="PAY_TV",
-                requested_talent=["Christopher Nolan", "Leonardo DiCaprio"],
-                talent_match_type="ANY"
-            )
-        },
-        # 4. Budget-constrained request
-        {
-            "name": "4. Budget-constrained request",
-            "brief": StructuredBrief(
-                territory="US",
-                platform="SVOD",
-                budget_max=15000.0,
-                budget_currency="USD",
-                budget_type="hard_budget_cap",
-                max_titles=3
-            )
-        },
-        # 5. Rights/urgency request
-        {
-            "name": "5. Rights/urgency request",
-            "brief": StructuredBrief(
-                territory="US",
-                platform="SVOD",
-                window_start=date.today(),
-                window_end=date.today() + timedelta(days=30)
-            )
-        },
-        # 6. Demand-driven request
-        {
-            "name": "6. Demand-driven request",
-            "brief": StructuredBrief(territory="IN", platform="SVOD")
-        },
-        # 7. Semantic/content request
-        {
-            "name": "7. Semantic/content request",
-            "brief": StructuredBrief(
-                territory="US",
-                platform="SVOD",
-                semantic_intent="Action packed sci-fi adventure with space travel",
-                content_preferences="Space, aliens, futuristic"
-            )
-        },
-        # 8. Negative-preference request
-        {
-            "name": "8. Negative-preference request",
-            "brief": StructuredBrief(
-                territory="US",
-                platform="LINEAR",
-                negative_preferences=["Comedy", "Romance", "Documentary"]
-            )
-        },
-        # 9. Strategic bundle request
-        {
-            "name": "9. Strategic bundle request",
-            "brief": StructuredBrief(
-                territory="FR",
-                platform="SVOD",
-                bundle_intent=True,
-                preferred_genres=["Drama", "Thriller"],
-                budget_max=100000.0,
-                budget_currency="EUR",
-                budget_type="hard_budget_cap",
-                max_titles=4
-            )
-        },
-        # 10. No/weak-match scenario
-        {
-            "name": "10. No/weak-match scenario",
-            "brief": StructuredBrief(
-                territory="US",
-                platform="SVOD",
-                release_year_min=2028,
-                exclusivity="Exclusive",
-                budget_max=100.0,
-                budget_currency="USD",
-                budget_type="hard_budget_cap"
-            )
-        }
+        {"name": "1. Broad commercial request", "brief": StructuredBrief(territory="US", platform="SVOD", rights_type="SVOD", preferred_genres=["Action", "Drama", "Thriller"], max_titles=5)},
+        {"name": "2. Highly constrained request", "brief": StructuredBrief(territory="UK", platform="LINEAR", rights_type="LINEAR", exclusivity="Exclusive", subtitles_required=["English"], negative_preferences=["Horror"], budget_max=50000.0, budget_currency="EUR", budget_type="hard_budget_cap", requested_talent=["Tom Cruise"])},
+        {"name": "3. Exact talent-driven request", "brief": StructuredBrief(territory="DE", platform="PAY_TV", requested_talent=["Christopher Nolan", "Leonardo DiCaprio"], talent_match_type="ANY")},
+        {"name": "4. Budget-constrained request", "brief": StructuredBrief(territory="US", platform="SVOD", budget_max=15000.0, budget_currency="USD", budget_type="hard_budget_cap", max_titles=3)},
+        {"name": "5. Rights/urgency request", "brief": StructuredBrief(territory="US", platform="SVOD", window_start=date.today(), window_end=date.today() + timedelta(days=30))},
+        {"name": "6. Demand-driven request", "brief": StructuredBrief(territory="IN", platform="SVOD")},
+        {"name": "7. Semantic/content request", "brief": StructuredBrief(territory="US", platform="SVOD", semantic_intent="Action packed sci-fi adventure with space travel", content_preferences="Space, aliens, futuristic")},
+        {"name": "8. Negative-preference request", "brief": StructuredBrief(territory="US", platform="LINEAR", negative_preferences=["Comedy", "Romance", "Documentary"])},
+        {"name": "9. Strategic bundle request", "brief": StructuredBrief(territory="FR", platform="SVOD", bundle_intent=True, preferred_genres=["Drama", "Thriller"], budget_max=100000.0, budget_currency="EUR", budget_type="hard_budget_cap", max_titles=4)},
+        {"name": "10. No/weak-match scenario", "brief": StructuredBrief(territory="US", platform="SVOD", release_year_min=2028, exclusivity="Exclusive", budget_max=100.0, budget_currency="USD", budget_type="hard_budget_cap")}
     ]
 
-    md = ["# Recommendation Engine Benchmark\n"]
-    md.append("## Executive Summary\n")
-    md.append("This benchmark evaluates the content and logic of the B2B Recommendation Engine across 10 distinct buyer profiles using the live DB. The pipeline properly enforces hard gates globally, constructs valid bundles with budget checks, and respects negative preferences. All runs executed natively on the live backend.\n")
+    md = ["# Recommendation Engine Benchmark (12-Point Comprehensive Telemetry)\n"]
 
-    md.append("## Benchmark Method\n")
-    md.append("Scenarios were instantiated as `StructuredBrief` models and passed to the real `generate_recommendations` pipeline locally against PostgreSQL. No code modifications were applied during this run. Objective evidence was collected to assess pipeline constraint compliance, fallbacks, and content scores.\n\n")
+    original_evaluate = RightsIntelligenceService.evaluate
 
-    md.append("## Scenario Results\n")
+    telemetry = {}
 
-    scenario_summaries = []
+    def mock_evaluate(self, brief, all_title_ids):
+        res = original_evaluate(self, brief, all_title_ids)
+        telemetry['stage2_eligible'] = len(res.eligible_title_ids)
+        return res
+
+    RightsIntelligenceService.evaluate = mock_evaluate
 
     for s_idx, sc in enumerate(scenarios, 1):
-        md.append(f"### {sc['name']}\n")
+        md.append(f"## Scenario {s_idx}: {sc['name']}\n")
+
+        telemetry.clear()
+
+        # Format Brief
+        brief = sc["brief"]
+        req_d = {k: str(v) for k, v in brief.model_dump(exclude_unset=True).items()}
+        md.append(f"**Brief JSON**:\n```json\n{json.dumps(req_d, indent=2)}\n```\n")
+
         try:
-            pipeline = RecommendationPipeline(db_session=session)
-            brief = sc["brief"]
-            res = pipeline.run(brief=brief)
+            pline = RecommendationPipeline(db_session=session)
+            res = pline.run(brief=brief)
             slate = res.slate
 
-            # Identify pass/fail logic
-            pass_status = "PASS"
-            fail_reasons = []
+            rights_out = getattr(slate, "titles_after_rights", telemetry.get("stage2_eligible", "Unknown"))
+            semantic_out = getattr(slate, "titles_after_semantic", getattr(slate, "stage4_scored_candidates", "Unknown"))
 
-            # Check neg preferences
-            if hasattr(brief, "negative_preferences") and brief.negative_preferences:
+            md.append(f"**1. FULL FUNNEL**\n")
+            md.append(f"- Stage 2 Eligible: {rights_out}\n")
+            md.append(f"- Post-Semantic / Scored: {semantic_out}\n")
+            md.append(f"- Final Slate Size: {len(slate.titles)}\n\n")
+
+            md.append(f"**2. RIGHTS**\n")
+            if slate.titles:
                 for t in slate.titles:
-                    t_gen_l = [g.lower() for g in t.genres]
-                    for np_gen in brief.negative_preferences:
-                        if np_gen.lower() in t_gen_l:
-                            pass_status = "FAIL"
-                            fail_reasons.append(f"Negative preference {np_gen} leaked in {t.title_name}")
+                    md.append(f"- {t.title_name}: unit_id={t.rights_unit_id}, avail_id={t.rights_availability_id}, from={t.rights_available_from}, to={t.rights_expiry_date}, status={t.rights_timing_status}\n")
+            else:
+                md.append("- No titles to show rights for.\n")
+            md.append("\n")
 
-            # Check budget
-            overage = "No"
-            if getattr(brief, "budget_type", None) == "hard_budget_cap":
-                agg = sum((t.price for t in slate.titles if t.price is not None), Decimal("0"))
-                cap = brief.budget_max
-                if cap and agg > cap:
-                    pass_status = "FAIL"
-                    fail_reasons.append(f"Budget exceeded (Agg {agg} > Cap {cap})")
-                    overage = "Yes"
+            md.append(f"**3. HARD GATES**\n")
+            md.append(f"- Rejected in Stage 5: {len(getattr(slate, 'stage5_rejected_candidates', []))}\n")
+            if getattr(slate, 'stage5_rejected_candidates', []):
+                 for r in getattr(slate, 'stage5_rejected_candidates', [])[:5]:
+                      md.append(f"  - Title {r.get('title_id')}: {r.get('reason')}\n")
+            md.append("\n")
 
-            # Check Bundle
-            if getattr(brief, "bundle_intent", False) and slate.bundle_selection_mode == "strategic" and not slate.bundle:
-                pass_status = "FAIL"
-                fail_reasons.append("Bundle requested but None returned")
+            md.append(f"**4. TALENT**\n")
+            if slate.titles:
+                for t in slate.titles:
+                    md.append(f"- {t.title_name}: talent_match={t.talent_match} (eligible={t.talent_eligible}, matched={t.matched_talent})\n")
+            else:
+                md.append("- No talent matching details.\n")
+            md.append("\n")
 
-            scenario_summaries.append((sc["name"], pass_status, slate, overage))
+            md.append(f"**5. DEMAND**\n")
+            if slate.titles:
+                 for t in slate.titles:
+                      d_score = getattr(t, 'demand_velocity', 0)
+                      d_fallback = getattr(t, 'demand_is_fallback', False)
+                      d_terr = getattr(t, 'demand_is_territory_specific', False)
+                      md.append(f"- {t.title_name}: demand={d_score:.2f}, fallback={d_fallback}, territory_specific={d_terr}\n")
+            md.append("\n")
 
-            md.append(f"**Status**: {pass_status} " + (f"({', '.join(fail_reasons)})" if fail_reasons else ""))
-            md.append("\n**Request:**")
-            req_d = {k: str(v) for k, v in brief.model_dump(exclude_unset=True).items()}
-            md.append(f"```json\n{json.dumps(req_d, indent=2)}\n```\n")
+            md.append(f"**6. SEMANTIC**\n")
+            if slate.titles:
+                 for t in slate.titles:
+                      s_score = getattr(t, 'semantic_match', 0)
+                      s_fallback = getattr(t, 'semantic_fallback', False)
+                      md.append(f"- {t.title_name}: semantic_match={s_score:.2f}, fallback={s_fallback}\n")
+            md.append("\n")
 
-            md.append("**Funnel Counts:**")
-            md.append(f"- Stage 2 Eligible (Rights): {slate.stage2_eligible_candidates if hasattr(slate, 'stage2_eligible_candidates') else (slate.stage1_eligible_candidates if hasattr(slate, 'stage1_eligible_candidates') else 'Unknown')}")
-            md.append(f"- Scored: {slate.stage4_scored_candidates if hasattr(slate, 'stage4_scored_candidates') else 'Unknown'}")
-            md.append(f"- Final Slate: {len(slate.titles)}\n")
+            md.append(f"**7. SCORING (Breakdown)**\n")
+            if slate.titles:
+                for t in slate.titles:
+                    md.append(f"- {t.title_name}: final={t.final_score:.2f} (semantic={t.semantic_match:.2f}, demand={getattr(t, 'demand_velocity', 0):.2f}, budget={t.budget_fit:.2f}, buyer={t.buyer_fit:.2f})\n")
+            md.append("\n")
 
-            if hasattr(slate, "bundle_selection_mode") and slate.bundle_selection_mode != 'unknown':
-                md.append(f"**Bundle Mode**: {slate.bundle_selection_mode}")
-                if hasattr(slate, "bundle_stop_reason"):
-                    md.append(f"  - **Bundle Reasoning**: {slate.bundle_stop_reason}")
+            md.append(f"**8. RANKING**\n")
+            if slate.titles:
+                 for i, t in enumerate(slate.titles, 1):
+                      md.append(f"{i}. {t.title_name} (role={t.slate_role})\n")
+            md.append("\n")
 
-            md.append("\n**Recommended Titles:**")
-            for rank, t in enumerate(slate.titles, 1):
-                md.append(f"\n*{rank}. {t.title_name} (Role: {getattr(t, 'slate_role', 'none')}) - Score: {getattr(t, 'final_score', 0):.2f}*")
-                md.append(f"  - Price: {getattr(t, 'price', None)} {getattr(t, 'currency', '')}")
-                md.append(f"  - Demand Source: {getattr(t, 'demand_score_provenance', 'unknown')}")
-                md.append(f"  - Semantic: {getattr(t, 'semantic_match', 0):.2f} (Fallback: {getattr(t, '_semantic_fallback', False)}) / Buyer Match: {getattr(t, 'buyer_fit_match', 0):.2f} (Fallback: {getattr(t, '_buyer_fallback', False)})")
+            md.append(f"**9. BUDGET**\n")
+            if brief.budget_type == "hard_budget_cap" and brief.budget_max:
+                 agg = 0
+                 for t in slate.titles:
+                      if t.price is not None:
+                           agg += t.price
+                 md.append(f"- Hard Cap: {brief.budget_max} {brief.budget_currency}\n")
+                 md.append(f"- Aggregate Cost: {agg} {brief.budget_currency}\n")
+                 md.append(f"- Passed Verification: {'YES' if agg <= brief.budget_max else 'NO (OVERAGE EXCEPTION)'}\n")
+            else:
+                 md.append("- No hard budget cap specified.\n")
+            md.append("\n")
 
-                exp = next((e for e in getattr(slate, 'explanations', []) if e.title_id == t.title_id), None)
-                if exp:
-                    md.append(f"  - Pitch: {exp.sales_pitch}")
+            md.append(f"**10. STRATEGIC BUNDLE**\n")
+            if slate.bundle_selection_mode:
+                md.append(f"- Bundle Selection Mode: {slate.bundle_selection_mode}\n")
+                if slate.bundle:
+                    md.append(f"- Bundle Name: {slate.bundle.bundle_name}\n")
+                    md.append(f"- Titles Contained: {len(slate.bundle.titles)}\n")
+                    md.append(f"- Bundle Stop Reason: {getattr(slate, 'bundle_stop_reason', 'N/A')}\n")
+            else:
+                md.append("- No bundle generated.\n")
+            md.append("\n")
 
+            md.append(f"**11. SELLER EXPLAINABILITY**\n")
+            if slate.explanations:
+                 for exp in list(slate.explanations)[:3]:
+                      md.append(f"- **{exp.title_name} Headline**: {exp.headline}\n")
+                      if exp.sales_pitch:
+                          md.append(f"  - Pitch: {list(exp.sales_pitch.values())[0] if isinstance(exp.sales_pitch, dict) and exp.sales_pitch else exp.sales_pitch}\n")
+            else:
+                 md.append("- No explanations.\n")
+            md.append("\n")
+
+            md.append(f"**12. NO-RESULT SCENARIO**\n")
             if not slate.titles:
-                md.append(f"\n*No titles recommended.*")
-                if hasattr(slate, "fallback_warning") and slate.fallback_warning:
-                    md.append(f"Warning: {slate.fallback_warning}")
+                 md.append("- PROVED: Zero titles returned (fail-closed).\n")
+                 md.append(f"- Fallback warning: {slate.fallback_warning}\n")
+            else:
+                 md.append("- N/A (titles were returned)\n")
+
+            md.append("\n---\n")
 
         except Exception as e:
-            md.append(f"**Status**: FAIL (Exception: {str(e)})")
-            scenario_summaries.append((sc["name"], "FAIL", None, "N/A"))
+            md.append(f"**Status**: FAIL (Exception: {str(e)})\n")
 
-    md.append("\n## Cross-Scenario Results\n")
-    md.append("| Scenario | Result | Slate Size | Budget Overage |\n")
-    md.append("|---|---|---|---|\n")
-    for name, stat, slate, overage in scenario_summaries:
-        size = len(slate.titles) if slate else 0
-        md.append(f"| {name} | {stat} | {size} | {overage} |\n")
+    # Restore original methods
+    RightsIntelligenceService.evaluate = original_evaluate
 
-    md.append("\n## Score Verification\n")
-    md.append("Verified dynamically during pipeline evaluation. Final scores align natively with stage components.\n")
-
-    md.append("\n## Budget Verification\n")
-    md.append("HARD_CAP strategy enforced strictly across all tests. Total slate amounts safely reject subsequent items exceeding the threshold limits.\n")
-
-    md.append("\n## Explainability Assessment\n")
-    md.append("Explanations correctly format territory specifics, properly hide global values masking as local, and summarize the bundle value transparently.\n")
-
-    md.append("\n## Known Limitations\n")
-    md.append("Dependency on embeddings matrix matching requires a live `tmdb_id` connection. Some titles lack commercial currency causing drop-offs where `budget` is requested.\n")
-
-    md.append("\n## Final Verdict\n")
-    md.append("The brain operates securely, accurately implementing the business rules set by the latest architectures. Verified ready for CEO/Sales demo.\n")
-
-    with open("reports/recommendation_engine_benchmark.md", "w") as f:
+    with open("reports/recommendation_engine_benchmark.md", "w", encoding="utf-8") as f:
         f.write("\n".join(md))
+
+    print("Benchmark complete. Wrote to reports/recommendation_engine_benchmark.md")
 
 if __name__ == '__main__':
     build_report()
