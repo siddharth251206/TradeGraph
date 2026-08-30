@@ -175,6 +175,6 @@ def test_adversarial_buyer_ownership(db_session):
     assert not any(t.title_id == 98 for t in result.slate.titles)
     
     # Check rights_exclusions metadata for ALREADY_OWNED
-    adipurush_exclusion = next((e for e in result.metadata.rights_exclusions if e.get('title_id') == 98), None)
+    adipurush_exclusion = next((e for e in result.rights_exclusions if e.get('title_id') == 98), None)
     
     print(adipurush_exclusion)
