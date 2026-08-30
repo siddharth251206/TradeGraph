@@ -1,18 +1,11 @@
-import os
-import re
+﻿import codecs
+with codecs.open('tests/test_adversarial_recommendations.py', 'rb') as f:
+    content = f.read().decode('utf-8')
 
-def fix_file(filepath):
-    with open(filepath, 'r') as f:
-        content = f.read()
+content = content.replace(
+    'def test_adversarial_buyer_ownership(db_session, mock_rights_data):',
+    'def test_adversarial_buyer_ownership(db_session):'
+)
 
-    # Replace `entities[0] == ` with `getattr(entities[0], "class_", entities[0]) is `
-    content = content.replace("entities[0] == Territory:", "getattr(entities[0], 'class_', entities[0]) is Territory:")
-    content = content.replace("entities[0] == RightsTypeLookup:", "getattr(entities[0], 'class_', entities[0]) is RightsTypeLookup:")
-    content = content.replace("entities[0] == Title:", "getattr(entities[0], 'class_', entities[0]) is Title:")
-    content = content.replace("entities[0] == RightsUnit:", "getattr(entities[0], 'class_', entities[0]) is RightsUnit:")
-    
-    with open(filepath, 'w') as f:
-        f.write(content)
-    print(f"Fixed {filepath}")
-
-fix_file("tests/test_canonical_rights_type.py")
+with codecs.open('tests/test_adversarial_recommendations.py', 'wb') as f:
+    f.write(content.encode('utf-8'))

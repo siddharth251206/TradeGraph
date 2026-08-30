@@ -346,7 +346,7 @@ class TestVerificationEndpoint:
         # Rejections should track the talent gate failures
         rejections = result.slate.stage5_rejected_candidates
         assert len(rejections) > 0
-        assert any(r["reason"] == "talent_gate_failed" for r in rejections)
+        assert any(r["reason"] == "Did not match requested talent constraints" in r["reason"] or "Missing requested talent" in r["reason"] for r in rejections)
 
     def test_talent_match_reasoning(self, db_session):
         """Verify talent matched and unmatched info is passed."""

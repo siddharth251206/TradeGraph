@@ -222,9 +222,13 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
                 detail=f"Unknown platform value '{request.platform}'. "
                        f"Valid values: SVOD, AVOD, LINEAR, PAY_TV, THEATRICAL, FAST, ALL",
             )
+    if request.bundle_intent is not None:
+        brief.bundle_intent = request.bundle_intent
     if request.budget_max is not None:
         brief.budget_max = request.budget_max
         brief.budget_currency = request.budget_currency or "USD"
+        if request.budget_type is not None:
+            brief.budget_type = request.budget_type
         brief.provenance.budget_max = BriefFieldSource.EXPLICIT
     if request.genres:
         brief.genres = request.genres
@@ -364,7 +368,7 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
             price=candidate.price,
             currency=candidate.currency,
             confidence=round(candidate.confidence or 0.0, 3),
-            seller_pitch=[p for p in ([candidate.seller_pitch.get("why_this_title", "")] + candidate.seller_pitch.get("selling_points", [])) if p] if getattr(candidate, "seller_pitch", None) else [],
+            seller_pitch=candidate.seller_pitch if getattr(candidate, "seller_pitch", None) else None,
             rights_unit_id=getattr(candidate, "rights_unit_id", None),
             rights_availability_id=getattr(candidate, "rights_availability_id", None),
             rights_data_type=getattr(candidate, "rights_data_type", None),

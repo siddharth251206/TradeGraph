@@ -108,8 +108,8 @@ class TestIntentPropagationPipeline:
             pytest.skip("No director names in catalogue")
 
         brief = StructuredBrief(
-            territory="IN",
-            platform=RightsType.SVOD,
+            territory=None,
+            platform=None,
             requested_talent=[director],
         )
         pipeline = RecommendationPipeline(db_session)

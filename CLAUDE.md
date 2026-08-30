@@ -120,3 +120,95 @@ Forensic evidence must be available without cluttering the seller experience.
 
 CEO-provided data is authoritative.
 Never modify DB data to improve UI results.
+
+
+CURRENT CANONICAL RUNTIME ARCHITECTURE
+
+Input
+├── Transcript
+│      ↓
+│   Stage 1 LLM extraction
+│      ↓
+│   StructuredBrief
+│
+└── StructuredBrief directly
+       ↓
+       └── Stage 1 bypass (dev/testing)
+
+StructuredBrief
+      ↓
+Stage 2 — Rights Intelligence
+      │
+      ├── territories
+      ├── platforms
+      ├── rights_type_lookup
+      ├── rights_units          ← CANONICAL
+      └── rights_availability   ← CANONICAL
+      ↓
+EligibleUniverse / RightsEvaluation
+      ↓
+Stage 3 — Content Intelligence
+      │
+      └── titles
+           ├── genres
+           ├── release_year
+           ├── synopsis
+           ├── cast
+           ├── localization
+           └── embeddings
+      ↓
+Candidate
+      ↓
+Stage 4 — Demand / Constraint Scoring
+      │
+      ├── demand_features
+      ├── buyer profile/history (when enabled)
+      ├── semantic score
+      ├── talent
+      ├── language
+      ├── genre
+      └── budget
+      ↓
+Stage 5 — Slate / Bundle
+      │
+      ├── max_titles
+      ├── HARD_CAP
+      ├── bundle strategy
+      ├── diversity
+      └── slate roles
+      ↓
+Stage 6 — Explainability
+      │
+      ├── WHY THIS
+      ├── WHY NOT / rejection telemetry
+      ├── HOW TO PITCH
+      └── WHAT TO DISCLOSE
+      ↓
+API Response
+      ↓
+Seller Next.js UI
+
+IMPORTANT LEGACY / UNWIRED COMPONENTS
+
+rights_records
+    → DEPRECATED. Never use for runtime inference.
+
+Redis rights bitmaps / RightsFilter
+    → EXISTS but currently NOT on runtime RecommendationPipeline path.
+
+RightsEvaluationLog
+    → AUDIT INFRASTRUCTURE EXISTS but currently UNWIRED
+      from RecommendationPipeline.
+
+rights_audit_log
+    → ETL/change-history infrastructure, not recommendation inference.
+
+demand_signals
+    → RAW signal ingestion source; not queried directly by inference.
+
+RecommendationRequest / RecommendationResult
+    → persistence/API layer, not the core inference calculation.
+
+RecommendationFeedback
+    → downstream feedback capture; does not alter current recommendation
+      during inference.

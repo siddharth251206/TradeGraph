@@ -357,7 +357,7 @@ class RecommendationPipeline:
 
         if _embedding_model is not None and _embedding_matrix is not None and _title_ids:
             try:
-                brief_vec = embed_brief(brief_text)
+                brief_vec = embed_brief(brief_text, similarity_titles=getattr(brief, 'similarity_titles', []))
                 # exploration_fraction=0 for determinism (no randomness in pipeline)
                 raw_results = semantic_search(
                     brief_embedding=brief_vec,

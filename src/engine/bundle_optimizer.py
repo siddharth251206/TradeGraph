@@ -16,7 +16,7 @@ Bundle selection is a constrained optimization:
   - Enforce diversity constraints (genre, recency)
   - Remain deterministic and auditable
 
-This is NOT a greedy top-N sort — the value function can prefer a lower-scored
+This is NOT a greedy top-N sort â€” the value function can prefer a lower-scored
 candidate when it improves the bundle's overall composition.
 """
 
@@ -53,7 +53,7 @@ def compute_candidate_value(
     Unlike candidate.final_score (which ranks individual relevance),
     this value function considers commercial/portfolio factors.
     """
-    # Commercial value: normalized price signal (higher price → higher commercial value)
+    # Commercial value: normalized price signal (higher price â†’ higher commercial value)
     # Only meaningful when price is known; neutral otherwise
     if candidate.price and candidate.price > 0 and not candidate.budget_fit_is_fallback:
         # Normalize to [0, 1] using a reasonable max (e.g. $1M as ceiling)
@@ -137,8 +137,13 @@ def select_bundle_strategic(
 
     # Budget hard cap enforcement
     budget_cap = None
-    if brief.budget_type == BudgetConstraintType.HARD_CAP and brief.budget_max:
-        budget_cap = brief.budget_max
+    if brief.budget_max:
+        b_type = str(getattr(brief.budget_type, 'value', brief.budget_type))
+        if b_type == "hard_budget_cap":
+            budget_cap = float(brief.budget_max)
+            
+    with open("bundle_debug.txt", "w") as f:
+        f.write(f"budget_max={brief.budget_max}, b_type={str(getattr(brief.budget_type, 'value', brief.budget_type))}, budget_cap={budget_cap}\n")
 
     # Sort by bundle value descending (not final_score)
     eligible_sorted = sorted(eligible, key=lambda c: c.bundle_value, reverse=True)
@@ -160,6 +165,9 @@ def select_bundle_strategic(
             continue
 
         # Budget hard cap check
+        with open("bundle_debug.txt", "a") as f:
+            f.write(f"EVAL {candidate.title_name}: price={candidate.price}, curr={candidate.currency}, total={total_price}\n")
+            
         if budget_cap and candidate.price:
             if candidate.currency != brief.budget_currency:
                 rejected.append({
@@ -171,7 +179,7 @@ def select_bundle_strategic(
                     "currency": candidate.currency,
                     "reason": f"Currency mismatch (engine expects {brief.budget_currency})"
                 })
-                continue  # Cannot safely add � currency mismatch
+                continue  # Cannot safely add — currency mismatch
             if total_price + float(candidate.price) > budget_cap:
                 rejected.append({
                     "title_id": candidate.title_id,
@@ -269,6 +277,7 @@ def build_bundle_with_value_function(
             max_same_genre_fraction=0.5,
         )
         selection_mode = "strategic_value_function"
+        total_price = sum(float(c.price) for c in selected if c.price and c.currency == brief.budget_currency)
     else:
         # Legacy greedy top-N by final_score (existing behavior)
         eligible = [c for c in candidates if c.final_score > 0]
@@ -276,8 +285,10 @@ def build_bundle_with_value_function(
         eligible_sorted = sorted(eligible, key=lambda c: c.final_score, reverse=True)
 
         budget_cap = None
-        if brief.budget_type == BudgetConstraintType.HARD_CAP and brief.budget_max:
-            budget_cap = brief.budget_max
+        if brief.budget_max:
+            b_type = str(getattr(brief.budget_type, 'value', brief.budget_type))
+            if b_type == "hard_budget_cap":
+                budget_cap = float(brief.budget_max)
 
         selected = []
         rejected = []
@@ -331,7 +342,8 @@ def build_bundle_with_value_function(
         "bundle_intent_used": bundle_intent,
         "value_weights": value_weights if bundle_intent else None,
         "rejected_candidates": rejected,
-        "bundle_stop_reason": stop_reason
+        "bundle_stop_reason": stop_reason,
+        "total_price": total_price
     }
 
     return selected, metadata

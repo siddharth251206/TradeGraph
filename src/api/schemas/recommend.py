@@ -64,6 +64,10 @@ class RecommendRequest(BaseModel):
         description="Budget constraint type: 'hard_budget_cap', 'soft_budget_target', or 'unknown'.",
         examples=["soft_budget_target"],
     )
+    bundle_intent: bool | None = Field(
+        default=None,
+        description="True if the buyer wants a bundled package instead of individual titles.",
+    )
     window_start: date | None = Field(
         default=None,
         description="Desired rights window start date.",
@@ -139,6 +143,12 @@ class ScoreBreakdown(BaseModel):
     budget_fit: float
 
 
+
+class SellerPitch(BaseModel):
+    why_this_title: str
+    selling_points: list[str]
+    caveats: list[str]
+
 class SlateTitle(BaseModel):
     """A single title in the recommendation slate."""
 
@@ -161,7 +171,7 @@ class SlateTitle(BaseModel):
     price: float | None = None
     currency: str | None = None
     confidence: float | None = None
-    seller_pitch: list[str] = Field(default_factory=list, description="Pitch points for the seller")
+    seller_pitch: SellerPitch | None = Field(default=None, description="Structured pitch info for the seller")
     rights_unit_id: int | None = None
     rights_availability_id: int | None = None
     rights_data_type: str | None = None

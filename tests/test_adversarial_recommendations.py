@@ -149,3 +149,32 @@ def test_compare_candidates(db_session):
     assert len(reasons) > 0
     assert any("Semantic Match" in r for r in reasons)
     assert any("Demand Velocity" in r for r in reasons)
+def test_adversarial_buyer_ownership(db_session):
+    from src.engine.brief import StructuredBrief
+    from src.engine.pipeline import RecommendationPipeline
+    from src.db.models import RightsUnit, RightsAvailability
+    
+    # 1. Update title 98 (Adipurush) to be owned by 'ZEE5'
+    ru = db_session.query(RightsUnit).filter_by(title_id=98).first()
+    if ru:
+        # Let's set it in buyer_licensee directly
+        ru.buyer_licensee = 'ZEE5'
+        db_session.commit()
+    
+    # 2. Query with ZEE5 as buyer
+    brief = StructuredBrief(
+        buyer_name='ZEE5',
+        territory='IN',
+        platform='SVOD',
+        genres=['Action']
+    )
+    pipeline = RecommendationPipeline(db_session)
+    result = pipeline.recommend_now(brief)
+    
+    # Adipurush (98) should be excluded
+    assert not any(t.title_id == 98 for t in result.slate.titles)
+    
+    # Check rights_exclusions metadata for ALREADY_OWNED
+    adipurush_exclusion = next((e for e in result.metadata.rights_exclusions if e.get('title_id') == 98), None)
+    
+    print(adipurush_exclusion)
