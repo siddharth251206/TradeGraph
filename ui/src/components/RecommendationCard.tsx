@@ -112,29 +112,74 @@ export default function RecommendationCard({ candidate, metadata, requestedTalen
       )}
 
       {/* Main explanation / Selling Points section */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
-        <div>
-          <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Why this title?</h4>
-          <ul className="space-y-1">
-            {candidate.explanations?.map((exp: string, idx: number) => {
-              const isWarning = exp.toLowerCase().includes('fallback') || exp.toLowerCase().includes('unavailable');
-              return (
-                <li key={idx} className={`text-sm flex items-start ${isWarning ? 'text-red-700' : 'text-gray-700'}`}>
-                  <span className="mr-2 mt-0.5">•</span>
-                  <span>{exp}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        {candidate.seller_pitch && candidate.seller_pitch.length > 0 && (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+        {/* Fallback to legacy explanations if no structured pitch */}
+        {(!candidate.seller_pitch || Array.isArray(candidate.seller_pitch)) && (
           <div>
-             <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">How I&apos;d Pitch This</h4>
+            <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Why this title?</h4>
+            <ul className="space-y-1">
+              {candidate.explanations?.map((exp: string, idx: number) => {
+                const isWarning = exp.toLowerCase().includes('fallback') || exp.toLowerCase().includes('unavailable');
+                return (
+                  <li key={idx} className={`text-sm flex items-start ${isWarning ? 'text-red-700' : 'text-gray-700'}`}>
+                    <span className="mr-2 mt-0.5">•</span>
+                    <span>{exp}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+
+        {/* Structured Seller Pitch (New API) */}
+        {candidate.seller_pitch && !Array.isArray(candidate.seller_pitch) && (
+          <>
+            <div>
+              <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Why This / How To Pitch</h4>
+              {candidate.seller_pitch.why_this_title && (
+                <div className="mb-3 text-sm text-gray-800 font-medium bg-blue-50 p-2 rounded border border-blue-100">
+                  {candidate.seller_pitch.why_this_title}
+                </div>
+              )}
+              {candidate.seller_pitch.selling_points && candidate.seller_pitch.selling_points.length > 0 && (
+                <ul className="space-y-1 mt-2">
+                  {candidate.seller_pitch.selling_points.map((pitch: string, idx: number) => (
+                    <li key={idx} className="text-sm text-gray-700 flex items-start">
+                      <span className="mr-2 mt-0.5 text-blue-500 font-bold">+</span>
+                      <span>{pitch}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            
+            {/* Structured Caveats */}
+            {candidate.seller_pitch.caveats && candidate.seller_pitch.caveats.length > 0 && (
+              <div>
+                <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">What To Disclose</h4>
+                <div className="bg-red-50 p-3 rounded-md border border-red-100">
+                  <ul className="space-y-2 text-sm text-red-800">
+                    {candidate.seller_pitch.caveats.map((caveat: string, idx: number) => (
+                      <li key={idx} className="flex items-start">
+                        <span className="mr-2 mt-0.5 font-bold text-red-600">!</span>
+                        <span>{caveat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+          </>
+        )}
+
+        {/* Backward Compatibility for Array seller_pitch */}
+        {candidate.seller_pitch && Array.isArray(candidate.seller_pitch) && candidate.seller_pitch.length > 0 && (
+          <div>
+             <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">How I'd Pitch This</h4>
              <ul className="space-y-1">
                 {candidate.seller_pitch.map((pitch: string, idx: number) => (
                   <li key={idx} className="text-sm text-gray-700 flex items-start">
-                    <span className="mr-2 mt-0.5 text-blue-500 font-bold">→</span>
+                    <span className="mr-2 mt-0.5 text-blue-500 font-bold">+</span>
                     <span>{pitch}</span>
                   </li>
                 ))}
@@ -143,10 +188,10 @@ export default function RecommendationCard({ candidate, metadata, requestedTalen
         )}
       </div>
 
-      {/* Caveats */}
-      {(candidate.semantic_fallback || candidate.demand_is_fallback || candidate.buyer_fit_is_fallback || isMock) && (
+      {/* Legacy Caveats (Fallback / Forensic) */}
+      {(!candidate.seller_pitch || Array.isArray(candidate.seller_pitch) || !candidate.seller_pitch.caveats?.length) && (candidate.semantic_fallback || candidate.demand_is_fallback || candidate.buyer_fit_is_fallback || isMock) && (
         <div className="bg-red-50 p-3 rounded-md border border-red-100 mt-2">
-           <h4 className="text-xs font-bold text-red-800 uppercase tracking-wider mb-1">Caveats to Disclose</h4>
+           <h4 className="text-xs font-bold text-red-800 uppercase tracking-wider mb-1">Caveats to Disclose (Telemetry)</h4>
            <div className="flex flex-col gap-1 text-xs text-red-700">
               {candidate.semantic_fallback && <p>• Semantic matching is currently using fallback data, not genuine similarity.</p>}
               {candidate.demand_is_fallback && <p>• Demand signal is global; territory-specific demand is unavailable.</p>}
@@ -199,3 +244,4 @@ export default function RecommendationCard({ candidate, metadata, requestedTalen
     </div>
   );
 }
+
