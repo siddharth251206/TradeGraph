@@ -252,7 +252,7 @@ class RecommendationPipeline:
                     if req_talent and any(x in title_talent for x in req_talent):
                         relevant_excl_ids.add(t.id)
                         continue
-                    if not req_talent and req_genres:
+                    if req_genres:
                         t_genres = [g.lower() for g in (t.genres or [])]
                         if any(g in t_genres for g in req_genres):
                             relevant_excl_ids.add(t.id)
