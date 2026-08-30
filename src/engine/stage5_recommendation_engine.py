@@ -73,7 +73,7 @@ def build_slate(
     eligible = [c for c in candidates if c.final_score > 0]
     for c in candidates:
         if c.final_score <= 0:
-            reason_str = c.explanations[0] if getattr(c, "explanations", None) else "Did not meet minimum relevance score threshold"
+            reason_str = " AND ".join(c.explanations) if getattr(c, "explanations", None) else "Did not meet minimum relevance score threshold"
             rejected.append({"title_id": c.title_id, "title_name": c.title_name, "reason": reason_str, "final_score": c.final_score})
 
     # Hard Gate: Explicit Talent

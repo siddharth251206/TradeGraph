@@ -621,7 +621,14 @@ class RecommendationPipeline:
             #  so fallback titles with 0.5 DO pass unless threshold > 0.5)
             if cand.semantic_match < self._scoring.min_semantic_score:
                 cand.final_score = 0.0
-                cand.explanations = ["Semantic match below minimum threshold"]
+                reasons = ["Semantic match below minimum threshold"]
+                if not getattr(cand, "talent_eligible", True):
+                    unmatched = getattr(cand, "unmatched_talent", [])
+                    if unmatched:
+                        reasons.append(f"Missing requested talent: {', '.join(unmatched)}")
+                    else:
+                        reasons.append("Did not match requested talent")
+                cand.explanations = reasons
             else:
                 cand.final_score = self._scoring.compute_final_score(cand)
 
