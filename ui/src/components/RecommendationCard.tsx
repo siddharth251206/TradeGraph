@@ -175,7 +175,7 @@ export default function RecommendationCard({ candidate, metadata, requestedTalen
         {/* Backward Compatibility for Array seller_pitch */}
         {candidate.seller_pitch && Array.isArray(candidate.seller_pitch) && candidate.seller_pitch.length > 0 && (
           <div>
-             <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">How I'd Pitch This</h4>
+             <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">How I&apos;d Pitch This</h4>
              <ul className="space-y-1">
                 {candidate.seller_pitch.map((pitch: string, idx: number) => (
                   <li key={idx} className="text-sm text-gray-700 flex items-start">
@@ -244,4 +244,5 @@ export default function RecommendationCard({ candidate, metadata, requestedTalen
     </div>
   );
 }
+
 
