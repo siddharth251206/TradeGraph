@@ -229,10 +229,38 @@ class RecommendationPipeline:
         eligible_ids = universe.eligible_title_ids
         result.total_eligible = len(eligible_ids)
         rights_by_title = {ev.title_id: ev for ev in universe.evaluations}
+        # Smart filtering of rights exclusions for UI relevance ("Heartbreakers")
+        # Only show titles that actually matched the requested talent, genres, or were explicitly named
+        excluded_ids = [ev.title_id for ev in universe.evaluations if not ev.is_eligible]
+        relevant_excl_ids = set(excluded_ids) # Default to all if no filter
+        if excluded_ids:
+            from src.db.models import Title
+            from src.engine.talent_matching import normalize_person_name
+            excl_titles = self._db.query(Title).filter(Title.id.in_(excluded_ids)).all()
+            
+            req_talent = [normalize_person_name(t) for t in (getattr(brief, "requested_talent", []) or [])]
+            req_genres = [g.lower() for g in (brief.genres or [])]
+            req_sim = [t.lower() for t in (brief.similarity_titles or [])]
+            
+            if req_talent or req_sim or req_genres:
+                relevant_excl_ids = set()
+                for t in excl_titles:
+                    if t.title and t.title.lower() in req_sim:
+                        relevant_excl_ids.add(t.id)
+                        continue
+                    title_talent = [normalize_person_name(x) for x in (t.cast_names or []) + getattr(t, "director_names", [])]
+                    if req_talent and any(x in title_talent for x in req_talent):
+                        relevant_excl_ids.add(t.id)
+                        continue
+                    if not req_talent and req_genres:
+                        t_genres = [g.lower() for g in (t.genres or [])]
+                        if any(g in t_genres for g in req_genres):
+                            relevant_excl_ids.add(t.id)
+                            
         result.rights_exclusions = [
             {"title_id": ev.title_id, "title": ev.title_name,
              "state": ev.resolution_state.value, "reason": ev.resolution_reason}
-            for ev in universe.evaluations if not ev.is_eligible
+            for ev in universe.evaluations if not ev.is_eligible and ev.title_id in relevant_excl_ids
         ]
 
         logger.info(
