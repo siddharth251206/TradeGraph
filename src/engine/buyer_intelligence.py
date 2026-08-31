@@ -1203,7 +1203,7 @@ class BuyerIntelligenceExtractor:
 
         t0 = time.perf_counter()
 
-        has_llm = self._provider in ("gemini", "ollama")
+        has_llm = self._provider in ("gemini", "ollama", "omniroute", "openai")
         use_llm_first = self._llm_first and has_llm
 
         llm_attempted = False
