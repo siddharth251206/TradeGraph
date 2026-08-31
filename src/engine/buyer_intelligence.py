@@ -1233,6 +1233,10 @@ class BuyerIntelligenceExtractor:
                     raw = _extract_with_ollama(transcript, self._base_url, self._model, self._timeout)
                     raw_output = raw.pop("_raw_output", None)
                     logger.info("Ollama LLM extraction complete", model=self._model)
+                elif self._provider in ("omniroute", "openai"):
+                    raw = _extract_with_openai_compatible(transcript, self._base_url, self._api_key, self._model, self._timeout)
+                    raw_output = raw.pop("_raw_output", None)
+                    logger.info(f"{self._provider.title()} LLM extraction complete", model=self._model)
                 else:
                     raise RuntimeError(f"Unexpected provider: {self._provider}")
 
