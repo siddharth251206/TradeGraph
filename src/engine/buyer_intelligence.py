@@ -423,6 +423,8 @@ Return ONLY a valid JSON object with these keys (omit any key not found or infer
   "sublicensing_required": true,
   "release_year_min": 2021,
   "release_year_max": null,
+  "episode_from": 1,
+  "episode_to": 10,
   "max_titles": 10,
   "title_requirements": "Specific title constraints not captured elsewhere (e.g. 'only A/U certified', 'minimum 2 hours runtime').",
   "urgency": "immediate OR near_term OR flexible OR unspecified. Extract from: 'need it immediately' → immediate, 'within a month' → near_term, 'no rush' → flexible. null/omit if not mentioned.",
@@ -451,8 +453,9 @@ Return ONLY a valid JSON object with these keys (omit any key not found or infer
     "rights_expiry_interest": "explicit|inferred|unknown"
   }},
   "unresolved": [
-    {{"field": "field_name", "raw_text": "what was said", "reason": "Why this is unresolved — contradiction, ambiguity, or conflicting buyer statements."}}
+    {{"field": "field_name", "raw_text": "what was said", "reason": "Why this is unresolved - contradiction, ambiguity, or conflicting buyer statements."}}
   ],
+  "unresolved_notes": ["List of any other genuinely ambiguous statements that couldn't be mapped"],
   "optional_fields_missing": ["territory", "platform", "language", "budget", "genres"],
   "confidence": 0.0
 }}
