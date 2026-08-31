@@ -544,6 +544,49 @@ def _extract_with_ollama(transcript: str, base_url: str, model: str, timeout: in
     return parsed
 
 
+
+def _extract_with_openai_compatible(transcript: str, base_url: str, api_key: str, model: str, timeout: int) -> dict:
+    """
+    Extract brief fields using an OpenAI-compatible REST API (like Omniroute).
+    """
+    import requests
+    
+    prompt = _build_prompt(transcript)
+    url = f"{base_url.rstrip('/')}/v1/chat/completions"
+    
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {api_key}"
+    }
+    
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": "You are a specialized metadata extraction AI. Respond with JSON only."},
+            {"role": "user", "content": prompt}
+        ],
+        "temperature": 0.0,
+        "max_tokens": 2048
+    }
+    
+    try:
+        response = requests.post(url, headers=headers, json=payload, timeout=timeout)
+        response.raise_for_status()
+        data = response.json()
+        raw_text = data["choices"][0]["message"]["content"].strip()
+    except Exception as exc:
+        raise RuntimeError(f"OpenAI-compatible API call failed: {exc}")
+        
+    raw_text = _strip_code_fences(raw_text)
+    
+    try:
+        parsed = json.loads(raw_text)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"OpenAI-compatible API returned invalid JSON: {exc}\nRaw output: {raw_text[:500]}")
+        
+    parsed["_raw_output"] = raw_text
+    return parsed
+
 def _build_prompt(transcript: str) -> str:
     """Build the extraction prompt with the current date injected."""
     today = date.today()
@@ -1238,6 +1281,9 @@ class BuyerIntelligenceExtractor:
                     elif self._provider == "ollama":
                         raw = _extract_with_ollama(transcript, self._base_url, self._model, self._timeout)
                         raw_output = raw.pop("_raw_output", None)
+                    elif self._provider == "omniroute" or self._provider == "openai":
+                        raw = _extract_with_openai_compatible(transcript, self._base_url, self._api_key, self._model, self._timeout)
+                        raw_output = raw.pop("_raw_output", None)
                     else:
                         raw = raw_rule
 
@@ -1353,9 +1399,9 @@ def get_extractor() -> BuyerIntelligenceExtractor:
         from src.config.settings import settings
         _extractor = BuyerIntelligenceExtractor(
             provider=settings.llm_provider,
-            api_key=settings.gemini_api_key or "",
+            api_key=settings.omniroute_api_key or settings.openai_api_key or settings.gemini_api_key or "",
             base_url=settings.llm_base_url,
-            model=settings.llm_model if settings.llm_provider == "ollama" else settings.buyer_intelligence_model,
+            model=settings.llm_model if settings.llm_provider in ("ollama", "omniroute", "openai") else settings.buyer_intelligence_model,
             timeout=settings.buyer_intelligence_timeout_seconds,
             llm_first=settings.llm_first_extraction,
         )

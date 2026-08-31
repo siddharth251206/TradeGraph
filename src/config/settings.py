@@ -66,6 +66,8 @@ class Settings(BaseSettings):
     # Set GEMINI_API_KEY to enable LLM-based extraction.
     # If unset, the rule-based extractor is used (no external API calls).
     gemini_api_key: str = ""
+    openai_api_key: str = ""
+    omniroute_api_key: str = ""
     buyer_intelligence_model: str = "gemini-1.5-flash"
     buyer_intelligence_timeout_seconds: int = 15
     # Max tokens for extraction context window
