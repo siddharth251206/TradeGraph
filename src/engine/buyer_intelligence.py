@@ -733,10 +733,6 @@ def _validate_extraction(
     genres = [g.title() for g in _parse_list("genres")]
     positive_preferences = _parse_list("positive_preferences")
     requested_talent = _parse_list("requested_talent")
-    if not requested_talent:
-        # Fall back: pull person names from positive_preferences
-        from src.engine.talent_matching import is_likely_person_name
-        requested_talent = [p for p in positive_preferences if is_likely_person_name(p)]
     negative_preferences = _parse_list("negative_preferences")
     subtitles_required = _parse_list("subtitles_required") or None
     dubbing_required = _parse_list("dubbing_required") or None
