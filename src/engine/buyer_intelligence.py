@@ -1119,7 +1119,71 @@ def _needs_llm_escalation(
 # Main extractor (Iteration 1: LLM-first)
 # ---------------------------------------------------------------------------
 
+
+def _run_llm_with_reflection(provider, transcript, api_key, base_url, model, timeout):
+    """
+    Runs the LLM extraction with a self-correction/reflection loop (max 3 attempts).
+    If Pydantic validation or custom heuristics fail, it sends the errors back to the LLM.
+    """
+    max_attempts = 3
+    reflection_context = ""
+    last_raw = None
+    
+    for attempt in range(max_attempts):
+        current_transcript = transcript
+        if reflection_context:
+            current_transcript = transcript + f"\n\n[SYSTEM NOTICE: Your previous JSON output had the following errors. Please correct them in your new output:\n{reflection_context}]"
+            
+        try:
+            if provider == "gemini":
+                raw = _extract_with_llm(current_transcript, api_key, model, timeout)
+            elif provider == "ollama":
+                raw = _extract_with_ollama(current_transcript, base_url, model, timeout)
+            elif provider in ("omniroute", "openai"):
+                raw = _extract_with_openai_compatible(current_transcript, base_url, api_key, model, timeout)
+            else:
+                raise RuntimeError(f"Unexpected provider: {provider}")
+                
+            last_raw = raw
+            
+            # Run heuristic and schema validations
+            validation_errors = []
+            
+            # Heuristic 1: Suspicious talent (non-human words)
+            if _has_suspicious_talent(raw):
+                validation_errors.append("You placed abstract concepts, vibes, or genres into 'requested_talent'. 'requested_talent' must ONLY contain human names (e.g., 'Tom Cruise'). Move abstract concepts to 'semantic_intent' or 'content_preferences'.")
+            
+            # Heuristic 2: Pydantic parsing
+            _, p_errors, _, _, _ = _validate_extraction(raw)
+            if p_errors:
+                validation_errors.extend(p_errors)
+                
+            if not validation_errors:
+                if attempt > 0:
+                    logger.info("LLM Self-Correction successful", attempts=attempt+1)
+                return raw
+                
+            # If we have errors, build reflection context for the next loop
+            reflection_context = "\n".join(f"- {e}" for e in validation_errors)
+            logger.warning("LLM Reflection triggered", attempt=attempt+1, errors=validation_errors)
+            
+        except Exception as exc:
+            # If the API call itself crashes (e.g. 400 Bad Request, timeout), we shouldn't retry with reflection, 
+            # because it's an infrastructure error, not a JSON schema error.
+            if "invalid JSON" in str(exc):
+                reflection_context = f"- You returned invalid JSON. Make sure you output ONLY valid JSON without markdown fences.\nError: {exc}"
+                logger.warning("LLM Reflection triggered (Invalid JSON)", attempt=attempt+1)
+            else:
+                raise exc
+                
+    logger.warning("LLM failed to self-correct after max attempts", errors=reflection_context)
+    # If we exhaust retries, return the last raw output and let the main engine fallback catch the validation errors
+    if last_raw:
+        return last_raw
+    raise RuntimeError(f"LLM extraction failed after {max_attempts} reflection attempts: {reflection_context}")
+
 class BuyerIntelligenceExtractor:
+
     """
     Stage 1 — Buyer Intelligence Extractor.
 
@@ -1226,20 +1290,9 @@ class BuyerIntelligenceExtractor:
             )
 
             try:
-                if self._provider == "gemini":
-                    raw = _extract_with_llm(transcript, self._api_key, self._model, self._timeout)
-                    raw_output = raw.pop("_raw_output", None)
-                    logger.info("Gemini LLM extraction complete", model=self._model)
-                elif self._provider == "ollama":
-                    raw = _extract_with_ollama(transcript, self._base_url, self._model, self._timeout)
-                    raw_output = raw.pop("_raw_output", None)
-                    logger.info("Ollama LLM extraction complete", model=self._model)
-                elif self._provider in ("omniroute", "openai"):
-                    raw = _extract_with_openai_compatible(transcript, self._base_url, self._api_key, self._model, self._timeout)
-                    raw_output = raw.pop("_raw_output", None)
-                    logger.info(f"{self._provider.title()} LLM extraction complete", model=self._model)
-                else:
-                    raise RuntimeError(f"Unexpected provider: {self._provider}")
+                raw = _run_llm_with_reflection(self._provider, transcript, self._api_key, self._base_url, self._model, self._timeout)
+                raw_output = raw.pop("_raw_output", None)
+                logger.info(f"{self._provider.title()} LLM extraction complete", model=self._model)
 
                 mode = ExtractionMode.LLM
                 extraction_model = self._model
@@ -1283,14 +1336,8 @@ class BuyerIntelligenceExtractor:
                 )
 
                 try:
-                    if self._provider == "gemini":
-                        raw = _extract_with_llm(transcript, self._api_key, self._model, self._timeout)
-                        raw_output = raw.pop("_raw_output", None)
-                    elif self._provider == "ollama":
-                        raw = _extract_with_ollama(transcript, self._base_url, self._model, self._timeout)
-                        raw_output = raw.pop("_raw_output", None)
-                    elif self._provider == "omniroute" or self._provider == "openai":
-                        raw = _extract_with_openai_compatible(transcript, self._base_url, self._api_key, self._model, self._timeout)
+                    if self._provider in ("gemini", "ollama", "omniroute", "openai"):
+                        raw = _run_llm_with_reflection(self._provider, transcript, self._api_key, self._base_url, self._model, self._timeout)
                         raw_output = raw.pop("_raw_output", None)
                     else:
                         raw = raw_rule
