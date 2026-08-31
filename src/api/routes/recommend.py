@@ -156,13 +156,8 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
     from src.config.settings import settings
 
     try:
-        extractor = BuyerIntelligenceExtractor(
-            provider=settings.llm_provider,
-            api_key=settings.gemini_api_key,
-            base_url=settings.llm_base_url,
-            model=settings.llm_model if settings.llm_provider == "ollama" else settings.buyer_intelligence_model,
-            timeout=settings.buyer_intelligence_timeout_seconds
-        )
+        from src.engine.buyer_intelligence import get_extractor
+        extractor = get_extractor()
         
         # Log startup verification if using Ollama
         if settings.llm_provider == "ollama":
