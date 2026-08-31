@@ -392,6 +392,7 @@ CRITICAL RULES:
 11. Talent: "Shah Rukh Khan and Salman Khan" → ALL. "Shah Rukh Khan or Salman Khan" → ANY. "Either/or" → ANY. "Both/and" → ALL. If ambiguous preference ("preferably Shah Rukh Khan"), use unresolved_notes.
 12. If a requirement is genuinely ambiguous or contradictory and unresolved by the conversation, add it to unresolved_notes — do NOT guess.
 13. Omitted optional fields are NOT unresolved. Only add to unresolved if the conversation raised it but didn't resolve it.
+14. TALENT EXTRACTION: Never confuse semantic themes with talent. "Mind-bending", "Action-packed", or "Premium" are NOT talent. Talent must only contain the names of actual people (e.g. "Ranveer Singh", "Tom Cruise"). Put abstract vibes in positive_preferences or semantic_intent instead.
 
 Today's date: {current_date}
 
@@ -409,7 +410,7 @@ Return ONLY a valid JSON object with these keys (omit any key not found or infer
   "content_preferences": "Free-text summary of buyer content preferences for semantic search. Include genre context, thematic descriptions, audience context. This is the primary semantic search input — make it rich. null if nothing meaningful to say.",
   "similarity_titles": ["Reference titles the buyer used as similarity anchors (e.g. 'something like Pathaan', 'in the style of RRR'). Include only titles buyer referenced for similarity intent."],
   "positive_preferences": ["Specific positive themes, attributes, or preferences explicitly stated by buyer."],
-  "requested_talent": ["Actors or directors the buyer explicitly requested. Full names as stated."],
+  "requested_talent": ["STRICT RULE: ONLY include actual human names (actors, directors, producers) here. NEVER put abstract concepts, vibes, themes, or non-human entities here. Example: 'Prabhas', 'Christopher Nolan'. Empty list if no specific person is named."],
   "talent_match_type": "ALL if buyer requires all named talent (both/and), ANY if any of them is fine (either/or). Default: ALL",
   "negative_preferences": ["Explicit exclusions or rejections stated by buyer. Only include when buyer clearly rejects something."],
   "audience_description": "Target audience description if buyer stated one (e.g. 'family audience', '18-35 urban demographic').",
