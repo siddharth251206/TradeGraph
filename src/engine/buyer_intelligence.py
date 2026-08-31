@@ -360,7 +360,7 @@ _EXTRACTION_PROMPT = """You are a Buyer Intelligence system for a B2B content li
 Your task: extract structured commercial intent from the buyer-seller conversation transcript below.
 
 SPEAKER ROLES:
-- Lines starting with "Seller:" or "S:" are the seller. They may suggest titles, ask questions, or offer recommendations.
+- Lines starting with "Seller:" or "S:" are the seller.
 - Lines starting with "Buyer:" or "B:" are the buyer. Their explicit statements define requirements.
 - Unlabeled text is treated as buyer intent.
 
@@ -368,89 +368,89 @@ CRITICAL EXTRACTION RULES:
 
 1. BUYER INTENT IS AUTHORITATIVE
    - Explicit buyer statements define requirements.
-   - Seller statements are context ONLY. If the seller suggests something, DO NOT extract it unless the buyer explicitly accepts/confirms it.
-   - E.g. Seller: "We have Pathaan." Buyer: "Interesting." -> DO NOT extract Pathaan as a similarity title.
-   - E.g. Seller: "Are you looking for exclusive rights?" Buyer: "Yes." -> exclusivity = "Exclusive".
+   - Seller questions: A buyer's answer to a seller question establishes a requirement (E.g. Seller: "Do you need exclusive rights?" Buyer: "Yes." -> exclusivity = "Exclusive").
+   - Seller suggestions: Seller suggestions are NEVER requirements merely because the buyer acknowledges them with vague language like "interesting", "maybe", or "sounds good". DO NOT extract them unless explicitly confirmed.
 
-2. LATER STATEMENTS
-   - A later buyer statement overrides an earlier statement ONLY when it explicitly retracts, replaces, or contradicts it.
-   - Distinguish between replacement ("Actually, forget action") vs addition ("Also looking for comedy").
+2. LATER BUYER STATEMENTS
+   - Explicit replacement: "Actually, forget action, I want comedy." (Replace genres)
+   - Explicit contradiction: "I said no horror, but I changed my mind." (Remove negative preference)
+   - Addition: "Also looking for comedy." (Append to genres)
+   - Clarification: "When I said action, I meant martial arts." (Refine)
+   - Unresolved ambiguity: Buyer contradicts themselves without resolving it. (Put in `unresolved_notes`)
+   - Overrides only happen when the buyer clearly retracts/replaces/contradicts an earlier statement.
 
-3. NO INVENTED DEFAULTS (UNKNOWN vs FALSE)
-   - Do NOT populate a commercial field (budget, territory, platform, exclusivity, max titles, bundle intent, sublicensing, urgency, release years) merely because the schema example contains a value.
-   - If a boolean field is NOT explicitly discussed (e.g. future_availability_ok, bundle_intent, rights_expiry_interest), OMIT the key entirely. Do not assume false means "not discussed". Omit it if it's unknown.
+3. NO INVENTED DEFAULTS (UNKNOWN != FALSE)
+   - Do NOT populate a commercial field (budget, territory, platform, exclusivity, max titles, bundle intent, sublicensing, urgency, release years) unless EXPLICITLY stated or unambiguously confirmed.
+   - NOT MENTIONED != FALSE. NOT MENTIONED != ZERO. NOT MENTIONED != DEFAULT VALUE.
+   - If a boolean field is not discussed (e.g. future_availability_ok, bundle_intent, rights_expiry_interest, sublicensing_required), OMIT the key entirely.
 
 4. HARD REQUIREMENTS vs PREFERENCES
-   - Distinguish between a hard gate ("We need 100% exclusive") and a soft preference ("I'd like something exclusive if possible").
-   - Put soft thematic preferences into content_preferences or positive_preferences. Do not force them into hard taxonomies like genres unless the buyer named the genre category.
+   - Distinguish between a hard gate ("We need 100% exclusive", "Must be US territory") and a soft preference ("I'd like something exclusive if possible").
+   - Put soft thematic preferences into `content_preferences` or `positive_preferences`. Do not force them into hard taxonomies like `genres` unless the buyer firmly names the genre category.
 
 5. SEMANTIC INTENT
-   - Preserve the buyer's thematic/content intent exactly.
-   - "mind-bending philosophical sci-fi with huge production value" belongs in semantic_intent or content_preferences. Do NOT invent a genre called "philosophical".
+   - Preserve the buyer's thematic/content intent faithfully. Do not enrich or paraphrase with concepts that were not actually expressed.
+   - "mind-bending philosophical sci-fi" belongs in `semantic_intent` or `content_preferences`.
 
 6. SIMILARITY TITLES
-   - A title becomes a similarity_titles anchor ONLY when the buyer uses it as a reference.
-   - E.g. "Something like Inception" -> similarity_titles = ["Inception"].
+   - A title becomes a `similarity_titles` anchor ONLY when the buyer uses it as a reference ("Something like Inception").
 
-7. TALENT EXTRACTION
-   - ONLY actual human people (actors, directors, producers) belong in 
-equested_talent.
-   - NEVER put themes, genres, characters, studios, franchises, or abstract qualities in 
-equested_talent.
-   - 	alent_match_type: "ALL" if buyer requires ALL named talent (e.g. "both X and Y"). "ANY" if any is fine (e.g. "X or Y"). Default to "ALL" if ambiguous.
+7. TALENT EXTRACTION & MATCHING
+   - ONLY actual human people belong in `requested_talent`. NEVER themes or abstract qualities.
+   - `talent_match_type`: If multiple people are named, output "ALL" only if the buyer clearly wants a package/title with ALL of them. Output "ANY" if any of them is fine. If the relationship is ambiguous, output "ANY" (to avoid dangerous over-filtering) and log the ambiguity in `unresolved_notes`.
 
 8. NEGATIVE PREFERENCES
-   - ONLY extract something as a 
-egative_preferences when the buyer actually rejects/avoids it ("No horror").
+   - ONLY extract a `negative_preferences` when the buyer actually rejects/avoids it ("No horror").
    - "Not necessarily horror" or "Horror could work" is NOT a negative preference.
 
 9. BUDGET
-   - Preserve numeric amount and currency separately. "up to " -> hard_budget_cap. "around " -> soft_budget_target.
+   - Preserve numeric amount and currency separately. "up to $4m" -> hard_budget_cap. "around $4m" -> soft_budget_target.
    - Do not convert currencies. Do not invent currencies.
 
 10. TEMPORAL
     - Use {current_date} as the reference date for "next month", "last 3 years", etc.
     - "last 3 years" -> release_year_min = {current_year_minus_3}
+    - "immediately" -> urgency = "immediate"
 
 Today's date: {current_date}
 
-Return ONLY a valid JSON object with these keys. OMIT any key that is not found or not inferable from the conversation. Do NOT return null unless specifically instructed; simply omit the key.
+Return ONLY a valid JSON object with these keys. OMIT any key that is not found or not inferable from the conversation. Do NOT return null unless specifically instructed; simply omit the key. Do NOT use the type descriptions below as literal values.
 
 {{
-  "buyer_name": "Buyer company or person name if mentioned. Omit if not stated.",
-  "territory": "ISO 3166-1 alpha-2 code (e.g. AE, IN, GB, US, NG). Omit if not stated.",
-  "platform": "One of: SVOD, AVOD, LINEAR, PAY_TV, THEATRICAL, FAST, ALL. Omit if not stated.",
-  "channel_name": "Specific channel name if mentioned. Omit otherwise.",
-  "language": "Primary audio language if stated. Omit if not stated.",
-  "subtitles_required": ["list of subtitle languages if explicitly required. Omit otherwise."],
-  "dubbing_required": ["list of dubbing languages if explicitly required. Omit otherwise."],
-  "genres": ["Explicit genre categories the buyer named (e.g. 'action', 'comedy'). Omit if not mentioned."],
-  "semantic_intent": "Thematic, emotional, or stylistic intent. Use for similarity intent or vibe descriptions. Omit if not applicable.",
-  "content_preferences": "Free-text summary of buyer content preferences for semantic search. Omit if nothing meaningful to say.",
-  "similarity_titles": ["Reference titles the buyer used as similarity anchors. Omit if none."],
-  "positive_preferences": ["Specific positive themes, attributes, or preferences explicitly stated by buyer. Omit if none."],
-  "requested_talent": ["STRICT RULE: ONLY actual human names. NEVER abstract concepts. Omit if no person is named."],
-  "talent_match_type": "ALL or ANY. Default ALL if requested_talent is populated.",
-  "negative_preferences": ["Explicit exclusions or rejections stated by buyer. Omit if none."],
-  "audience_description": "Target audience description if buyer stated one. Omit if none.",
-  "budget_max": 500000.0,
-  "budget_currency": "ISO 4217 currency code (USD, INR, AED, GBP, etc.). Omit if budget_max is omitted.",
-  "budget_type": "hard_budget_cap OR soft_budget_target OR unknown. Omit if budget_max is omitted.",
-  "rights_start": "YYYY-MM-DD if buyer stated when rights should start. Omit otherwise.",
-  "rights_end": "YYYY-MM-DD if buyer stated when rights should end. Omit otherwise.",
-  "exclusivity": "Exclusive OR Non-Exclusive. Omit if not stated.",
-  "sublicensing_required": true,
-  "release_year_min": 2021,
-  "release_year_max": 2024,
-  "episode_from": 1,
-  "episode_to": 10,
-  "max_titles": 10,
-  "title_requirements": "Specific title constraints not captured elsewhere. Omit if none.",
-  "urgency": "immediate OR near_term OR flexible. Omit if not mentioned.",
-  "rights_expiry_interest": true,
-  "future_availability_ok": true,
-  "bundle_intent": true,
-  "bundle_size_preference": 5,
+  "buyer_name": "String (e.g., 'Netflix'). Omit if not stated.",
+  "territory": "ISO 3166-1 alpha-2 code (e.g., 'US', 'IN'). Omit if not stated.",
+  "platform": "String (SVOD, AVOD, LINEAR, PAY_TV, THEATRICAL, FAST, ALL). Omit if not stated.",
+  "channel_name": "String. Omit otherwise.",
+  "language": "String (e.g., 'Hindi'). Omit if not stated.",
+  "subtitles_required": ["List of strings. Omit otherwise."],
+  "dubbing_required": ["List of strings. Omit otherwise."],
+  "genres": ["List of explicitly named genre categories (e.g. 'Action'). Omit if not mentioned."],
+  "semantic_intent": "String preserving thematic/emotional intent. Omit if not applicable.",
+  "content_preferences": "String summary of buyer content preferences. Omit if nothing meaningful to say.",
+  "similarity_titles": ["List of reference titles. Omit if none."],
+  "positive_preferences": ["List of specific positive themes explicitly stated. Omit if none."],
+  "requested_talent": ["STRICT RULE: ONLY actual human names. Omit if no person is named."],
+  "talent_match_type": "String (ALL or ANY). Use ANY if ambiguous. Omit if no talent.",
+  "negative_preferences": ["List of explicit exclusions. Omit if none."],
+  "audience_description": "String. Omit if none.",
+  "budget_max": "Float numeric value (e.g., 4000000.0). Omit if not explicitly stated.",
+  "budget_currency": "String ISO 4217 code (e.g., 'USD'). Omit if budget_max is omitted.",
+  "budget_type": "String (hard_budget_cap OR soft_budget_target OR unknown). Omit if budget_max is omitted.",
+  "rights_start": "String YYYY-MM-DD. Omit otherwise.",
+  "rights_end": "String YYYY-MM-DD. Omit otherwise.",
+  "exclusivity": "String (Exclusive OR Non-Exclusive). Omit if not stated.",
+  "sublicensing_required": "Boolean (true/false). Omit if not explicitly discussed.",
+  "release_year_min": "Integer. Omit if not stated.",
+  "release_year_max": "Integer. Omit if not stated.",
+  "episode_from": "Integer. Omit if not stated.",
+  "episode_to": "Integer. Omit if not stated.",
+  "max_titles": "Integer. Omit if not stated.",
+  "title_requirements": "String for specific title constraints. Omit if none.",
+  "urgency": "String (immediate OR near_term OR flexible). Omit if not mentioned.",
+  "rights_expiry_interest": "Boolean (true). Omit if not explicitly requested.",
+  "future_availability_ok": "Boolean (true). Omit if not explicitly requested.",
+  "bundle_intent": "Boolean (true). Omit if not explicitly requested.",
+  "bundle_size_preference": "Integer. Omit if not explicitly stated.",
   "provenance": {{
     "territory": "explicit|inferred|unknown",
     "platform": "explicit|inferred|unknown",
@@ -476,7 +476,7 @@ Return ONLY a valid JSON object with these keys. OMIT any key that is not found 
   ],
   "unresolved_notes": ["List of any other genuinely ambiguous statements that couldn't be mapped"],
   "optional_fields_missing": ["territory", "platform", "language", "budget", "genres"],
-  "confidence": 0.0
+  "confidence": "Float between 0.0 and 1.0"
 }}
 
 TRANSCRIPT:
