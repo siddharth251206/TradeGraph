@@ -299,9 +299,9 @@ def phase_1b_embeddings(db, title_id_map: dict) -> int:
     """Use Content Analysis movies_analysis as embedding source text."""
     log.info("=== Phase 1B: Embeddings from Content Analysis ===")
 
-    from sentence_transformers import SentenceTransformer
-    model = SentenceTransformer("all-MiniLM-L6-v2")
-    log.info("Embedding model loaded: all-MiniLM-L6-v2")
+    from sentence_transformers import MultiVectorEncoder
+    model = MultiVectorEncoder("answerdotai/answerai-colbert-small-v1")
+    log.info("Embedding model loaded: answerdotai/answerai-colbert-small-v1 (MultiVectorEncoder)")
 
     _, rows = _read_csv_skip_preamble(FILE_ANALYSIS, 1)
 
@@ -332,7 +332,8 @@ def phase_1b_embeddings(db, title_id_map: dict) -> int:
         else:
             embedding_source = "content_analysis.movies_analysis"
 
-        vector = model.encode(analysis_text, normalize_embeddings=True)
+        # MultiVectorEncoder returns a [seq_len, dim] array
+        vector = model.encode(analysis_text)
         vector_list = vector.tolist()
 
         # Collect all F6 structured fields into source_metadata
@@ -971,8 +972,8 @@ def clear_mock_data(db, crm_db):
     for tbl in [
         "recommendation_feedback",
         "recommendation_results",
-        "recommendation_requests",
         "conversations",
+        "recommendation_requests",
         "demand_features",
         "demand_signals",
         "buyer_profiles",
@@ -980,6 +981,8 @@ def clear_mock_data(db, crm_db):
         "rights_evaluation_log",
         "rights_audit_log",
         "rights_records",
+        "rights_availability",
+        "rights_units",
         "titles_source_map",
         "titles",
     ]:

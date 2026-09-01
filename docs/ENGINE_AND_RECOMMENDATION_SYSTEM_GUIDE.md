@@ -381,7 +381,7 @@ The engine adheres to a rigorous "fail-closed" philosophy. Missing or contradict
 
 ---
 
-## 21. ONE-PAGE CEO SUMMARY
+## 21. ONE-PAGE SUMMARY
 
 **What makes this recommendation engine different from simply asking an LLM which movies to recommend?**
 

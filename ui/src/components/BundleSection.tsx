@@ -1,7 +1,7 @@
 import React from 'react';
 import RecommendationCard from './RecommendationCard';
 
-export default function BundleSection({ bundle, metadata, requestedTalent }: { bundle: any, metadata?: any, requestedTalent?: string[] }) {
+export default function BundleSection({ bundle, metadata, requestedTalent, requestId }: { bundle: any, metadata?: any, requestedTalent?: string[], requestId?: string }) {
   if (!bundle) return null;
 
   return (
@@ -52,6 +52,7 @@ export default function BundleSection({ bundle, metadata, requestedTalent }: { b
           {bundle.titles?.map((candidate: any, idx: number) => (
              <RecommendationCard
                 key={candidate.title_id || idx}
+                requestId={requestId}
                 candidate={candidate}
                 metadata={metadata}
                 requestedTalent={requestedTalent}

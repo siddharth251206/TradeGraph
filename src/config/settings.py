@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     # --- Embedding Model ---
-    embedding_model: str = "all-MiniLM-L6-v2"
+    embedding_model: str = "answerdotai/answerai-colbert-small-v1"
     embedding_dim: int = 384
 
     # --- Adapter API Keys ---

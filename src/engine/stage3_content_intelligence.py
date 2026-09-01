@@ -1,4 +1,4 @@
-﻿import json
+import json
 import structlog
 import numpy as np
 
@@ -12,10 +12,10 @@ _title_names_map = {}
 
 def load_embedding_model(model_name: str = "all-MiniLM-L6-v2") -> None:
     global _embedding_model
-    from sentence_transformers import SentenceTransformer
+    from sentence_transformers import MultiVectorEncoder
 
     logger.info("Loading embedding model", model=model_name)
-    _embedding_model = SentenceTransformer(model_name)
+    _embedding_model = MultiVectorEncoder(model_name)
     logger.info("Embedding model loaded", model=model_name)
 
 
@@ -53,11 +53,11 @@ def load_title_embeddings(db_session) -> int:
             vec = np.asarray(raw, dtype=np.float32)
         except (ValueError, TypeError):
             continue
-        if vec.ndim != 1 or vec.size == 0:
+        if vec.ndim != 2 or vec.size == 0:
             continue
         if expected_dim is None:
-            expected_dim = vec.size
-        elif vec.size != expected_dim:
+            expected_dim = vec.shape[1]
+        elif vec.shape[1] != expected_dim:
             continue
         
         ids.append(row.id)
@@ -72,12 +72,8 @@ def load_title_embeddings(db_session) -> int:
         return 0
 
     _title_ids = ids
-    _embedding_matrix = np.stack(vectors)
+    _embedding_matrix = vectors
     _title_names_map = names_map
-
-    norms = np.linalg.norm(_embedding_matrix, axis=1, keepdims=True)
-    norms = np.where(norms == 0, 1, norms)
-    _embedding_matrix = _embedding_matrix / norms
 
     logger.info("Title embeddings loaded", count=len(ids))
     return len(ids)
@@ -88,27 +84,23 @@ def embed_brief(text: str, similarity_titles: list[str] = None) -> np.ndarray:
         raise RuntimeError("Embedding model not loaded. Call load_embedding_model() at startup.")
 
     normalized = " ".join(text.lower().split())
-    vector = _embedding_model.encode(normalized, normalize_embeddings=True)
-    vector = vector.astype(np.float32)
 
-    # Iteration 3: similarity_titles blending
-    if similarity_titles and _embedding_matrix is not None:
-        blend_vectors = []
+    # Iteration 3: similarity_titles blending (using Option B: text concatenation)
+    if similarity_titles:
+        valid_titles = []
         for t in similarity_titles:
             norm_name = str(t).strip().lower()
-            idx = _title_names_map.get(norm_name)
-            if idx is not None:
-                blend_vectors.append(_embedding_matrix[idx])
-        
-        if blend_vectors:
-            # We average the text vector and the reference titles vectors
-            avg_refs = np.mean(blend_vectors, axis=0)
-            # Blend 50% text, 50% references (or adjust as needed)
-            vector = 0.5 * vector + 0.5 * avg_refs
-            # Re-normalize
-            v_norm = np.linalg.norm(vector)
-            if v_norm > 0:
-                vector = vector / v_norm
+            if norm_name in _title_names_map:
+                valid_titles.append(str(t).strip())
+        if valid_titles:
+            normalized += " " + " ".join(valid_titles)
+
+    vector = _embedding_model.encode(normalized)
+    if hasattr(vector, 'cpu'):
+        vector = vector.cpu().numpy()
+    elif isinstance(vector, list):
+        vector = np.array(vector)
+    vector = vector.astype(np.float32)
 
     return vector
 
@@ -128,19 +120,32 @@ def semantic_search(
     if not indices:
         return []
 
-    idx_array = np.array(indices)
-    sub_matrix = _embedding_matrix[idx_array]
     sub_ids = [_title_ids[i] for i in indices]
 
-    similarities = sub_matrix @ brief_embedding
+    # Compute MaxSim
+    similarities = []
+    for i in indices:
+        doc_emb = _embedding_matrix[i]
+        # MaxSim: max similarity over document tokens for each query token, then sum
+        sim_matrix = brief_embedding @ doc_emb.T
+        raw_score = float(sim_matrix.max(axis=1).sum())
+        
+        # Normalize to 0-1 scale by dividing by the number of query tokens
+        # (Assuming embeddings are L2 normalized, max similarity per token is 1.0)
+        num_query_tokens = brief_embedding.shape[0]
+        score = max(0.0, min(1.0, raw_score / max(1, num_query_tokens)))
+        
+        similarities.append(score)
+    
+    similarities_arr = np.array(similarities)
 
     n_semantic = max(1, int(top_k * (1 - exploration_fraction)))
     n_explore = top_k - n_semantic
 
-    sorted_indices = np.argsort(similarities)[::-1]
+    sorted_indices = np.argsort(similarities_arr)[::-1]
 
     semantic_results = [
-        (sub_ids[i], float(similarities[i]))
+        (sub_ids[i], float(similarities_arr[i]))
         for i in sorted_indices[:n_semantic]
     ]
 
@@ -150,7 +155,7 @@ def semantic_search(
         n_sample = min(n_explore, len(explore_pool))
         explore_indices = random.sample(explore_pool, n_sample)
         explore_results = [
-            (sub_ids[i], float(similarities[i]))
+            (sub_ids[i], float(similarities_arr[i]))
             for i in explore_indices
         ]
     else:
@@ -163,7 +168,7 @@ def semantic_search(
         available=len(available_title_ids),
         semantic=len(semantic_results),
         exploration=len(explore_results),
-        top_score=float(similarities[sorted_indices[0]]) if len(sorted_indices) > 0 else 0,
+        top_score=float(similarities_arr[sorted_indices[0]]) if len(sorted_indices) > 0 else 0,
     )
 
     return results

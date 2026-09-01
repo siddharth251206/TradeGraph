@@ -32,9 +32,6 @@ def build_slate(
     slate: Slate,
     scoring_config: ScoringConfig,
     title_embeddings: dict[int, list[float]] | None = None,
-    anchor_min_score: float = 0.75,
-    filler_max_fraction: float = 0.30,
-    max_same_genre: float = 0.50,
     max_similarity: float = 0.95,
 ) -> Slate:
     """Slate builder with strategic bundle support.
@@ -191,9 +188,9 @@ def build_slate(
         # PARTIAL_MATCH: Moderate semantic relevance OR partial genre match
         elif is_moderate_semantic or is_partial_genre:
             candidate.slate_role = "partial_match"
-        # FILLER: Low relevance, appended only because slate was empty and it's legally eligible
+        # COMMERCIAL_ALTERNATIVE: Low relevance, appended only because slate was empty and it's legally eligible
         else:
-            candidate.slate_role = "filler"
+            candidate.slate_role = "commercial_alternative"
 
     if has_talent_req and len(selected) < max_titles:
         slate.fallback_warning = "Requested talent universe is limited. Only showing titles that strictly match."
@@ -224,6 +221,6 @@ def build_slate(
         "Slate built",
         total=len(selected),
         roles={r: sum(1 for c in selected if c.slate_role == r)
-               for r in ("anchor", "direct_match", "partial_match", "filler", "exploration")},
+               for r in ("anchor", "direct_match", "partial_match", "commercial_alternative", "exploration")},
     )
     return slate

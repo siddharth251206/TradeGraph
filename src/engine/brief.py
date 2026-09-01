@@ -450,6 +450,29 @@ class StructuredBrief(BaseModel):
             return "ALL"  # Safe default — never reject a brief for this
         return normalized
 
+    @field_validator("budget_type", mode="before")
+    @classmethod
+    def validate_budget_type_enum(cls, v: str | BudgetConstraintType) -> str | BudgetConstraintType:
+        """Fix LLM hallucinating the python enum key instead of value."""
+        if isinstance(v, str):
+            val = v.upper().strip()
+            if val == "HARD_CAP":
+                return BudgetConstraintType.HARD_CAP
+            elif val == "SOFT_TARGET":
+                return BudgetConstraintType.SOFT_TARGET
+        return v
+
+    @field_validator("platform", mode="before")
+    @classmethod
+    def validate_platform_enum(cls, v: str | RightsType | None) -> str | RightsType | None:
+        """Fix LLM hallucinating the python enum class name."""
+        if isinstance(v, str):
+            val = v.upper().strip()
+            if val.startswith("RIGHTSTYPE."):
+                return val.replace("RIGHTSTYPE.", "")
+        return v
+
+
     # -----------------------------------------------------------------------
     # Provenance (set by Stage 1 — Buyer Intelligence)
     # -----------------------------------------------------------------------

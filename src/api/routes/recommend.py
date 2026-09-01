@@ -15,6 +15,7 @@ import sys
 
 from src.api.schemas.recommend import (
     BuyerAccountSummary,
+    FactorExplanation,
     LatencyBreakdown,
     RecommendationMetadata,
     RecommendRequest,
@@ -79,16 +80,13 @@ def print_demo_report(query: str, brief: StructuredBrief, res, db: Session):
                 print(f"   - {exp}", file=sys.stdout)
 
     print_header("5. WHY NOT?")
-    if res.rights_exclusions:
-        print("Excluded titles (Rights/Legal):", file=sys.stdout)
-        for excl in res.rights_exclusions[:2]:
-            from src.db.models import Title
-            tm = db.query(Title).filter(Title.id == excl['title_id']).first()
-            title_name = tm.title if tm else f"Title ID {excl['title_id']}"
-            print(f"\n{title_name}", file=sys.stdout)
-            print(f"  [X] {excl['reason']}", file=sys.stdout)
+    rejected_cands = res.slate.bundle_rejected_candidates or res.slate.stage5_rejected_candidates or []
+    if rejected_cands:
+        print("Rejected Candidates (WHY NOT):", file=sys.stdout)
+        for cand in rejected_cands[:5]:
+            print(f"- {cand['title_name']}: {cand['reason']}", file=sys.stdout)
     else:
-        print("No titles were legally excluded.", file=sys.stdout)
+        print("No candidates were rejected during scoring.", file=sys.stdout)
 
     print_header("6. PIPELINE")
     print(f"Latency: {res.total_ms} ms", file=sys.stdout)
@@ -154,43 +152,71 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
     unresolved_requirements: list[dict] = []
 
     from src.config.settings import settings
+    from src.engine.brief import StructuredBrief
+    from src.engine.buyer_intelligence import BriefExtractionResult
 
-    try:
-        from src.engine.buyer_intelligence import get_extractor
-        extractor = get_extractor()
-        
-        # Log startup verification if using Ollama
-        if settings.llm_provider == "ollama":
-            logger.info("Initializing LLM", provider=settings.llm_provider, model=settings.llm_model, endpoint=settings.llm_base_url, enabled=True, verified_connectivity=False)
-            
-        extraction_result = extractor.extract(
-            transcript=request.brief_text,
+    if request.structured_brief_override:
+        brief = StructuredBrief.model_validate(request.structured_brief_override)
+        import uuid
+        from datetime import datetime
+        from src.engine.buyer_intelligence import ExtractionMode
+        extraction_result = BriefExtractionResult(
+            extraction_id=uuid.uuid4(),
+            conversation_id=None,
             buyer_account_id=request.buyer_account_id,
-            escalation_enabled=settings.llm_escalation_enabled,
-            confidence_threshold=settings.llm_fallback_threshold,
+            structured_brief=brief,
+            extraction_mode=ExtractionMode.RULE_BASED,
+            extraction_model=None,
+            raw_transcript="HUMAN_OVERRIDE",
+            raw_llm_output=None,
+            extracted_at=datetime.utcnow(),
+            extraction_latency_ms=0,
+            overall_confidence=1.0,
+            field_confidence={},
+            unresolved_requirements=[]
         )
-        if extraction_result.unresolved_requirements:
-            unresolved_requirements = [
-                {
-                    "field": u.field,
-                    "raw_text": u.raw_text,
-                    "reason": u.reason,
-                    "suggested_values": u.suggested_values,
-                }
-                for u in extraction_result.unresolved_requirements
-            ]
-        logger.info(
-            "Stage 1 complete: Buyer Intelligence",
-            mode=extraction_result.extraction_mode,
-            confidence=extraction_result.overall_confidence,
-            unresolved=len(unresolved_requirements),
-        )
-    except Exception as exc:
-        logger.error("Stage 1 (Buyer Intelligence) failed", error=str(exc), exc_info=True)
-        raise HTTPException(
-            status_code=500,
-            detail=f"Buyer Intelligence extraction failed: {exc}",
-        )
+        logger.info('Using explicit structured_brief_override (Human-in-the-Loop)')
+    else:
+        if not request.brief_text:
+            raise HTTPException(status_code=400, detail='brief_text must be provided if structured_brief_override is absent')
+        try:
+    
+    
+            from src.engine.buyer_intelligence import get_extractor
+            extractor = get_extractor()
+            
+            # Log startup verification if using Ollama
+            if settings.llm_provider == "ollama":
+                logger.info("Initializing LLM", provider=settings.llm_provider, model=settings.llm_model, endpoint=settings.llm_base_url, enabled=True, verified_connectivity=False)
+                
+            extraction_result = extractor.extract(
+                transcript=request.brief_text,
+                buyer_account_id=request.buyer_account_id,
+                escalation_enabled=settings.llm_escalation_enabled,
+                confidence_threshold=settings.llm_fallback_threshold,
+            )
+            if extraction_result.unresolved_requirements:
+                unresolved_requirements = [
+                    {
+                        "field": u.field,
+                        "raw_text": u.raw_text,
+                        "reason": u.reason,
+                        "suggested_values": u.suggested_values,
+                    }
+                    for u in extraction_result.unresolved_requirements
+                ]
+            logger.info(
+                "Stage 1 complete: Buyer Intelligence",
+                mode=extraction_result.extraction_mode,
+                confidence=extraction_result.overall_confidence,
+                unresolved=len(unresolved_requirements),
+            )
+        except Exception as exc:
+            logger.error("Stage 1 (Buyer Intelligence) failed", error=str(exc), exc_info=True)
+            raise HTTPException(
+                status_code=500,
+                detail=f"Buyer Intelligence extraction failed: {exc}",
+            )
 
     # Get extracted brief (may be None if extraction completely failed)
     brief = extraction_result.structured_brief if extraction_result else None
@@ -348,6 +374,8 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
             matched_talent=getattr(candidate, "matched_talent", None),
             unmatched_talent=getattr(candidate, "unmatched_talent", None),
             score_breakdown=ScoreBreakdown(
+                relevance_score=round(getattr(candidate, "relevance_score", 0.0), 4),
+                commercial_score=round(getattr(candidate, "commercial_score", 0.0), 4),
                 semantic_match=round(candidate.semantic_match, 4),
                 talent_match=round(getattr(candidate, "talent_match", 0.0), 4),
                 genre_match=round(candidate.genre_match, 4),
@@ -379,6 +407,40 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
             demand_is_fallback=getattr(candidate, "demand_is_fallback", False),
             buyer_fit_is_fallback=getattr(candidate, "buyer_fit_is_fallback", False),
         ))
+
+    # Generate comparative rank reasons using explainer
+    from src.engine.explainer import compare_candidates, generate_factor_explanations
+    candidates_list = result.slate.titles
+    for i, slate_item in enumerate(slate_items):
+        if i < len(candidates_list) - 1:
+            reasons = compare_candidates(candidates_list[i], candidates_list[i + 1])
+            slate_item.rank_reason = reasons
+        else:
+            slate_item.rank_reason = ["Lowest ranked in slate"]
+
+    # Generate per-factor detailed explanations
+    for i, slate_item in enumerate(slate_items):
+        cand = candidates_list[i]
+        profile = result.content_profiles.get(cand.title_id)
+        demand = result.demand_features.get(cand.title_id)
+        try:
+            factor_exps = generate_factor_explanations(
+                candidate=cand,
+                profile=profile,
+                demand=demand,
+                brief=brief,
+                buyer_profile=result.buyer_profile,
+            )
+            slate_item.factor_explanations = [FactorExplanation(**exp) for exp in factor_exps]
+        except Exception as exc:
+            logger.warning("Factor explanation generation failed", title=cand.title_name, error=str(exc))
+
+        # Populate title metadata
+        if profile:
+            slate_item.language = profile.language
+            slate_item.cast = profile.cast_names[:8] if profile.cast_names else []
+            slate_item.directors = profile.director_names[:3] if profile.director_names else []
+            slate_item.synopsis = profile.synopsis
 
     # Determine slate_empty_reason when no titles returned
     slate_empty_reason: str | None = None
@@ -423,6 +485,7 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
         scoring_weights_version=result.scoring_weights_version,
         embedding_model=result.embedding_model,
         rights_exclusions=result.rights_exclusions,
+        content_exclusions=result.stage2_rejections,
         unresolved_requirements=unresolved_requirements,
         semantic_fallback=result.semantic_fallback,
     )
@@ -461,10 +524,33 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
             pitch_points.extend(bundle_pitch_dict.get("positioning_points", []))
         pitch_points = [p for p in pitch_points if p]
         
+        # Combine all rejection sources, deduplicate by title_id, and
+        # prioritise close-misses (high scores first). Zero-score "semantic
+        # match below threshold" entries are noise — only include them when
+        # we'd otherwise have fewer than 3 items.
+        _bundle_rej = result.slate.bundle_rejected_candidates or []
+        _stage5_rej = result.slate.stage5_rejected_candidates or []
+        _seen_ids: set[int] = set()
+        _combined_rej: list[dict] = []
+        for r in _bundle_rej + _stage5_rej:
+            tid = r.get("title_id")
+            if tid not in _seen_ids:
+                _seen_ids.add(tid)
+                _combined_rej.append(r)
+        # Separate meaningful rejections from zero-score noise
+        _meaningful = [r for r in _combined_rej if (r.get("final_score") or 0) > 0]
+        _noise = [r for r in _combined_rej if (r.get("final_score") or 0) <= 0]
+        # Sort meaningful by score desc (closest misses first)
+        _meaningful.sort(key=lambda r: r.get("final_score", 0), reverse=True)
+        # Only backfill noise if we have fewer than 3 meaningful items
+        if len(_meaningful) < 3:
+            _meaningful.extend(_noise[:3 - len(_meaningful)])
+        all_rejected = _meaningful
+
         bundle_resp = BundleResponse(
             rationale=result.slate.bundle.rationale,
             titles=slate_items,
-            rejected_candidates=result.slate.bundle_rejected_candidates or result.slate.stage5_rejected_candidates or [],
+            rejected_candidates=all_rejected,
             selection_mode=result.slate.bundle_selection_mode,
             total_price=total_price,
             currency=brief.budget_currency or "USD",

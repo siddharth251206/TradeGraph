@@ -6,6 +6,8 @@ import RecommendationCard from '@/components/RecommendationCard';
 import BundleSection from '@/components/BundleSection';
 import WhyNotSection from '@/components/WhyNotSection';
 import BuyerRequestSummary from '@/components/BuyerRequestSummary';
+import HitLVerificationForm from '@/components/HitLVerificationForm';
+
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<'transcript' | 'brief'>('transcript');
@@ -13,6 +15,51 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
+  const [buyerAccountId, setBuyerAccountId] = useState<number | null>(null);
+  const [includeBuyerHistory, setIncludeBuyerHistory] = useState(false);
+
+  const BUYER_ACCOUNTS = [
+    { id: 190, name: 'MBC Group' },
+    { id: 191, name: 'ZEE5' },
+    { id: 192, name: 'Prime Africa' },
+    { id: 193, name: 'OSN' },
+    { id: 194, name: 'New Buyer Corp' },
+  ];
+
+  const [extractedBrief, setExtractedBrief] = useState<any>(null);
+
+  const handleExtractBrief = async () => {
+    if (!transcript.trim()) {
+      setError("Transcript cannot be empty.");
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    setResult(null);
+    setExtractedBrief(null);
+    try {
+      const response = await fetch('http://localhost:8000/api/v1/buyer-intelligence/extract', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ transcript }),
+      });
+      if (!response.ok) throw new Error(`API returned ${response.status}: ${await response.text()}`);
+      const data = await response.json();
+      setExtractedBrief(data);
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleApproveBrief = (approvedBrief: any) => {
+    performRecommendation({ 
+        brief_text: "HUMAN_OVERRIDE", 
+        structured_brief_override: approvedBrief 
+    });
+    setExtractedBrief(null);
+  };
 
   const performRecommendation = async (payload: any) => {
     setLoading(true);
@@ -44,7 +91,10 @@ export default function Home() {
       setError("Transcript cannot be empty.");
       return;
     }
-    performRecommendation({ brief_text: transcript });
+    performRecommendation({
+      brief_text: transcript,
+      ...(buyerAccountId ? { buyer_account_id: buyerAccountId, include_buyer_history: includeBuyerHistory } : {}),
+    });
   };
 
   return (
@@ -81,13 +131,47 @@ export default function Home() {
                 onChange={(e) => setTranscript(e.target.value)}
                 placeholder="Buyer: We are looking for high-end sci-fi action for SVOD in France..."
               />
+
+              {/* Buyer Account Selector */}
+              <div className="mt-4 p-3 bg-gray-50 rounded border border-gray-200">
+                <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-2">Buyer Account (Optional)</label>
+                <select
+                  className="w-full p-2 border border-gray-300 rounded text-sm bg-white"
+                  value={buyerAccountId || ''}
+                  onChange={(e) => setBuyerAccountId(e.target.value ? Number(e.target.value) : null)}
+                >
+                  <option value="">No buyer selected (cold start)</option>
+                  {BUYER_ACCOUNTS.map(b => (
+                    <option key={b.id} value={b.id}>{b.name} (ID: {b.id})</option>
+                  ))}
+                </select>
+                {buyerAccountId && (
+                  <label className="flex items-center gap-2 mt-2 text-sm text-gray-700 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={includeBuyerHistory}
+                      onChange={(e) => setIncludeBuyerHistory(e.target.checked)}
+                      className="rounded border-gray-300"
+                    />
+                    Include buyer purchase history in scoring
+                  </label>
+                )}
+              </div>
+
               <button
-                onClick={handleTranscriptSubmit}
+                onClick={handleExtractBrief}
                 disabled={loading}
                 className="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded transition-colors disabled:opacity-50"
               >
-                {loading ? 'Processing...' : 'Generate Recommendation'}
+                {loading ? 'Processing...' : 'Analyze Transcript (HitL)'}
               </button>
+              {extractedBrief && (
+                <HitLVerificationForm 
+                  extractedBrief={extractedBrief} 
+                  onApprove={handleApproveBrief} 
+                  onCancel={() => setExtractedBrief(null)} 
+                />
+              )}
             </div>
           )}
 
@@ -156,6 +240,7 @@ export default function Home() {
               {result.bundle ? (
                  <BundleSection
                     bundle={result.bundle}
+                    requestId={result.request_id}
                     metadata={result.metadata}
                     requestedTalent={result.metadata?.extracted_brief_json?.requested_talent}
                  />
@@ -165,6 +250,7 @@ export default function Home() {
                   {result.slate?.length > 0 ? (
                     result.slate.map((candidate: any, idx: number) => (
                       <RecommendationCard
+                         requestId={result.request_id}
                          key={candidate.title_id || idx}
                          candidate={candidate}
                          metadata={result.metadata}
@@ -185,6 +271,7 @@ export default function Home() {
               <WhyNotSection
                 rejections={result.bundle?.rejected_candidates || []}
                 exclusions={result.metadata?.rights_exclusions || []}
+                contentExclusions={result.metadata?.content_exclusions || []}
                 totals={{
                   evaluated: (result.metadata?.titles_after_rights_filter || 0) + (result.metadata?.rights_exclusions?.length || 0),
                   rightsEligible: result.metadata?.titles_after_rights_filter || 0,

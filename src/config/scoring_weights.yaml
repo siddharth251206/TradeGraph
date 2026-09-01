@@ -1,26 +1,72 @@
 # =============================================================================
-# Scoring Factor Weights
+# Scoring Factor Weights — v2.0 (Tiered Relevance-First Model)
 # =============================================================================
-# These weights control how much each factor contributes to the final
-# recommendation score. They MUST sum to 1.0.
+# The scoring model uses TWO tiers:
 #
-# Adjust based on domain expert feedback and A/B testing results.
+#   Relevance Tier (65% of final score):
+#     Factors that measure whether a title MATCHES what the buyer asked for.
+#     Genre match, semantic similarity, talent match, language match.
+#     → This tier ensures exact matches always rank above non-matches.
+#
+#   Commercial Tier (35% of final score):
+#     Factors that measure market attractiveness and business fit.
+#     Demand velocity, star power, asset readiness, buyer fit, budget fit.
+#     → This tier acts as a TIEBREAKER among similarly relevant titles.
+#
+# The key insight: a Crime movie with average demand will always beat an
+# Action blockbuster when the buyer asked for Crime — because relevance
+# dominates at 65%. But among multiple Crime movies, the one with higher
+# demand/star power will rank higher.
+#
 # Version this file — every recommendation audit record references
 # the scoring_weights_version so we can reproduce past results.
 # =============================================================================
 
-version: "v1.0"
+version: "v2.0"
 
+# --- Tier weights (must sum to 1.0) ---
+tier_weights:
+  relevance: 0.65         # What the buyer explicitly asked for
+  commercial: 0.35        # Market signals and business fit (tiebreaker)
+
+# --- Relevance tier factor weights (must sum to 1.0) ---
+# These measure how well a title matches the buyer's request
+relevance_weights:
+  genre_match: 0.35        # Does it match the requested genre?
+  semantic_match: 0.30     # Does it match the semantic intent of the brief?
+  talent_match: 0.20       # Does it have the requested talent?
+  language_match: 0.15     # Is it in the right language?
+
+# --- Commercial tier factor weights (must sum to 1.0) ---
+# These measure market attractiveness (used as tiebreakers)
+commercial_weights:
+  demand_velocity: 0.30    # How popular is it in this territory?
+  star_power: 0.25         # Does it have recognizable talent?
+  asset_readiness: 0.20    # Are subtitles/dubbing ready?
+  buyer_fit: 0.15          # Does it match buyer's purchase history?
+  budget_fit: 0.10         # Does it fit the budget?
+
+# --- Legacy flat weights (kept for backward compatibility / audit) ---
+# These are the effective weights after tier multiplication:
+#   genre_match:     0.65 * 0.35 = 0.2275
+#   semantic_match:  0.65 * 0.30 = 0.1950
+#   talent_match:    0.65 * 0.20 = 0.1300
+#   language_match:  0.65 * 0.15 = 0.0975
+#   demand_velocity: 0.35 * 0.30 = 0.1050
+#   star_power:      0.35 * 0.25 = 0.0875
+#   asset_readiness: 0.35 * 0.20 = 0.0700
+#   buyer_fit:       0.35 * 0.15 = 0.0525
+#   budget_fit:      0.35 * 0.10 = 0.0350
 weights:
-  semantic_match: 0.15       # Cosine similarity between brief and title embeddings
-  genre_match: 0.10          # Structured genre overlap
-  language_match: 0.05       # Localization asset alignment
-  demand_velocity: 0.20      # Composite demand signal score for territory
-  talent_match: 0.10         # Structured cast/director match (neutral when not requested)
-  star_power: 0.15           # Regional star/talent recognition
-  asset_readiness: 0.10      # Technical delivery readiness (dubs, subs, materials)
-  buyer_fit: 0.08            # Historical buyer preference alignment
-  budget_fit: 0.07           # Price/budget alignment
+  semantic_match: 0.195
+  genre_match: 0.2275
+  language_match: 0.0975
+  demand_velocity: 0.105
+  talent_match: 0.13
+  star_power: 0.0875
+  asset_readiness: 0.07
+  buyer_fit: 0.0525
+  budget_fit: 0.035
 
 # --- Per-factor configuration ---
 thresholds:

@@ -38,10 +38,6 @@ class ScoringConfig:
     """Versioned scoring configuration loaded from YAML."""
 
     def __init__(self, yaml_path: str | None = "src/config/scoring_weights.yaml"):
-        # yaml_path=None → build from the built-in defaults below (used as the API
-        # fallback when scoring_weights.yaml is unreadable). The .get() defaults MUST
-        # mirror scoring_weights.yaml so a defaults-only config is complete and
-        # identical in shape to a loaded one — no missing keys, no silent drift.
         if yaml_path is None:
             data = {}
         else:
@@ -49,17 +45,41 @@ class ScoringConfig:
                 data = yaml.safe_load(f) or {}
 
         self.version: str = data.get("version", "unknown")
+
+        # --- Tiered weights ---
+        tw = data.get("tier_weights", {})
+        self.relevance_tier_weight: float = tw.get("relevance", 0.65)
+        self.commercial_tier_weight: float = tw.get("commercial", 0.35)
+
+        rw = data.get("relevance_weights", {})
+        self.relevance_weights: dict[str, float] = {
+            "genre_match":    rw.get("genre_match", 0.35),
+            "semantic_match": rw.get("semantic_match", 0.30),
+            "talent_match":   rw.get("talent_match", 0.20),
+            "language_match": rw.get("language_match", 0.15),
+        }
+
+        cw = data.get("commercial_weights", {})
+        self.commercial_weights: dict[str, float] = {
+            "demand_velocity": cw.get("demand_velocity", 0.30),
+            "star_power":      cw.get("star_power", 0.25),
+            "asset_readiness": cw.get("asset_readiness", 0.20),
+            "buyer_fit":       cw.get("buyer_fit", 0.15),
+            "budget_fit":      cw.get("budget_fit", 0.10),
+        }
+
+        # Legacy flat weights (for backward compat / audit)
         w = data.get("weights", {})
         self.weights: dict[str, float] = {
-            "semantic_match":  w.get("semantic_match", 0.15),
-            "genre_match":     w.get("genre_match", 0.10),
-            "language_match":  w.get("language_match", 0.05),
-            "demand_velocity": w.get("demand_velocity", 0.20),
-            "talent_match":    w.get("talent_match", 0.10),
-            "star_power":      w.get("star_power", 0.15),
-            "asset_readiness": w.get("asset_readiness", 0.10),
-            "buyer_fit":       w.get("buyer_fit", 0.08),
-            "budget_fit":      w.get("budget_fit", 0.07),
+            "semantic_match":  w.get("semantic_match", 0.195),
+            "genre_match":     w.get("genre_match", 0.2275),
+            "language_match":  w.get("language_match", 0.0975),
+            "demand_velocity": w.get("demand_velocity", 0.105),
+            "talent_match":    w.get("talent_match", 0.13),
+            "star_power":      w.get("star_power", 0.0875),
+            "asset_readiness": w.get("asset_readiness", 0.07),
+            "buyer_fit":       w.get("buyer_fit", 0.0525),
+            "budget_fit":      w.get("budget_fit", 0.035),
         }
 
         t = data.get("thresholds", {})
@@ -74,17 +94,34 @@ class ScoringConfig:
         self.genre_partial_match: float = r.get("genre_partial_match", 0.01)
 
     def compute_final_score(self, candidate: Candidate) -> float:
-        """Weighted sum of all factor scores."""
+        """Tiered relevance-first scoring.
+
+        Relevance tier (65%): genre, semantic, talent, language
+        Commercial tier (35%): demand, star power, asset, buyer fit, budget fit
+
+        Also stores relevance_score and commercial_score on the candidate.
+        """
+        relevance = (
+            self.relevance_weights["genre_match"]    * candidate.genre_match
+            + self.relevance_weights["semantic_match"] * candidate.semantic_match
+            + self.relevance_weights["talent_match"]   * getattr(candidate, "talent_match", 0.5)
+            + self.relevance_weights["language_match"] * candidate.language_match
+        )
+
+        commercial = (
+            self.commercial_weights["demand_velocity"] * candidate.demand_velocity
+            + self.commercial_weights["star_power"]      * candidate.star_power
+            + self.commercial_weights["asset_readiness"] * candidate.asset_readiness
+            + self.commercial_weights["buyer_fit"]       * candidate.buyer_fit
+            + self.commercial_weights["budget_fit"]      * candidate.budget_fit
+        )
+
+        candidate.relevance_score = round(relevance, 4)
+        candidate.commercial_score = round(commercial, 4)
+
         return (
-            self.weights["semantic_match"]  * candidate.semantic_match
-            + self.weights["genre_match"]     * candidate.genre_match
-            + self.weights["language_match"]  * candidate.language_match
-            + self.weights["demand_velocity"] * candidate.demand_velocity
-            + self.weights["talent_match"]    * getattr(candidate, "talent_match", 0.5)
-            + self.weights["star_power"]      * candidate.star_power
-            + self.weights["asset_readiness"] * candidate.asset_readiness
-            + self.weights["buyer_fit"]       * candidate.buyer_fit
-            + self.weights["budget_fit"]      * candidate.budget_fit
+            self.relevance_tier_weight * relevance
+            + self.commercial_tier_weight * commercial
         )
 
 

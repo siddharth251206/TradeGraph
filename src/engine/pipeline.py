@@ -721,9 +721,6 @@ class RecommendationPipeline:
             brief=brief,
             slate=slate,
             scoring_config=self._scoring,
-            anchor_min_score=0.75,
-            filler_max_fraction=0.30,
-            max_same_genre=0.50,
         )
         result.total_in_slate = len(slate.titles)
 

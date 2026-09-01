@@ -1,7 +1,31 @@
 import React, { useState } from 'react';
 
-export default function RecommendationCard({ candidate, metadata, requestedTalent, nearestCompetitorScore }: { candidate: any, metadata?: any, requestedTalent?: string[], nearestCompetitorScore?: number }) {
+export default function RecommendationCard({ candidate, metadata, requestedTalent, nearestCompetitorScore, requestId }: { candidate: any, metadata?: any, requestedTalent?: string[], nearestCompetitorScore?: number, requestId?: string }) {
+  const [feedbackState, setFeedbackState] = useState<string | null>(null);
   const [showEvidence, setShowEvidence] = useState(false);
+
+  const submitFeedback = async (type: string) => {
+    if (!requestId) return alert("No request ID available");
+    try {
+      setFeedbackState("Submitting...");
+      const res = await fetch("http://localhost:8000/api/v1/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          request_id: requestId,
+          title_id: candidate.title_id,
+          feedback_type: type,
+          note: "Submitted from Next.js UI"
+        })
+      });
+      if (!res.ok) throw new Error("Failed");
+      setFeedbackState(type);
+    } catch(e) {
+      alert("Feedback failed");
+      setFeedbackState(null);
+    }
+  };
+
 
   const isMock = candidate.rights_data_type?.includes('Mock');
   const roleColors: Record<string, string> = {
@@ -72,10 +96,136 @@ export default function RecommendationCard({ candidate, metadata, requestedTalen
           </div>
         </div>
       </div>
+      {/* Title Metadata */}
+      <div className="flex flex-wrap gap-2 text-xs">
+        {candidate.language && (
+          <span className="bg-gray-100 text-gray-700 px-2 py-0.5 rounded border border-gray-200">🌐 {candidate.language}</span>
+        )}
+        {candidate.genres?.map((g: string) => (
+          <span key={g} className="bg-gray-100 text-gray-700 px-2 py-0.5 rounded border border-gray-200">{g}</span>
+        ))}
+        {candidate.cast?.length > 0 && (
+          <span className="bg-gray-100 text-gray-700 px-2 py-0.5 rounded border border-gray-200">🎬 {candidate.cast.slice(0, 3).join(', ')}</span>
+        )}
+        {candidate.directors?.length > 0 && (
+          <span className="bg-gray-100 text-gray-700 px-2 py-0.5 rounded border border-gray-200">🎥 Dir: {candidate.directors.join(', ')}</span>
+        )}
+      </div>
+
+      {/* Rank Reason — why this title beats the next one */}
+      {candidate.rank_reason && candidate.rank_reason.length > 0 && candidate.rank_reason[0] !== 'Lowest ranked in slate' && (
+        <div className="bg-indigo-50 border border-indigo-100 p-3 rounded-md">
+          <h4 className="text-xs font-bold text-indigo-800 uppercase tracking-wider mb-1">Why Rank #{candidate.rank} over #{candidate.rank + 1}</h4>
+          <div className="flex flex-wrap gap-2">
+            {candidate.rank_reason.map((reason: string, idx: number) => (
+              <span key={idx} className="text-xs bg-indigo-100 text-indigo-800 px-2 py-1 rounded font-medium border border-indigo-200">
+                {reason}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
 
       {candidate.headline && (
         <div className="text-lg font-medium text-gray-800 border-l-4 border-blue-500 pl-3 py-1">
           {candidate.headline}
+        </div>
+      )}
+
+      {/* Factor-by-Factor Scoring Breakdown */}
+      {candidate.factor_explanations && candidate.factor_explanations.length > 0 && (
+        <div className="border border-gray-200 rounded-lg overflow-hidden">
+          <div className="bg-gray-50 px-4 py-2 border-b border-gray-200">
+            <h4 className="text-xs font-bold text-gray-600 uppercase tracking-wider">Scoring Breakdown — Why This Score?</h4>
+            <div className="flex gap-4 mt-1 text-xs text-gray-500">
+              <span>Relevance: <strong className="text-blue-700">{candidate.score_breakdown?.relevance_score?.toFixed(4)}</strong></span>
+              <span>Commercial: <strong className="text-green-700">{candidate.score_breakdown?.commercial_score?.toFixed(4)}</strong></span>
+              <span>Final: <strong className="text-gray-900">{candidate.final_score?.toFixed(4)}</strong></span>
+            </div>
+          </div>
+          <div className="divide-y divide-gray-100">
+            {candidate.factor_explanations.map((fe: any, idx: number) => {
+              const labelColors: Record<string, string> = {
+                'Perfect Match': 'bg-green-100 text-green-800 border-green-200',
+                'Strong Fit': 'bg-green-100 text-green-800 border-green-200',
+                'Match Found': 'bg-green-100 text-green-800 border-green-200',
+                'Exact Match': 'bg-green-100 text-green-800 border-green-200',
+                'High Demand': 'bg-green-100 text-green-800 border-green-200',
+                'A-List': 'bg-green-100 text-green-800 border-green-200',
+                'Fully Ready': 'bg-green-100 text-green-800 border-green-200',
+                'Strong Fit ': 'bg-green-100 text-green-800 border-green-200',
+                'Comfortable': 'bg-green-100 text-green-800 border-green-200',
+                'Good Fit': 'bg-blue-100 text-blue-800 border-blue-200',
+                'Partial Match': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+                'Moderate Demand': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+                'Known Talent': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+                'Subtitles Only': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+                'Dubbing Ready': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+                'Dubbing Available': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+                'Moderate Fit': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+                'Tight': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+                'No Match': 'bg-red-100 text-red-800 border-red-200',
+                'Poor Fit': 'bg-red-100 text-red-800 border-red-200',
+                'Low Demand': 'bg-red-100 text-red-800 border-red-200',
+                'Low Fit': 'bg-red-100 text-red-800 border-red-200',
+                'Over Budget': 'bg-red-100 text-red-800 border-red-200',
+                'Language Mismatch': 'bg-red-100 text-red-800 border-red-200',
+                'Not Localized': 'bg-red-100 text-red-800 border-red-200',
+                'Cold Start': 'bg-gray-100 text-gray-600 border-gray-200',
+                'No Data': 'bg-gray-100 text-gray-600 border-gray-200',
+                'No Preference': 'bg-gray-100 text-gray-600 border-gray-200',
+                'Not Requested': 'bg-gray-100 text-gray-600 border-gray-200',
+                'Unknown Price': 'bg-gray-100 text-gray-600 border-gray-200',
+                'No Budget Set': 'bg-gray-100 text-gray-600 border-gray-200',
+                'Fallback': 'bg-orange-100 text-orange-800 border-orange-200',
+                'Emerging': 'bg-gray-100 text-gray-600 border-gray-200',
+                'Weak Match': 'bg-orange-100 text-orange-800 border-orange-200',
+                'Marginal': 'bg-orange-100 text-orange-800 border-orange-200',
+                'Subtitles Available': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+              };
+              const colorClass = labelColors[fe.label] || 'bg-gray-100 text-gray-700 border-gray-200';
+              const barWidth = Math.min(Math.max(fe.score * 100, 2), 100);
+              const barColor = fe.score >= 0.7 ? 'bg-green-500' : fe.score >= 0.4 ? 'bg-yellow-500' : 'bg-red-400';
+
+              // Determine if this is a relevance or commercial factor
+              const relevanceFactors = ['Genre Match', 'Semantic Match', 'Talent Match', 'Language Match'];
+              const isRelevance = relevanceFactors.includes(fe.factor);
+
+              return (
+                <div key={idx} className="px-4 py-2.5 flex items-start gap-3 hover:bg-gray-50 transition-colors">
+                  {/* Factor name + tier badge */}
+                  <div className="w-32 flex-shrink-0">
+                    <div className="text-xs font-semibold text-gray-800">{fe.factor}</div>
+                    <span className={`text-[10px] px-1 py-0.5 rounded mt-0.5 inline-block ${isRelevance ? 'bg-blue-50 text-blue-600' : 'bg-green-50 text-green-600'}`}>
+                      {isRelevance ? 'Relevance' : 'Commercial'}
+                    </span>
+                  </div>
+
+                  {/* Score bar */}
+                  <div className="w-20 flex-shrink-0 pt-1">
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-full bg-gray-200 rounded-full h-1.5">
+                        <div className={`h-1.5 rounded-full ${barColor}`} style={{ width: `${barWidth}%` }} />
+                      </div>
+                      <span className="text-xs font-mono font-bold text-gray-700 w-8 text-right">{fe.score.toFixed(2)}</span>
+                    </div>
+                  </div>
+
+                  {/* Label badge */}
+                  <div className="w-28 flex-shrink-0">
+                    <span className={`text-[11px] px-2 py-0.5 rounded font-semibold border ${colorClass}`}>
+                      {fe.label}
+                    </span>
+                  </div>
+
+                  {/* Reason */}
+                  <div className="flex-1 text-xs text-gray-600 leading-relaxed">
+                    {fe.reason}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -241,6 +391,23 @@ export default function RecommendationCard({ candidate, metadata, requestedTalen
           </div>
         )}
       </div>
+
+      {/* Feedback Actions */}
+      <div className="mt-4 pt-4 border-t border-gray-200">
+        {feedbackState ? (
+          <div className="text-sm text-green-700 font-bold bg-green-50 p-2 rounded border border-green-200 inline-block">
+            Feedback recorded: {feedbackState}
+          </div>
+        ) : (
+          <div className="flex gap-2">
+            <button onClick={() => submitFeedback('thumbs_up')} className="px-3 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 border rounded flex items-center gap-1">👍 Good Fit</button>
+            <button onClick={() => submitFeedback('thumbs_down')} className="px-3 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 border rounded flex items-center gap-1">👎 Bad Fit</button>
+            <button onClick={() => submitFeedback('accepted')} className="px-3 py-1.5 text-sm bg-green-100 hover:bg-green-200 text-green-800 border border-green-200 rounded font-semibold ml-auto">Accept Title</button>
+            <button onClick={() => submitFeedback('rejected')} className="px-3 py-1.5 text-sm bg-red-100 hover:bg-red-200 text-red-800 border border-red-200 rounded font-semibold">Reject Title</button>
+          </div>
+        )}
+      </div>
+
     </div>
   );
 }

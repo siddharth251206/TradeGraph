@@ -37,6 +37,8 @@ class Candidate:
     buyer_fit: float = 0.0
     budget_fit: float = 0.0
     final_score: float = 0.0
+    relevance_score: float = 0.0   # Tier 1: how well it matches what the buyer asked for
+    commercial_score: float = 0.0  # Tier 2: market attractiveness (tiebreaker)
 
     # --- Slate metadata (filled by Stage 5) ---
     slate_role: str = ""  # 'anchor', 'direct_match', 'filler', 'exploration'

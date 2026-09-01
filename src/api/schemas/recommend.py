@@ -26,12 +26,16 @@ class RecommendRequest(BaseModel):
         default=False,
         description="Explicit seller toggle to include buyer history in the recommendation.",
     )
-    brief_text: str = Field(
-        ...,
+    brief_text: str | None = Field(
+        default=None,
         min_length=5,
         max_length=5000,
         description="Free-text buyer brief from the conversation.",
         examples=["Indian action/thrillers for UAE, recognizable talent, SVOD, under $500K"],
+    )
+    structured_brief_override: dict | None = Field(
+        default=None,
+        description="Optional explicitly provided StructuredBrief (skips extraction step if provided).",
     )
     territory: str | None = Field(
         default=None,
@@ -132,6 +136,11 @@ class RecommendRequest(BaseModel):
 class ScoreBreakdown(BaseModel):
     """Per-factor score breakdown for a recommended title."""
 
+    # Tier scores
+    relevance_score: float = 0.0
+    commercial_score: float = 0.0
+
+    # Individual factors
     semantic_match: float
     talent_match: float = 0.0
     genre_match: float
@@ -148,6 +157,15 @@ class SellerPitch(BaseModel):
     why_this_title: str
     selling_points: list[str]
     caveats: list[str]
+
+class FactorExplanation(BaseModel):
+    """Detailed explanation for a single scoring factor."""
+    factor: str
+    score: float
+    label: str  # e.g. "Perfect Match", "High Demand", "Cold Start"
+    reason: str  # Human-readable explanation
+    details: dict = Field(default_factory=dict)  # Extra context (requested vs actual, etc.)
+
 
 class SlateTitle(BaseModel):
     """A single title in the recommendation slate."""
@@ -186,6 +204,13 @@ class SlateTitle(BaseModel):
     semantic_fallback: bool = False
     demand_is_fallback: bool = False
     buyer_fit_is_fallback: bool = False
+    rank_reason: list[str] = Field(default_factory=list, description="Why this title ranks above the next one")
+    factor_explanations: list[FactorExplanation] = Field(default_factory=list, description="Detailed per-factor reasoning")
+    # Title metadata for display
+    language: str | None = None
+    cast: list[str] = []
+    directors: list[str] = []
+    synopsis: str | None = None
 
 
 class BuyerAccountSummary(BaseModel):
@@ -218,6 +243,7 @@ class RecommendationMetadata(BaseModel):
     scoring_weights_version: str | None = None
     embedding_model: str | None = None
     rights_exclusions: list[dict] = Field(default_factory=list, description="Top titles excluded by rights and reasons")
+    content_exclusions: list[dict] = Field(default_factory=list, description="Titles excluded by content hard-gates (negative preferences, release year, subtitle/dubbing requirements)")
     unresolved_requirements: list[dict] = Field(
         default_factory=list,
         description="Requirements detected in brief_text that could not be resolved (e.g. missing territory)",
