@@ -24,7 +24,7 @@ from src.api.schemas.recommend import (
     SlateTitle,
 )
 from src.db.session import get_db
-from src.engine.brief import StructuredBrief, RightsType
+from src.engine.brief import StructuredBrief, RightsType, BudgetConstraintType
 from src.engine.pipeline import RecommendationPipeline
 from src.engine.stage4_demand_intelligence import ScoringConfig
 
@@ -159,7 +159,7 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
     if request.structured_brief_override:
         brief = StructuredBrief.model_validate(request.structured_brief_override)
         import uuid
-        from datetime import datetime
+        from datetime import datetime, timezone
         from src.engine.buyer_intelligence import ExtractionMode
         extraction_result = BriefExtractionResult(
             extraction_id=uuid.uuid4(),
@@ -170,7 +170,7 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
             extraction_model=None,
             raw_transcript="HUMAN_OVERRIDE",
             raw_llm_output=None,
-            extracted_at=datetime.utcnow(),
+            extracted_at=datetime.now(timezone.utc),
             extraction_latency_ms=0,
             overall_confidence=1.0,
             field_confidence={},
@@ -252,7 +252,15 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
         brief.budget_max = request.budget_max
         brief.budget_currency = request.budget_currency or "USD"
         if request.budget_type is not None:
-            brief.budget_type = request.budget_type
+            try:
+                brief.budget_type = BudgetConstraintType(request.budget_type)
+            except ValueError:
+                if request.budget_type.lower() in ("hard_cap", "hard", "hard_budget_cap"):
+                    brief.budget_type = BudgetConstraintType.HARD_CAP
+                elif request.budget_type.lower() in ("soft_target", "soft", "soft_budget_target"):
+                    brief.budget_type = BudgetConstraintType.SOFT_TARGET
+                else:
+                    brief.budget_type = BudgetConstraintType.UNKNOWN
         brief.provenance.budget_max = BriefFieldSource.EXPLICIT
     if request.genres:
         brief.genres = request.genres
@@ -520,7 +528,7 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
         if currencies:
             from collections import Counter
             bundle_currency = Counter(currencies).most_common(1)[0][0]
-            total_price = sum(float(c.price) for c in slate_items if c.price and c.currency == bundle_currency)
+            total_price = sum(c.price for c in slate_items if c.price and c.currency == bundle_currency)
         else:
             bundle_currency = brief.budget_currency or "USD"
             total_price = 0.0
@@ -547,7 +555,7 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
         _combined_rej: list[dict] = []
         for r in _bundle_rej + _stage5_rej:
             tid = r.get("title_id")
-            if tid not in _seen_ids:
+            if tid is not None and tid not in _seen_ids:
                 _seen_ids.add(tid)
                 _combined_rej.append(r)
         # Separate meaningful rejections from zero-score noise
