@@ -46,6 +46,7 @@ Thumbs.db
 # Agent artifacts & temporary files
 scratch/
 *.txt
+!requirements.txt
 task.md
 walkthrough.md
 implementation_plan.md
