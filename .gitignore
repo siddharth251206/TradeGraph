@@ -41,8 +41,9 @@ coverage.xml
 *.sqlite
 *.sqlite3
 
-# Raw data (large files)
+# Raw data & exports
 raw_data/
+exports/
 
 # Docker volumes
 pgdata/
