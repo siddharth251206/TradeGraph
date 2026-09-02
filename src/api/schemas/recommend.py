@@ -131,6 +131,10 @@ class RecommendRequest(BaseModel):
         default=None,
         description="If set, this is a follow-up to a previous recommendation request. The engine will merge this query's intent with the previous StructuredBrief.",
     )
+    strict_territory_demand: bool = Field(
+        default=False,
+        description="Whether to strictly enforce territory-specific demand data (ignoring global fallback).",
+    )
 
 
 class ScoreBreakdown(BaseModel):
@@ -255,6 +259,10 @@ class RecommendationMetadata(BaseModel):
     semantic_fallback: bool = Field(
         default=False,
         description="True when embedding model was unavailable — semantic scores are neutral placeholders, not real similarity",
+    )
+    strict_territory_demand: bool = Field(
+        default=False,
+        description="True when strict territory demand mode was active (global fallback excluded)",
     )
     
     # --- Diagnostics ---

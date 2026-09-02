@@ -1,666 +1,1140 @@
-/goal
+You are preparing the FINAL ENGINEERING HANDOVER DOCUMENTATION for the Recommendation Engine.
 
-Bring the current Recommendation Engine to the intended CEO contract by FIXING every genuine runtime architecture/correctness gap that prevents the engine from actually behaving as designed.
+This documentation will be handed over to another developer/team who may need to:
+1. Understand the complete architecture
+2. Run the system locally
+3. Maintain/debug it
+4. Modify individual stages safely
+5. Understand exactly how recommendations are produced
+6. Understand the database/schema and data lineage
+7. Reproduce the scoring and filtering mathematically
+8. Understand what is implemented vs what is intentionally not implemented
+9. Continue development without depending on the original developer
 
-This is NOT another audit-only task.
-
-The audit findings, runtime traces, StructuredBrief contract, DB lineage findings, and CEO requirements are the specification.
-
-Your job is:
-
-DISCOVER → VERIFY → IMPLEMENT → TEST → RE-VERIFY → FIX REMAINING GAPS → FREEZE
-
-Do not stop after producing a report.
+THIS IS A CODEBASE DOCUMENTATION / FORENSIC TASK.
 
 ==================================================
-PRIMARY OBJECTIVE
+CORE RULE — DOCUMENT THE ACTUAL SYSTEM
 ==================================================
 
-The Recommendation Engine must behave as a deterministic, evidence-grounded B2B licensing recommendation brain.
+DO NOT write an idealized architecture.
 
-Every buyer requirement entering StructuredBrief must either:
+DO NOT assume that something is implemented just because:
+- it exists in a schema
+- it exists in a model
+- it exists in documentation
+- it exists in YAML
+- it sounds architecturally correct
+- it was discussed in meetings
 
-1. materially influence the appropriate engine stage,
-2. be explicitly defined as provenance-only,
-3. be explicitly defined as intentionally unused by product contract,
+The source of truth is the CURRENT RUNTIME CODE + CURRENT DATABASE + CURRENT CONFIGURATION.
 
-and never silently disappear.
+For every important claim, trace it through the actual implementation.
 
-Every final recommendation must be traceable:
+If something exists in the database/schema but is NOT consumed by the runtime pipeline, explicitly label it:
 
+"STORED BUT NOT CURRENTLY USED BY RUNTIME"
+
+If something is parsed but does not affect recommendation results, explicitly say so.
+
+If something is deprecated/dead code, explicitly document it.
+
+If documentation and implementation disagree, document the IMPLEMENTATION as authoritative and flag the documentation discrepancy.
+
+NEVER INVENT formulas, thresholds, weights, defaults, data sources, or behavior.
+
+==================================================
+PHASE 1 — FORENSICALLY MAP THE REPOSITORY
+==================================================
+
+First inspect the entire repository structure.
+
+Identify:
+
+- application entrypoints
+- API routes
+- pipeline/orchestrator
+- all recommendation stages
+- database models
+- database migrations/schema
+- repositories/data-access layer
+- configuration files
+- YAML/JSON configuration
+- scoring configuration
+- embedding/vector-search implementation
+- LLM integration
+- prompts
+- tests
+- scripts
+- ETL/data ingestion
+- seed data
+- demand ingestion
+- rights ingestion
+- frontend/UI
+- environment/configuration requirements
+- Docker/deployment configuration if present
+- deprecated/unused modules
+
+Create a dependency/runtime map.
+
+Do not start writing the final documentation until you understand how a request actually travels through the system.
+
+==================================================
+PHASE 2 — TRACE ONE REQUEST END-TO-END
+==================================================
+
+Trace an actual recommendation request from:
+
+Buyer Transcript
+    ↓
+Stage 1 Buyer Intelligence
+    ↓
 StructuredBrief
-→ stage decisions
-→ DB records
-→ Candidate
-→ score contributions
-→ ranking
-→ optimizer decision
-→ seller-visible explanation.
+    ↓
+Stage 2 Rights Intelligence
+    ↓
+Eligible Universe
+    ↓
+Stage 3 Content Intelligence
+    ↓
+Semantic Candidates
+    ↓
+Stage 4 Demand + Scoring
+    ↓
+Scored Candidates
+    ↓
+Stage 5 Slate / Bundle Optimizer
+    ↓
+Stage 6 Explainability
+    ↓
+Seller Output
 
-The engine remains the SINGLE SOURCE OF TRUTH.
+For EVERY stage document:
 
-==================================================
-NON-NEGOTIABLE CEO CONTRACT
-==================================================
+- purpose
+- input
+- exact input schema
+- processing logic
+- output schema
+- database tables accessed
+- configuration accessed
+- external services accessed
+- algorithms
+- formulas
+- thresholds
+- filters
+- fallbacks
+- failure behavior
+- ordering/ranking behavior
+- what information is passed to the next stage
+- what information is discarded
+- tests covering the behavior
 
-1. HARD CONSTRAINTS MUST BE HARD
-
-Unknown or ambiguous rights:
-→ fail closed.
-
-Territory:
-→ exact rights territory.
-
-Platform:
-→ exact rights type.
-
-Exclusivity:
-→ enforce when requested.
-
-Availability:
-→ respect valid_from / valid_to.
-
-Future availability:
-→ respect future_availability_ok.
-
-Expired / held / sold / blocked:
-→ never leak into eligible candidates.
-
-Budget currency mismatch:
-→ fail closed.
-
-HARD_CAP:
-→ aggregate cost of the ENTIRE recommended slate must never exceed budget_max.
-
-Talent constraints:
-→ ANY and ALL semantics must be deterministic.
-
-Negative preferences:
-→ hard-gate currently supported negative dimensions.
-
-Release year:
-→ hard gate.
-
-Subtitles / dubbing:
-→ enforce according to the existing contract.
-
-No candidate may bypass a hard gate later in the pipeline.
+Also identify the exact source files/functions/classes responsible for each operation.
 
 ==================================================
-2. STRUCTUREDBRIEF CONTRACT
+PHASE 3 — STAGE 1: BUYER INTELLIGENCE
 ==================================================
 
-Trace EVERY StructuredBrief field through the actual runtime.
+Document exactly how the transcript becomes StructuredBrief.
 
-For each field determine:
+Include:
 
-source
-→ consumer
-→ stage
-→ DB dependency
-→ behavior
-→ candidate effect
-→ final output/provenance
+- LLM/model used
+- prompt location
+- prompt behavior/rules
+- StructuredBrief schema
+- every field
+- field meaning
+- extraction rules
+- normalization rules
+- defaults
+- handling of unknown information
+- handling of contradictions
+- handling of replacements/corrections in conversation
+- handling of seller suggestions
+- handling of negative preferences
+- handling of talent
+- handling of similarity/reference titles
+- handling of genres
+- handling of territory
+- handling of platforms
+- handling of exclusivity
+- handling of language/localization
+- handling of availability window
+- handling of future availability
+- handling of buyer ownership
+- handling of budget
+- handling of currency
+- handling of unresolved/ambiguous information
 
-If a field is intended to affect recommendations but currently does not:
+IMPORTANT:
 
-FIX IT.
+Explicitly explain which fields are:
+- requirements
+- preferences
+- optional signals
+- unresolved information
 
-If a field is intentionally unused:
+Explain exactly how unknown differs from false/zero/empty.
 
-document it explicitly and do not fake implementation.
-
-Do NOT silently classify broken behavior as "intentionally unused" merely to make the audit green.
-
-Pay particular attention to:
-
-- buyer_name
-- territory
-- platform
-- exclusivity
-- sublicensing_required
-- language
-- subtitles_required
-- dubbing_required
-- genres
-- content_preferences
-- positive_preferences
-- requested_talent
-- talent_match_type
-- negative_preferences
-- budget_max
-- budget_currency
-- budget_type
-- release_year_min
-- release_year_max
-- max_titles
-- similarity_titles
-- semantic_intent
-- urgency
-- rights_expiry_interest
-- future_availability_ok
-- bundle_intent
-- include_buyer_history
+Document the exact StructuredBrief JSON/schema.
 
 ==================================================
-3. RIGHTS ARCHITECTURE
+PHASE 4 — STAGE 2: RIGHTS INTELLIGENCE
 ==================================================
 
-Canonical runtime rights source must be:
+Document the complete rights eligibility process.
 
-RightsUnit
-+
-RightsAvailability
-+
-RightsTypeLookup
-+
-Territory
+Explain:
 
-Do NOT reintroduce rights_records.
-
-If Redis RightsFilter / bitmap infrastructure is part of the intended architecture but is currently bypassed, determine whether it is actually required by the intended production contract.
-
-If it is required for correctness/performance/architecture, wire it correctly.
-
-If it is explicitly out of scope for the current production version, document that truthfully.
-
-Do not leave two competing rights implementations that developers may assume are both active.
-
-Ensure every evaluated title has a deterministic rights outcome.
-
-Preserve:
-
-- rights_unit_id
-- rights_availability_id
-- territory
+- RightsUnit
+- RightsAvailability
+- RightsTypeLookup
+- Territory
 - platform
 - exclusivity
 - availability status
-- timing state
-- price
-- currency
+- availability windows
+- future availability
+- buyer ownership
+- reserved/deal ownership
+- rights provenance
+
+Document the exact eligibility algorithm.
+
+For every condition, show:
+
+INPUT → CONDITION → RESULT
+
+Example format:
+
+territory mismatch
+→ excluded
+
+platform mismatch
+→ excluded
+
+exclusive requirement + non-exclusive rights
+→ excluded
+
+future availability + future_availability_ok=false
+→ excluded
+
+future availability + future_availability_ok=true
+→ eligible
+
+Do NOT use the example above unless verified in code.
+
+Document:
+- all statuses
+- all eligibility flags
+- all exclusion reasons
+- date comparisons
+- future availability behavior
+- ownership behavior
+- exclusivity behavior
+- unknown/unverified behavior
+- rights price source
 - provenance
 
-through the Candidate where applicable.
+Explain exactly which DB rows are used.
+
+Also identify any rights-related tables that exist but are NOT used by runtime.
 
 ==================================================
-4. CONTENT / SEMANTIC ENGINE
+PHASE 5 — STAGE 3: CONTENT INTELLIGENCE
 ==================================================
 
-Verify that the semantic stage actually consumes:
+Document:
 
-- semantic_intent
-- content_preferences
-- positive_preferences
-- similarity_titles, IF this field is contractually intended to influence matching.
+- embedding model
+- embedding generation
+- embedding storage
+- vector index
+- similarity search
+- semantic intent generation
+- positive preferences
+- similarity/reference titles
+- genres
+- negative preferences
+- localization
+- talent
+- candidate generation
+- candidate filtering
 
-Do not claim semantic matching if the system is merely returning neutral fallback scores.
+MOST IMPORTANT:
 
-Fallback must be explicit:
+Trace exactly how `similarity_titles` affect the embedding.
 
-semantic_fallback=true
+If the implementation combines:
+- semantic text embedding
+- reference-title embeddings
 
-and must never be presented as genuine semantic evidence.
+document the EXACT mathematical formula.
 
-If embeddings are unavailable:
+For example, if applicable:
 
-fail safely according to the existing contract.
+final_embedding =
+normalize(
+    α * text_embedding
+    +
+    β * reference_embedding
+)
 
-Do not invent similarity.
+But ONLY write this if confirmed from code.
 
-==================================================
-5. DEMAND ENGINE
-==================================================
+Document:
+- alpha/beta values
+- reference embedding aggregation
+- unknown reference behavior
+- empty reference behavior
+- normalization
+- cosine similarity/distance
+- top-K behavior
+- candidate limits
 
-Demand must follow:
+Document how negative preferences are used.
 
-Title
-→ DemandFeature
-→ territory-specific demand when available
-→ GLOBAL fallback when unavailable
-→ explicit provenance flag.
+Document exactly how genre matching is calculated.
 
-Never claim:
+Document talent matching.
 
-"High demand in India"
-
-when the actual source is:
-
-GLOBAL.
-
-Expose:
-
-demand_source
-demand_territory
-is_territory_specific
-demand_is_fallback
-
-where appropriate.
-
-==================================================
-6. TALENT ENGINE
-==================================================
-
-Implement and verify:
-
-ANY:
-candidate matches at least one requested talent.
-
-ALL:
-candidate matches every requested talent.
-
-Preserve:
-
-requested_talent
-matched_talent
-missing_talent
-talent_match_type
-talent_score
-
-into the final candidate evidence.
-
-The seller must be able to understand exactly why a title matched or failed talent requirements.
+Document localization matching.
 
 ==================================================
-7. SCORING
+PHASE 6 — STAGE 4: DEMAND + SCORING
 ==================================================
 
-Recommendation score must remain deterministic.
+This section MUST be extremely detailed.
 
-Use the existing configured weights.
+Document every signal contributing to the score.
 
-Verify:
+For every signal explain:
 
-final_score =
-semantic contribution
-+
-genre contribution
-+
-demand contribution
-+
-talent contribution
-+
-budget contribution
-+
-buyer-fit contribution
-+ any other legitimately configured components.
+- source
+- database table
+- column
+- transformation
+- normalization
+- freshness
+- fallback
+- final value
+- weight
+- interaction with other signals
 
-Do not duplicate scoring logic in UI.
+Document Demand Velocity completely.
 
-Do not invent new weights.
+If implemented, document:
 
-Do not alter weights merely to make benchmark results look better.
+1. raw DemandSignal ingestion
+2. rank normalization
+3. popularity normalization
+4. source aggregation
+5. geographic resolution
+6. GLOBAL fallback
+7. neutral fallback
+8. freshness decay
+9. final demand velocity
 
-Expose exact raw components and weighted contributions for verification.
+Include the EXACT formulas from the implementation.
 
-Ranking must be derived from actual engine score.
+Example structure:
+
+Rank normalization:
+...
+
+Popularity normalization:
+...
+
+Multi-source aggregation:
+...
+
+Freshness weighting:
+...
+
+Final Demand Velocity:
+...
+
+Then document the FINAL recommendation score formula.
+
+DO NOT infer it.
+
+Find the exact current scoring configuration/code and document:
+
+Score =
+w1 × semantic
++ w2 × genre
++ w3 × demand
++ ...
+
+Include:
+- every weight
+- every component
+- normalization range
+- missing-data behavior
+- fallback behavior
+- hard filters
+- soft scoring
+- tie-breaking
+- ranking
+
+If there are multiple scoring tiers/formulas/configurations, explain exactly when each one is used.
 
 ==================================================
-8. BUDGET
+PHASE 7 — COMMERCIAL ALTERNATIVES / FALLBACKS
 ==================================================
 
-HARD_CAP means:
+Document the exact fallback behavior.
 
-SUM(all selected title prices)
-<= budget_max
+Explain:
 
-for BOTH:
+- when direct matches are unavailable
+- semantic thresholds
+- genre thresholds
+- demand thresholds
+- commercial alternative classification
+- whether alternatives are ranked differently
+- whether alternatives can enter the final slate
+- rationale generation
+- how the UI distinguishes direct matches from alternatives
 
-bundle_intent=true
-bundle_intent=false
+Do not call something a "fallback" unless the code actually behaves as a fallback.
 
-and regardless of whether selection is strategic or greedy.
-
-Currency mismatch:
-→ fail closed.
-
-Soft target:
-→ may exceed the target according to existing scoring semantics.
-
-Expose:
-
-budget_max
-budget_currency
-budget_type
-selected_total
-remaining_budget
-selected_title_prices
-rejected_due_to_budget
-
-The engine must explain unused budget.
+Document the exact classification/rationale logic.
 
 ==================================================
-9. BUNDLE OPTIMIZER
+PHASE 8 — STAGE 5: SLATE / BUNDLE OPTIMIZER
 ==================================================
 
-When bundle_intent=true:
+Document:
 
-actually use the strategic optimizer.
-
-Verify:
-
-- value function
+- max titles
+- bundle size
+- budget constraint
+- currency handling
+- HARD_CAP
 - diversity
-- genre balancing
-- anchor/direct-match roles
-- aggregate budget
-- max_titles
-- rejected candidates
+- genre diversity
+- ranking inputs
+- optimization algorithm
+- constraint ordering
 - rejection reasons
-- stop reason.
+- how titles are added/removed
+- deterministic behavior
+- tie-breaking
 
-Do not allow the optimizer to silently drop candidates without a reason.
+Give mathematical representation of the optimization/constraints where applicable.
+
+Explain the difference between:
+
+HARD CONSTRAINTS
+vs
+SOFT PREFERENCES
+
+Document the exact order in which constraints are applied.
 
 ==================================================
-10. COMPLETE CANDIDATE ACCOUNTING
+PHASE 9 — STAGE 6: EXPLAINABILITY
 ==================================================
 
-This is CRITICAL.
+Document how the system generates:
 
-For every recommendation run, construct a reconciliation:
+- WHY THIS
+- WHY NOT
+- HOW TO PITCH
+- WHAT TO DISCLOSE
 
-INITIAL UNIVERSE
-        ↓
-RIGHTS EXCLUDED
-        ↓
-CONTENT / SEMANTIC EXCLUDED
-        ↓
-HARD CONSTRAINT EXCLUDED
-        ↓
-SCORED
-        ↓
-RANKED
-        ↓
-SELECTED
-        ↓
-SCORED BUT NOT SELECTED
+Determine whether explanations are:
 
-Every candidate entering a stage must have a deterministic terminal outcome.
+- deterministic
+- LLM-generated
+- template-generated
+- hybrid
 
-For candidates that are not selected, expose the strongest applicable reason.
+Do not assume.
+
+Document the exact SellerPitch schema.
+
+For each explanation field explain:
+
+- source data
+- generation logic
+- allowed information
+- caveats
+- provenance
+- whether hallucination is possible
+- whether recommendation logic is re-created by the UI
+
+IMPORTANT:
+
+The UI must NOT independently recreate recommendation logic.
+
+Document exactly what comes from the engine and what the frontend merely displays.
+
+==================================================
+PHASE 10 — DATABASE ARCHITECTURE
+==================================================
+
+Create a complete database documentation section.
+
+For EVERY relevant table document:
+
+TABLE NAME
+Purpose
+Primary Key
+Foreign Keys
+Important Columns
+Column Meaning
+Indexes
+Relationships
+Who writes to it
+Who reads from it
+When it is read
+Whether it affects recommendations
+
+At minimum investigate:
+
+- Title
+- RightsUnit
+- RightsAvailability
+- RightsTypeLookup
+- Territory
+- DemandFeature
+- DemandSignal
+- BuyerAccount
+- BuyerProfile
+- RecommendationRequest
+- RecommendationResult
+- Conversation
+- RecommendationFeedback
+- BitmapVersion
+- RightsEvaluationLog
+- rights_audit_log
+- SourceRegistry
+- SourceRun
+- TitleSourceMap
+- rights_records
+
+BUT DO NOT ASSUME ALL OF THESE ARE CURRENTLY ACTIVE.
+
+For each one classify:
+
+RUNTIME INPUT
+RUNTIME OUTPUT
+API/PERSISTENCE ONLY
+OFFLINE/ETL
+DEPRECATED/UNUSED
+
+Create an actual data lineage diagram:
+
+DB TABLE
+   ↓
+Repository/query
+   ↓
+Pipeline stage
+   ↓
+Field/signal
+   ↓
+Recommendation decision
+
+This is critical.
+
+==================================================
+PHASE 11 — DATABASE → ENGINE LINEAGE AUDIT
+==================================================
+
+Create a dedicated section answering:
+
+"Is the data in the database actually being used correctly?"
+
+For every important DB field:
+
+TABLE.COLUMN
+→ consumed by which function?
+→ consumed at which stage?
+→ transformed how?
+→ affects which output?
+→ directly affects ranking/filtering/explanation?
+→ not used?
+
+Explicitly identify:
+
+1. DB fields that affect eligibility
+2. DB fields that affect semantic search
+3. DB fields that affect scoring
+4. DB fields that affect optimization
+5. DB fields that affect explainability
+6. DB fields that are stored but unused
+7. fields parsed but never consumed
+8. deprecated data paths
+
+Do not hide unused fields.
+
+==================================================
+PHASE 12 — CONFIGURATION
+==================================================
+
+Document every configuration that affects recommendation behavior.
+
+Especially:
+
+- scoring_weights.yaml
+- thresholds
+- limits
+- feature flags
+- environment variables
+- model configuration
+- embedding configuration
+- database configuration
+- API configuration
+
+For each configuration:
+
+NAME
+Location
+Purpose
+Default
+Allowed values
+Runtime consumer
+What happens if changed
+
+Clearly identify FROZEN/LOCKED logic vs configurable logic.
+
+==================================================
+PHASE 13 — API CONTRACTS
+==================================================
+
+Document all important API endpoints.
+
+For each:
+
+METHOD
+PATH
+Purpose
+Request schema
+Response schema
+Errors
+Authentication if applicable
+Pipeline stages invoked
+DB writes
+DB reads
+
+Include a full example request and response.
+
+Ensure the examples match the CURRENT code.
+
+==================================================
+PHASE 14 — FRONTEND / SELLER UI
+==================================================
+
+Document:
+
+- frontend architecture
+- important components
+- API integration
+- recommendation card
+- SellerPitch rendering
+- WHY THIS
+- WHY NOT
+- HOW TO PITCH
+- WHAT TO DISCLOSE
+- evidence/provenance display
+- bundle economics
+
+Identify any mismatch between frontend types and current backend schemas.
+
+Especially verify whether structured SellerPitch is correctly consumed by the UI.
+
+==================================================
+PHASE 15 — DATA INGESTION / ETL
+==================================================
+
+Document how data gets into the database.
+
+For:
+
+- titles
+- rights
+- demand
+- sources
+
+Explain:
+
+source
+→ ingestion
+→ normalization
+→ DB table
+→ engine consumption
+
+Document:
+- source registry
+- source runs
+- freshness
+- deduplication
+- normalization
+- geographic handling
+- missing data
+- stale data
+
+==================================================
+PHASE 16 — TESTING
+==================================================
+
+Document the test architecture.
+
+List important test files and what they validate.
+
+Create a table:
+
+Behavior | Test | What it protects
+
+Include tests for:
+
+- rights eligibility
+- future availability
+- exclusivity
+- buyer ownership
+- semantic matching
+- similarity_titles
+- multiple reference titles
+- unknown reference titles
+- negative preferences
+- genre matching
+- demand velocity
+- geographic fallback
+- freshness
+- scoring
+- commercial alternatives
+- bundle constraints
+- explainability
+- API integration
+- transcript → StructuredBrief
+
+IMPORTANT:
+
+Do NOT simply report "all tests pass."
+
+Explain what is actually covered and what is NOT covered.
+
+Identify architectural holes/gaps.
+
+==================================================
+PHASE 17 — KNOWN LIMITATIONS
+==================================================
+
+Create an explicit section:
+
+KNOWN LIMITATIONS / NOT IMPLEMENTED
+
+Include anything discovered such as:
+
+- fields parsed but not used
+- DB tables not connected to runtime
+- sparse demand data
+- GLOBAL demand fallback
+- disabled/unused signals
+- latency limitations
+- missing automation
+- intentionally deferred features
+- UI limitations
+- data quality limitations
+
+DO NOT PRESENT LIMITATIONS AS BUGS unless they actually are bugs.
+
+Distinguish:
+
+BUG
+vs
+KNOWN LIMITATION
+vs
+INTENTIONAL DESIGN
+vs
+FUTURE WORK
+
+==================================================
+PHASE 18 — PERFORMANCE
+==================================================
+
+Document actual measured performance if tests/logs exist.
+
+Include:
+
+- end-to-end latency
+- stage latency
+- cold-start behavior
+- embedding/vector search latency
+- DB query latency
+- LLM latency
+- memory considerations
+- bottlenecks
+
+Do NOT claim SLA compliance unless actually measured.
+
+==================================================
+PHASE 19 — LOCAL SETUP
+==================================================
+
+Create a complete "How to Run" guide.
+
+Another developer should be able to follow it from a clean machine.
+
+Include:
+
+1. prerequisites
+2. environment setup
+3. dependencies
+4. environment variables
+5. database setup
+6. migrations
+7. seed data
+8. demand data
+9. rights data
+10. embedding/index setup
+11. LLM setup
+12. backend startup
+13. frontend startup
+14. test commands
+15. example API call
+16. expected result
+
+Document Windows-specific commands if the project currently requires them.
+
+==================================================
+PHASE 20 — DEBUGGING GUIDE
+==================================================
+
+Create a troubleshooting section.
 
 Examples:
 
-WRONG_TERRITORY
-WRONG_PLATFORM
-EXPIRED
-HELD
-SOLD
-BLOCKED
-FUTURE_NOT_ALLOWED
-NEGATIVE_GENRE
-LANGUAGE_MISMATCH
-DUBBING_REQUIRED
-SUBTITLE_REQUIRED
-RELEASE_YEAR_MISMATCH
-TALENT_MISMATCH
-SEMANTIC_BELOW_THRESHOLD
-CURRENCY_MISMATCH
-AGGREGATE_BUDGET_EXCEEDED
-MAX_TITLES_REACHED
-LOWER_SCORE_THAN_SELECTED
-GENRE_DIVERSITY_CONSTRAINT
+"If no recommendations are returned"
 
-No unexplained disappearance.
+→ check buyer brief
+→ check rights eligibility
+→ check territory
+→ check platform
+→ check availability
+→ check semantic candidates
+→ check scoring
+→ check optimizer
 
-==================================================
-11. WHY THIS / WHY NOT
-==================================================
+"If recommendations look commercially strong but semantically weak"
 
-The backend must produce factual evidence for seller explainability.
+→ inspect genre inventory
+→ inspect semantic score
+→ inspect commercial alternative classification
+→ inspect demand/star-power signals
 
-WHY THIS must be generated from actual engine state:
+"If future titles don't appear"
 
-- matched buyer requirements
-- talent match
-- genre match
-- semantic relevance
-- demand
-- rights timing
-- price
-- commercial value
-- bundle role.
+→ inspect future_availability_ok
+→ inspect RightsAvailability
+→ inspect date logic
 
-WHY NOT must be generated from actual rejection telemetry.
+etc.
 
-Never generate explanations from assumptions.
-
-Never let the UI invent reasons.
+Every troubleshooting path must reference actual implementation.
 
 ==================================================
-12. SELLER PITCH
+PHASE 21 — CHANGE SAFETY GUIDE
 ==================================================
 
-Seller-facing explanations should answer:
+Create a section:
 
-WHY SHOULD I PITCH THIS TITLE?
+"HOW TO MODIFY THE ENGINE SAFELY"
 
-HOW SHOULD I POSITION IT TO THE BUYER?
+Explain what happens if a developer changes:
 
-WHAT IS THE COMMERCIAL HOOK?
+- Stage 1 prompt
+- StructuredBrief schema
+- rights rules
+- scoring weights
+- thresholds
+- embeddings
+- candidate count
+- demand formula
+- optimizer constraints
+- explanation templates
+- database schema
 
-WHAT MUST I DISCLOSE?
+For each change explain:
 
-WHAT MAKES THIS TITLE DIFFERENT FROM THE OTHER OPTIONS?
+Potential impact
+Tests that MUST be run
+Possible downstream effects
 
-For bundles:
+Especially explain the dependency:
 
-WHY THIS PACKAGE?
-
-WHAT IS THE PACKAGE ECONOMICALLY?
-
-WHAT BUDGET REMAINS?
-
-WHY WERE OTHER TITLES NOT INCLUDED?
-
-WHAT IS THE STRONGEST SALES ANGLE?
-
-These are presentation layers over engine evidence.
-
-Do not alter recommendation logic to create a nicer pitch.
-
-==================================================
-13. PROVENANCE
-==================================================
-
-Every seller-visible commercial claim must have backend evidence.
-
-Expose lineage such as:
-
-Title ID
-RightsUnit ID
-RightsAvailability ID
-DemandFeature source
-Demand territory
-Demand fallback state
-Price
-Currency
-Rights timing
-Semantic fallback
-Buyer-fit fallback
-Score breakdown
-Scoring weights/version
-
-MOCK / DEVELOPMENT DATA must remain explicitly labelled where applicable.
+StructuredBrief
+→ Rights
+→ Content
+→ Scoring
+→ Optimization
+→ Explainability
 
 ==================================================
-14. DATABASE TRUTH
+PHASE 22 — ARCHITECTURE DIAGRAMS
 ==================================================
 
-Use the live development PostgreSQL database to verify representative recommendations.
+Include clean Mermaid diagrams where useful.
 
-For selected titles independently query the DB and prove:
+At minimum create:
 
-Title
-→ RightsUnit
-→ RightsAvailability
-→ DemandFeature
-→ Candidate
-→ final slate.
+1. High-level system architecture
+2. End-to-end recommendation pipeline
+3. Database ER/data relationship diagram
+4. DB → pipeline lineage
+5. Stage dependency diagram
+6. Demand Velocity calculation flow
+7. Recommendation scoring flow
+8. Seller output/explainability flow
 
-Never modify DB data to manufacture passing scenarios.
-
-==================================================
-15. TESTING
-==================================================
-
-Create regression tests for every genuine defect fixed.
-
-Tests must prove behavior, not implementation details.
-
-Include adversarial tests for:
-
-- unknown territory
-- unknown platform
-- exclusive vs non-exclusive
-- future availability true/false
-- expired rights
-- held/sold rights
-- negative preferences
-- ANY talent
-- ALL talent
-- budget currency mismatch
-- zero budget
-- aggregate HARD_CAP
-- soft budget target
-- semantic fallback
-- demand fallback
-- release year
-- localization
-- bundle selection
-- optimizer rejection reasons.
-
-Run:
-
-focused tests
-→ engine tests
-→ full pytest suite.
-
-Never weaken a test simply to obtain green.
-
-If an existing test is wrong, prove production behavior first and document the correction.
+Use Mermaid syntax so the diagrams remain editable.
 
 ==================================================
-16. PERFORMANCE
+PHASE 23 — GLOSSARY
 ==================================================
 
-Do not redesign the architecture solely to chase latency during this task.
+Create a glossary for project-specific terminology.
 
-Measure current warm/cold behavior.
+Examples:
 
-Document realistic latency.
+StructuredBrief
+Eligible Universe
+Semantic Candidates
+Demand Velocity
+Asset Readiness
+Buyer Fit
+Budget Fit
+Commercial Alternative
+HARD_CAP
+RightsUnit
+RightsAvailability
+SellerPitch
 
-Do not claim <200ms guaranteed unless actually demonstrated.
-
-==================================================
-17. IMPLEMENTATION RULES
-==================================================
-
-MINIMUM REQUIRED CHANGES ONLY.
-
-Do not:
-
-- redesign the engine
-- change scoring weights
-- change ranking semantics
-- alter DB data
-- introduce UI business logic
-- duplicate pipeline calculations
-- modify legacy UI
-- revive deprecated rights_records
-- weaken tests
-- refactor unrelated code.
-
-But DO fix genuine contract violations.
-
-If a component is genuinely required by the intended architecture and currently bypassed, fix the wiring rather than merely documenting the bypass.
+Only include terms actually used by the implementation.
 
 ==================================================
-18. COMPLETION CRITERIA
+PHASE 24 — FINAL TRUTH TABLE
 ==================================================
 
-You are NOT done when the audit report says PASS.
+At the end create a very important table:
 
-You are done only when:
+Feature | Exists in DB | Parsed | Used by Runtime | Affects Recommendation | Affects Explanation | Status
 
-[ ] Every material StructuredBrief field has a verified contract.
-
-[ ] Every hard constraint is fail-closed.
-
-[ ] Future availability behaves correctly.
-
-[ ] Rights lineage is preserved.
-
-[ ] Demand provenance is truthful.
-
-[ ] Talent ANY/ALL is correct.
-
-[ ] Semantic signals actually behave according to contract.
-
-[ ] Score math reconciles exactly.
-
-[ ] Ranking follows actual scores.
-
-[ ] Aggregate HARD_CAP works in every selection mode.
-
-[ ] Bundle optimizer is accountable.
-
-[ ] Every meaningful candidate rejection has a reason.
-
-[ ] WHY THIS is evidence-backed.
-
-[ ] WHY NOT is evidence-backed.
-
-[ ] Seller pitch/disclosure evidence comes from engine state.
-
-[ ] DB lineage can be independently verified.
-
-[ ] API payload preserves required evidence.
-
-[ ] No UI-side recommendation logic exists.
-
-[ ] Regression tests cover every genuine fix.
-
-[ ] Full test suite passes.
-
-[ ] Final runtime scenarios confirm behavior against live DB.
+This should expose architectural gaps clearly.
 
 ==================================================
-FINAL DELIVERABLE
+PHASE 25 — FINAL HANDOVER CHECKLIST
 ==================================================
 
-Produce:
+Create a checklist covering:
 
-docs/FINAL_ENGINE_READINESS.md
+[ ] Architecture documented
+[ ] Pipeline documented
+[ ] Stage 1 documented
+[ ] StructuredBrief documented
+[ ] Rights documented
+[ ] Content intelligence documented
+[ ] Embeddings documented
+[ ] Demand documented
+[ ] Scoring formulas documented
+[ ] Optimizer documented
+[ ] Explainability documented
+[ ] DB schema documented
+[ ] DB lineage documented
+[ ] API documented
+[ ] UI documented
+[ ] ETL documented
+[ ] Tests documented
+[ ] Limitations documented
+[ ] Configuration documented
+[ ] Local setup documented
+[ ] Debugging documented
+[ ] Change safety documented
+[ ] Deprecated systems documented
 
-It must contain:
+==================================================
+DOCUMENT STRUCTURE
+==================================================
 
-1. What was broken.
-2. What was fixed.
-3. Why each fix was necessary.
-4. Exact files changed.
-5. StructuredBrief field matrix.
-6. Stage-by-stage runtime flow.
-7. DB lineage.
-8. Candidate accounting.
-9. Scoring verification.
-10. Budget verification.
-11. Bundle verification.
-12. WHY THIS / WHY NOT verification.
-13. Seller explainability verification.
-14. Adversarial tests.
-15. Full test results.
-16. Remaining intentional limitations.
-17. Final verdict.
+Produce these files:
 
-FINAL VERDICT MUST BE ONE OF:
+1. HANDOVER_README.md
+   - Executive overview
+   - What the system does
+   - How to run it
+   - Architecture summary
+   - Links to other documents
 
-READY
-READY WITH DOCUMENTED LIMITATIONS
-NOT READY
+2. SYSTEM_ARCHITECTURE.md
+   - Complete architecture
+   - Stage-by-stage pipeline
+   - diagrams
+   - dependencies
 
-Do not call it READY merely because tests pass.
+3. ENGINE_ALGORITHMS.md
+   - ALL mathematical formulas
+   - normalization
+   - embeddings
+   - semantic similarity
+   - rights eligibility
+   - demand velocity
+   - scoring
+   - optimization
+   - thresholds
+   - ranking
 
-The implementation itself must satisfy the contract.
+4. DATABASE_SCHEMA_AND_LINEAGE.md
+   - complete schema
+   - relationships
+   - DB → engine lineage
+   - active vs unused tables/fields
 
-Continue until all genuine correctness gaps are fixed or explicitly proven to be outside the current product contract.
+5. API_AND_UI.md
+   - API contracts
+   - request/response examples
+   - frontend architecture
+   - SellerPitch
+   - UI/backend contract
+
+6. DATA_PIPELINES.md
+   - ingestion
+   - ETL
+   - demand
+   - rights
+   - source provenance
+
+7. TESTING_AND_VALIDATION.md
+   - test architecture
+   - coverage
+   - important invariants
+   - integration tests
+   - known gaps
+
+8. OPERATIONS_AND_DEBUGGING.md
+   - setup
+   - deployment/runbook
+   - troubleshooting
+   - performance
+   - configuration
+   - environment variables
+
+9. CHANGELOG_AND_KNOWN_LIMITATIONS.md
+   - implemented changes
+   - deprecated systems
+   - intentional limitations
+   - future work
+   - known discrepancies
+
+10. ENGINE_HANDOVER.md
+   - FINAL MASTER DOCUMENT
+   - concise but complete technical handover
+   - links/references to all detailed documents
+
+==================================================
+QUALITY REQUIREMENTS
+==================================================
+
+The documentation must be useful to a developer who has NEVER seen this project.
+
+A developer reading it should be able to answer:
+
+1. What happens when a buyer submits a transcript?
+2. What exactly becomes the StructuredBrief?
+3. How are rights checked?
+4. Which titles survive rights filtering?
+5. How are semantic candidates generated?
+6. How do similarity titles work mathematically?
+7. How is demand calculated?
+8. How does geographic fallback work?
+9. How is freshness handled?
+10. What exact formula produces the recommendation score?
+11. What are the weights?
+12. What are the thresholds?
+13. What happens when requested inventory doesn't exist?
+14. How are commercial alternatives identified?
+15. How does the bundle optimizer work?
+16. How are WHY THIS / WHY NOT / HOW TO PITCH / WHAT TO DISCLOSE generated?
+17. Which database fields actually affect recommendations?
+18. Which database fields are unused?
+19. Which systems are deprecated?
+20. How do I run the project?
+21. How do I debug it?
+22. What can I safely change?
+23. What is NOT implemented?
+
+==================================================
+ANTI-HALLUCINATION REQUIREMENTS
+==================================================
+
+Before writing any formula or behavior:
+
+SEARCH THE CODE.
+
+Before claiming a DB field is used:
+
+FIND THE QUERY/REPOSITORY/CALL SITE.
+
+Before claiming a threshold:
+
+FIND THE CONFIGURATION OR CONSTANT.
+
+Before claiming a stage uses a signal:
+
+TRACE THE SIGNAL INTO THE STAGE.
+
+Before claiming a test validates behavior:
+
+OPEN THE TEST.
+
+If evidence cannot be found, write:
+
+"NOT VERIFIED IN CURRENT IMPLEMENTATION"
+
+instead of guessing.
+
+Do not silently reconcile contradictory documentation.
+
+==================================================
+FINAL FORENSIC REPORT
+==================================================
+
+Before finishing, produce a short internal audit section in ENGINE_HANDOVER.md:
+
+"IMPLEMENTATION VS DOCUMENTATION AUDIT"
+
+Include:
+
+- documented behavior confirmed by code
+- documented behavior not found
+- DB fields not consumed
+- dead/deprecated components
+- formulas verified from code
+- formulas that were only described but not implemented
+- potential architectural risks
+- potential maintenance risks
+
+Then run the relevant tests.
+
+Do not modify production logic merely to make documentation easier.
+
+Do not weaken tests.
+
+Do not change scoring, rights, ranking, thresholds, prompts, schemas, or business logic unless absolutely required to correct documentation artifacts.
+
+The purpose of this task is DOCUMENTATION + FORENSIC TRACEABILITY, NOT REFACTORING.
+
+At the end, report:
+
+1. Files created
+2. Existing files modified
+3. Exact commands/tests run
+4. Test results
+5. Important discoveries
+6. Unused/deprecated components found
+7. Any contradictions discovered
+8. Any areas that could NOT be verified
+
+Make the documentation precise enough that another engineer can take ownership of the engine without needing the original developer.

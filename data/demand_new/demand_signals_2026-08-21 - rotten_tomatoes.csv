@@ -1,0 +1,89 @@
+source,region_code,geography,signal_date,entity_id,entity_name,metric_name,metric_value,metric_value_text,unit,source_ref,fetched_at
+rotten_tomatoes,US-CA,US,2026-08-21,the_invite,The Invite,popularity_rank,1,,rank,https://www.rottentomatoes.com/m/the_invite,2026-08-21T08:00:43.922959+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_invite,The Invite,critic_score,97,,percent_0_100,https://www.rottentomatoes.com/m/the_invite,2026-08-21T08:00:43.922980+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_invite,The Invite,critic_review_count,273,,count,https://www.rottentomatoes.com/m/the_invite,2026-08-21T08:00:43.922986+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,dont_say_good_luck,Don't Say Good Luck,popularity_rank,2,,rank,https://www.rottentomatoes.com/m/dont_say_good_luck,2026-08-21T08:00:43.922996+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,dont_say_good_luck,Don't Say Good Luck,critic_score,95,,percent_0_100,https://www.rottentomatoes.com/m/dont_say_good_luck,2026-08-21T08:00:43.923001+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,dont_say_good_luck,Don't Say Good Luck,critic_review_count,37,,count,https://www.rottentomatoes.com/m/dont_say_good_luck,2026-08-21T08:00:43.923006+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_last_house_2026,The Last House,popularity_rank,3,,rank,https://www.rottentomatoes.com/m/the_last_house_2026,2026-08-21T08:00:43.923012+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_last_house_2026,The Last House,critic_score,21,,percent_0_100,https://www.rottentomatoes.com/m/the_last_house_2026,2026-08-21T08:00:43.923016+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_last_house_2026,The Last House,critic_review_count,70,,count,https://www.rottentomatoes.com/m/the_last_house_2026,2026-08-21T08:00:43.923020+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,obsession_2025,Obsession,popularity_rank,4,,rank,https://www.rottentomatoes.com/m/obsession_2025,2026-08-21T08:00:43.923025+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,obsession_2025,Obsession,critic_score,93,,percent_0_100,https://www.rottentomatoes.com/m/obsession_2025,2026-08-21T08:00:43.923028+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,obsession_2025,Obsession,critic_review_count,320,,count,https://www.rottentomatoes.com/m/obsession_2025,2026-08-21T08:00:43.923032+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,blue_film,Blue Film,popularity_rank,5,,rank,https://www.rottentomatoes.com/m/blue_film,2026-08-21T08:00:43.923037+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,blue_film,Blue Film,critic_score,92,,percent_0_100,https://www.rottentomatoes.com/m/blue_film,2026-08-21T08:00:43.923041+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,blue_film,Blue Film,critic_review_count,51,,count,https://www.rottentomatoes.com/m/blue_film,2026-08-21T08:00:43.923044+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,leviticus,Leviticus,popularity_rank,6,,rank,https://www.rottentomatoes.com/m/leviticus,2026-08-21T08:00:43.923049+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,leviticus,Leviticus,critic_score,92,,percent_0_100,https://www.rottentomatoes.com/m/leviticus,2026-08-21T08:00:43.923052+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,leviticus,Leviticus,critic_review_count,156,,count,https://www.rottentomatoes.com/m/leviticus,2026-08-21T08:00:43.923056+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,disclosure_day,Disclosure Day,popularity_rank,7,,rank,https://www.rottentomatoes.com/m/disclosure_day,2026-08-21T08:00:43.923060+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,disclosure_day,Disclosure Day,critic_score,80,,percent_0_100,https://www.rottentomatoes.com/m/disclosure_day,2026-08-21T08:00:43.923064+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,disclosure_day,Disclosure Day,critic_review_count,433,,count,https://www.rottentomatoes.com/m/disclosure_day,2026-08-21T08:00:43.923067+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,normal_2025,Normal,popularity_rank,8,,rank,https://www.rottentomatoes.com/m/normal_2025,2026-08-21T08:00:43.923071+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,normal_2025,Normal,critic_score,77,,percent_0_100,https://www.rottentomatoes.com/m/normal_2025,2026-08-21T08:00:43.923075+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,normal_2025,Normal,critic_review_count,164,,count,https://www.rottentomatoes.com/m/normal_2025,2026-08-21T08:00:43.923078+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,backrooms,Backrooms,popularity_rank,9,,rank,https://www.rottentomatoes.com/m/backrooms,2026-08-21T08:00:43.923083+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,backrooms,Backrooms,critic_score,87,,percent_0_100,https://www.rottentomatoes.com/m/backrooms,2026-08-21T08:00:43.923087+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,backrooms,Backrooms,critic_review_count,303,,count,https://www.rottentomatoes.com/m/backrooms,2026-08-21T08:00:43.923090+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_drama,The Drama,popularity_rank,10,,rank,https://www.rottentomatoes.com/m/the_drama,2026-08-21T08:00:43.923094+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_drama,The Drama,critic_score,77,,percent_0_100,https://www.rottentomatoes.com/m/the_drama,2026-08-21T08:00:43.923098+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_drama,The Drama,critic_review_count,299,,count,https://www.rottentomatoes.com/m/the_drama,2026-08-21T08:00:43.923101+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,project_hail_mary,Project Hail Mary,popularity_rank,11,,rank,https://www.rottentomatoes.com/m/project_hail_mary,2026-08-21T08:00:43.923105+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,project_hail_mary,Project Hail Mary,critic_score,95,,percent_0_100,https://www.rottentomatoes.com/m/project_hail_mary,2026-08-21T08:00:43.923109+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,project_hail_mary,Project Hail Mary,critic_review_count,429,,count,https://www.rottentomatoes.com/m/project_hail_mary,2026-08-21T08:00:43.923113+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_furious_2025,The Furious,popularity_rank,12,,rank,https://www.rottentomatoes.com/m/the_furious_2025,2026-08-21T08:00:43.923117+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_furious_2025,The Furious,critic_score,98,,percent_0_100,https://www.rottentomatoes.com/m/the_furious_2025,2026-08-21T08:00:43.923121+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_furious_2025,The Furious,critic_review_count,151,,count,https://www.rottentomatoes.com/m/the_furious_2025,2026-08-21T08:00:43.923125+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,minions_and_monsters,Minions & Monsters,popularity_rank,13,,rank,https://www.rottentomatoes.com/m/minions_and_monsters,2026-08-21T08:00:43.923129+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,minions_and_monsters,Minions & Monsters,critic_score,89,,percent_0_100,https://www.rottentomatoes.com/m/minions_and_monsters,2026-08-21T08:00:43.923133+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,minions_and_monsters,Minions & Monsters,critic_review_count,180,,count,https://www.rottentomatoes.com/m/minions_and_monsters,2026-08-21T08:00:43.923136+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,tuner,Tuner,popularity_rank,14,,rank,https://www.rottentomatoes.com/m/tuner,2026-08-21T08:00:43.923141+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,tuner,Tuner,critic_score,94,,percent_0_100,https://www.rottentomatoes.com/m/tuner,2026-08-21T08:00:43.923144+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,tuner,Tuner,critic_review_count,191,,count,https://www.rottentomatoes.com/m/tuner,2026-08-21T08:00:43.923148+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,hokum,Hokum,popularity_rank,15,,rank,https://www.rottentomatoes.com/m/hokum,2026-08-21T08:00:43.923153+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,hokum,Hokum,critic_score,90,,percent_0_100,https://www.rottentomatoes.com/m/hokum,2026-08-21T08:00:43.923156+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,hokum,Hokum,critic_review_count,206,,count,https://www.rottentomatoes.com/m/hokum,2026-08-21T08:00:43.923159+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,supergirl_2026,Supergirl,popularity_rank,16,,rank,https://www.rottentomatoes.com/m/supergirl_2026,2026-08-21T08:00:43.923164+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,supergirl_2026,Supergirl,critic_score,53,,percent_0_100,https://www.rottentomatoes.com/m/supergirl_2026,2026-08-21T08:00:43.923167+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,supergirl_2026,Supergirl,critic_review_count,371,,count,https://www.rottentomatoes.com/m/supergirl_2026,2026-08-21T08:00:43.923171+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,michael,Michael,popularity_rank,17,,rank,https://www.rottentomatoes.com/m/michael,2026-08-21T08:00:43.923175+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,michael,Michael,critic_score,38,,percent_0_100,https://www.rottentomatoes.com/m/michael,2026-08-21T08:00:43.923179+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,michael,Michael,critic_review_count,307,,count,https://www.rottentomatoes.com/m/michael,2026-08-21T08:00:43.923182+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,spider_man_no_way_home,Spider-Man: No Way Home,popularity_rank,18,,rank,https://www.rottentomatoes.com/m/spider_man_no_way_home,2026-08-21T08:00:43.923187+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,spider_man_no_way_home,Spider-Man: No Way Home,critic_score,93,,percent_0_100,https://www.rottentomatoes.com/m/spider_man_no_way_home,2026-08-21T08:00:43.923191+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,spider_man_no_way_home,Spider-Man: No Way Home,critic_review_count,430,,count,https://www.rottentomatoes.com/m/spider_man_no_way_home,2026-08-21T08:00:43.923195+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_sheep_detectives,The Sheep Detectives,popularity_rank,19,,rank,https://www.rottentomatoes.com/m/the_sheep_detectives,2026-08-21T08:00:43.923199+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_sheep_detectives,The Sheep Detectives,critic_score,95,,percent_0_100,https://www.rottentomatoes.com/m/the_sheep_detectives,2026-08-21T08:00:43.923202+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_sheep_detectives,The Sheep Detectives,critic_review_count,207,,count,https://www.rottentomatoes.com/m/the_sheep_detectives,2026-08-21T08:00:43.923206+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,young_washington,Young Washington,popularity_rank,20,,rank,https://www.rottentomatoes.com/m/young_washington,2026-08-21T08:00:43.923210+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,young_washington,Young Washington,critic_score,61,,percent_0_100,https://www.rottentomatoes.com/m/young_washington,2026-08-21T08:00:43.923214+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,young_washington,Young Washington,critic_review_count,56,,count,https://www.rottentomatoes.com/m/young_washington,2026-08-21T08:00:43.923218+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,pressure_2026,Pressure,popularity_rank,21,,rank,https://www.rottentomatoes.com/m/pressure_2026,2026-08-21T08:00:43.923222+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,pressure_2026,Pressure,critic_score,86,,percent_0_100,https://www.rottentomatoes.com/m/pressure_2026,2026-08-21T08:00:43.923226+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,pressure_2026,Pressure,critic_review_count,115,,count,https://www.rottentomatoes.com/m/pressure_2026,2026-08-21T08:00:43.923229+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,masters_of_the_universe_2026,Masters of the Universe,popularity_rank,22,,rank,https://www.rottentomatoes.com/m/masters_of_the_universe_2026,2026-08-21T08:00:43.923233+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,masters_of_the_universe_2026,Masters of the Universe,critic_score,67,,percent_0_100,https://www.rottentomatoes.com/m/masters_of_the_universe_2026,2026-08-21T08:00:43.923237+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,masters_of_the_universe_2026,Masters of the Universe,critic_review_count,257,,count,https://www.rottentomatoes.com/m/masters_of_the_universe_2026,2026-08-21T08:00:43.923241+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_perfect_neighbor_2025,The Perfect Neighbor,popularity_rank,23,,rank,https://www.rottentomatoes.com/m/the_perfect_neighbor_2025,2026-08-21T08:00:43.923245+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_perfect_neighbor_2025,The Perfect Neighbor,critic_score,99,,percent_0_100,https://www.rottentomatoes.com/m/the_perfect_neighbor_2025,2026-08-21T08:00:43.923249+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_perfect_neighbor_2025,The Perfect Neighbor,critic_review_count,100,,count,https://www.rottentomatoes.com/m/the_perfect_neighbor_2025,2026-08-21T08:00:43.923252+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,evil_dead_burn,Evil Dead Burn,popularity_rank,24,,rank,https://www.rottentomatoes.com/m/evil_dead_burn,2026-08-21T08:00:43.923256+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,evil_dead_burn,Evil Dead Burn,critic_score,71,,percent_0_100,https://www.rottentomatoes.com/m/evil_dead_burn,2026-08-21T08:00:43.923260+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,evil_dead_burn,Evil Dead Burn,critic_review_count,204,,count,https://www.rottentomatoes.com/m/evil_dead_burn,2026-08-21T08:00:43.923263+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,in_the_land_of_saints_and_sinners,In the Land of Saints and Sinners,popularity_rank,25,,rank,https://www.rottentomatoes.com/m/in_the_land_of_saints_and_sinners,2026-08-21T08:00:43.923267+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,in_the_land_of_saints_and_sinners,In the Land of Saints and Sinners,critic_score,83,,percent_0_100,https://www.rottentomatoes.com/m/in_the_land_of_saints_and_sinners,2026-08-21T08:00:43.923271+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,in_the_land_of_saints_and_sinners,In the Land of Saints and Sinners,critic_review_count,80,,count,https://www.rottentomatoes.com/m/in_the_land_of_saints_and_sinners,2026-08-21T08:00:43.923274+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,toy_story_5,Toy Story 5,popularity_rank,26,,rank,https://www.rottentomatoes.com/m/toy_story_5,2026-08-21T08:00:43.923278+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,toy_story_5,Toy Story 5,critic_score,93,,percent_0_100,https://www.rottentomatoes.com/m/toy_story_5,2026-08-21T08:00:43.923281+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,toy_story_5,Toy Story 5,critic_review_count,322,,count,https://www.rottentomatoes.com/m/toy_story_5,2026-08-21T08:00:43.923286+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,train_to_busan,Train to Busan,popularity_rank,27,,rank,https://www.rottentomatoes.com/m/train_to_busan,2026-08-21T08:00:43.923296+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,train_to_busan,Train to Busan,critic_score,95,,percent_0_100,https://www.rottentomatoes.com/m/train_to_busan,2026-08-21T08:00:43.923300+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,train_to_busan,Train to Busan,critic_review_count,130,,count,https://www.rottentomatoes.com/m/train_to_busan,2026-08-21T08:00:43.923303+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_death_of_robin_hood,The Death of Robin Hood,popularity_rank,28,,rank,https://www.rottentomatoes.com/m/the_death_of_robin_hood,2026-08-21T08:00:43.923308+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_death_of_robin_hood,The Death of Robin Hood,critic_score,67,,percent_0_100,https://www.rottentomatoes.com/m/the_death_of_robin_hood,2026-08-21T08:00:43.923311+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_death_of_robin_hood,The Death of Robin Hood,critic_review_count,164,,count,https://www.rottentomatoes.com/m/the_death_of_robin_hood,2026-08-21T08:00:43.923315+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,dont_say_good_luck,Don't Say Good Luck,audience_rating_count,250,,count,https://www.rottentomatoes.com/m/dont_say_good_luck,2026-08-21T08:00:48.641379+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_last_house_2026,The Last House (2026),audience_rating_count,1000,,count,https://www.rottentomatoes.com/m/the_last_house_2026,2026-08-21T08:00:51.008485+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,blue_film,Blue Film,audience_rating_count,50,,count,https://www.rottentomatoes.com/m/blue_film,2026-08-21T08:00:55.134710+00:00
+rotten_tomatoes,US-CA,US,2026-08-21,the_perfect_neighbor_2025,The Perfect Neighbor (2025),audience_rating_count,1000,,count,https://www.rottentomatoes.com/m/the_perfect_neighbor_2025,2026-08-21T08:01:41.195102+00:00

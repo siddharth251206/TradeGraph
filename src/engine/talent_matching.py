@@ -128,10 +128,10 @@ def extract_person_names_from_text(text: str) -> tuple[list[str], str]:
     Returns (names, match_type) where match_type is 'ANY' or 'ALL'.
     """
     patterns = [
-        # Explicit talent introduction verbs: "starring", "featuring", "with", "directed by"
+        # Explicit talent introduction verbs: "starring", "featuring", "directed by" (avoid bare "with"/"by")
         re.compile(
-            r"(?:starring|featuring|with|movies?\s+of|films?\s+of|directed\s+by|by)\s+"
-            r"([A-Za-z][A-Za-z.\s&,]{2,80}?)(?=\s+(?:for\b|in\b|on\b|under\b|budget\b|,|\.)|$)",
+            r"(?:starring|featuring|lead\s+actor|cast\s+includes?|directed\s+by)\s+"
+            r"([A-Za-z][A-Za-z.\s&,]{2,50}?)(?=\s+(?:for\b|in\b|on\b|under\b|budget\b|,|\.)|$)",
             re.IGNORECASE,
         ),
         # "[something] movies/films/titles" pattern — captures who is requested

@@ -1,0 +1,19 @@
+source,region_code,geography,signal_date,entity_id,entity_name,metric_name,metric_value,metric_value_text,unit,source_ref,fetched_at
+google_trends,US-CA,US,2026-08-21,movies,movies,search_interest_index,76,,index_0_100,US:movies,2026-08-21T07:59:26.129687+00:00
+google_trends,US-CA,US,2026-08-21,movie trailers,movie trailers,search_interest_index,53,,index_0_100,US:movie trailers,2026-08-21T07:59:42.962648+00:00
+google_trends,US-CA,US,2026-08-21,new movies,new movies,search_interest_index,55,,index_0_100,US:new movies,2026-08-21T08:00:08.346508+00:00
+google_trends,US-CA,US,2026-08-21,horror movies,horror movies,search_interest_index,95,,index_0_100,US:horror movies,2026-08-21T08:00:09.952641+00:00
+google_trends,US-CA,US,2026-08-21,action movies,action movies,search_interest_index,80,,index_0_100,US:action movies,2026-08-21T08:00:11.576864+00:00
+google_trends,US-CA,US,2026-08-21,sci fi movies,sci fi movies,search_interest_index,51,,index_0_100,US:sci fi movies,2026-08-21T08:00:13.081235+00:00
+google_trends,US-CA,US,2026-08-21,comedy movies,comedy movies,search_interest_index,84,,index_0_100,US:comedy movies,2026-08-21T08:00:14.594408+00:00
+google_trends,US-CA,US,2026-08-21,indian movies,indian movies,search_interest_index,73,,index_0_100,US:indian movies,2026-08-21T08:00:16.143817+00:00
+google_trends,US-CA,US,2026-08-21,bollywood,bollywood,search_interest_index,86,,index_0_100,US:bollywood,2026-08-21T08:00:17.713378+00:00
+google_trends,US-CA,CA,2026-08-21,movies,movies,search_interest_index,89,,index_0_100,CA:movies,2026-08-21T08:00:19.201193+00:00
+google_trends,US-CA,CA,2026-08-21,movie trailers,movie trailers,search_interest_index,37,,index_0_100,CA:movie trailers,2026-08-21T08:00:20.719136+00:00
+google_trends,US-CA,CA,2026-08-21,new movies,new movies,search_interest_index,64,,index_0_100,CA:new movies,2026-08-21T08:00:22.072772+00:00
+google_trends,US-CA,CA,2026-08-21,horror movies,horror movies,search_interest_index,100,,index_0_100,CA:horror movies,2026-08-21T08:00:23.307380+00:00
+google_trends,US-CA,CA,2026-08-21,action movies,action movies,search_interest_index,79,,index_0_100,CA:action movies,2026-08-21T08:00:24.542591+00:00
+google_trends,US-CA,CA,2026-08-21,sci fi movies,sci fi movies,search_interest_index,63,,index_0_100,CA:sci fi movies,2026-08-21T08:00:25.883390+00:00
+google_trends,US-CA,CA,2026-08-21,comedy movies,comedy movies,search_interest_index,75,,index_0_100,CA:comedy movies,2026-08-21T08:00:27.262076+00:00
+google_trends,US-CA,CA,2026-08-21,indian movies,indian movies,search_interest_index,76,,index_0_100,CA:indian movies,2026-08-21T08:00:33.672963+00:00
+google_trends,US-CA,CA,2026-08-21,bollywood,bollywood,search_interest_index,83,,index_0_100,CA:bollywood,2026-08-21T08:00:35.148952+00:00

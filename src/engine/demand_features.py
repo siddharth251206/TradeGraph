@@ -97,6 +97,7 @@ def load_demand_features(
     territory: str,
     db_session,
     reference_date: Optional[date] = None,
+    strict_territory_demand: bool = False,
 ) -> dict[int, DemandFeatureRow]:
     """
     Load geography-specific demand features for a set of titles.
@@ -105,12 +106,11 @@ def load_demand_features(
 
     RULES:
     1. Loads features for the EXACT territory requested first.
-    2. If no territory-specific row exists, falls back to territory_code="GLOBAL"
-       (the real dataset's Demand Signals file provides only global scores).
-       The returned row is marked is_territory_specific=False with missing_reason
-       so the explainer can correctly label it as a global fallback, not local demand.
-    3. If neither territory-specific nor GLOBAL row exists, returns neutral=0.5
-       with is_missing=True.
+    2. If strict_territory_demand=True:
+       Strictly ignores global fallback. Missing territory data returns neutral 0.5 with
+       is_missing=True and a clear disclosure note.
+    3. If strict_territory_demand=False (default):
+       Falls back to territory_code="GLOBAL" if local territory data is missing.
     4. Applies freshness decay based on computed_date.
     5. Uses the MOST RECENT feature row per (title, territory).
     """
@@ -139,10 +139,10 @@ def load_demand_features(
         if row.title_id not in latest:
             latest[row.title_id] = row
 
-    # Load GLOBAL fallback rows for titles not found in territory-specific data
+    # Load GLOBAL fallback rows for titles not found in territory-specific data (only if not strict)
     missing_ids = [tid for tid in eligible_title_ids if tid not in latest]
     global_rows: dict[int, DemandFeature] = {}
-    if missing_ids and territory_upper != "GLOBAL":
+    if not strict_territory_demand and missing_ids and territory_upper != "GLOBAL":
         grows = (
             db_session.query(DemandFeature)
             .filter(
@@ -165,17 +165,24 @@ def load_demand_features(
         fallback_note = None
 
         if row is None:
-            # Try GLOBAL fallback
-            row = global_rows.get(title_id)
-            if row is not None:
-                is_territory_specific = False
-                used_territory = "GLOBAL"
-                fallback_note = (
-                    f"No territory-specific demand for {territory_upper}. "
-                    f"Using GLOBAL signal as fallback — not a {territory_upper} demand indicator."
+            if not strict_territory_demand:
+                # Try GLOBAL fallback
+                row = global_rows.get(title_id)
+                if row is not None:
+                    is_territory_specific = False
+                    used_territory = "GLOBAL"
+                    fallback_note = (
+                        f"No territory-specific demand for {territory_upper}. "
+                        f"Using GLOBAL signal as fallback — not a {territory_upper} demand indicator."
+                    )
+            
+            if row is None:
+                # Truly missing OR strict territory mode suppressed global fallback
+                reason = (
+                    f"Strict territory demand enabled: no local demand data found for {territory_upper} (global fallback suppressed)."
+                    if strict_territory_demand
+                    else f"No demand data for territory={territory_upper} and no GLOBAL fallback"
                 )
-            else:
-                # Truly missing — return neutral
                 result[title_id] = DemandFeatureRow(
                     title_id=title_id,
                     territory=territory_upper,
@@ -185,9 +192,9 @@ def load_demand_features(
                     age_days=0,
                     data_completeness=0.0,
                     confidence=0.0,
-                    is_territory_specific=False,
+                    is_territory_specific=True if strict_territory_demand else False,
                     is_missing=True,
-                    missing_reason=f"No demand data for territory={territory_upper} and no GLOBAL fallback",
+                    missing_reason=reason,
                 )
                 continue
 

@@ -40,7 +40,8 @@ def print_demo_report(query: str, brief: StructuredBrief, res, db: Session):
     print_header("1. BUYER INTELLIGENCE")
     print("Structured Brief", file=sys.stdout)
     print(f"  Territory: {brief.territory}", file=sys.stdout)
-    print(f"  Platform: {brief.platform}", file=sys.stdout)
+    platform_str = brief.platform.value if hasattr(brief.platform, 'value') else brief.platform
+    print(f"  Platform: {platform_str}", file=sys.stdout)
     print(f"  Genres: {', '.join(brief.genres) if brief.genres else 'None'}", file=sys.stdout)
     print(f"  Language: {brief.language or 'None'}", file=sys.stdout)
     print(f"  Budget: {brief.budget_max or 'None'} {brief.budget_currency}", file=sys.stdout)
@@ -230,6 +231,8 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
     if request.include_buyer_history is not None:
         brief.include_buyer_history = request.include_buyer_history
         brief.provenance.include_buyer_history = BriefFieldSource.EXPLICIT
+    if request.strict_territory_demand is not None:
+        brief.strict_territory_demand = request.strict_territory_demand
     if request.territory:
         brief.territory = request.territory.upper()
         brief.provenance.territory = BriefFieldSource.EXPLICIT
@@ -446,9 +449,10 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
     slate_empty_reason: str | None = None
     if not slate_items:
         if result.total_eligible == 0:
+            platform_str = brief.platform.value if hasattr(brief.platform, 'value') else brief.platform
             slate_empty_reason = (
                 f"No titles passed rights clearance for territory={brief.territory}, "
-                f"platform={brief.platform}. "
+                f"platform={platform_str}. "
                 f"Catalog evaluated: {result.total_catalog}. "
                 f"Exclusions: {len(result.rights_exclusions)}."
             )
@@ -488,6 +492,7 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
         content_exclusions=result.stage2_rejections,
         unresolved_requirements=unresolved_requirements,
         semantic_fallback=result.semantic_fallback,
+        strict_territory_demand=getattr(brief, "strict_territory_demand", False),
     )
 
     from src.config.settings import settings
@@ -511,7 +516,15 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
     from src.api.schemas.recommend import BundleResponse
     bundle_resp = None
     if result.slate.bundle:
-        total_price = sum(float(c.price) for c in slate_items if c.price and c.currency == brief.budget_currency)
+        currencies = [c.currency for c in slate_items if c.price and c.currency]
+        if currencies:
+            from collections import Counter
+            bundle_currency = Counter(currencies).most_common(1)[0][0]
+            total_price = sum(float(c.price) for c in slate_items if c.price and c.currency == bundle_currency)
+        else:
+            bundle_currency = brief.budget_currency or "USD"
+            total_price = 0.0
+
         bundle_pitch_dict = getattr(result.slate, "bundle_pitch", {})
         pitch_points = []
         if bundle_pitch_dict:
@@ -553,7 +566,7 @@ async def recommend(request: RecommendRequest, db: Session = Depends(get_db)):
             rejected_candidates=all_rejected,
             selection_mode=result.slate.bundle_selection_mode,
             total_price=total_price,
-            currency=brief.budget_currency or "USD",
+            currency=bundle_currency,
             budget_cap=brief.budget_max,
             bundle_pitch=pitch_points
         )

@@ -527,6 +527,28 @@ class DemandFeature(Base):
     )
 
 
+class DemandEntity(Base):
+    """External entities from demand sources with embeddings for semantic matching."""
+
+    __tablename__ = "demand_entities"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    entity_name = Column(String(500), nullable=False)
+    source = Column(String(255), nullable=False)
+    geography = Column(String(10), nullable=True)
+    external_entity_id = Column(String(255), nullable=True)
+    embedding_json = Column(JSONB, nullable=True, comment="384-dim embedding vector")
+    resolved_title_id = Column(Integer, ForeignKey("titles.id"), nullable=True)
+    match_confidence = Column(Float, default=0.0)
+    match_method = Column(String(50), nullable=True)  # 'exact', 'vector_similarity', 'unresolved'
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    __table_args__ = (
+        Index("idx_demand_entity_name_source", "entity_name", "source"),
+        Index("idx_demand_entity_resolved", "resolved_title_id"),
+    )
+
+
 class SourceRegistry(Base):
     """Registry of data sources (adapters)."""
 

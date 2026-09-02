@@ -112,38 +112,48 @@ export default function RecommendationCard({ candidate, metadata, requestedTalen
         )}
       </div>
 
-      {/* Rank Reason — why this title beats the next one */}
-      {candidate.rank_reason && candidate.rank_reason.length > 0 && candidate.rank_reason[0] !== 'Lowest ranked in slate' && (
-        <div className="bg-indigo-50 border border-indigo-100 p-3 rounded-md">
-          <h4 className="text-xs font-bold text-indigo-800 uppercase tracking-wider mb-1">Why Rank #{candidate.rank} over #{candidate.rank + 1}</h4>
-          <div className="flex flex-wrap gap-2">
-            {candidate.rank_reason.map((reason: string, idx: number) => (
-              <span key={idx} className="text-xs bg-indigo-100 text-indigo-800 px-2 py-1 rounded font-medium border border-indigo-200">
-                {reason}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-
       {candidate.headline && (
-        <div className="text-lg font-medium text-gray-800 border-l-4 border-blue-500 pl-3 py-1">
+        <div className="text-lg font-medium text-gray-800 border-l-4 border-blue-500 pl-3 py-1 mt-3">
           {candidate.headline}
         </div>
       )}
 
-      {/* Factor-by-Factor Scoring Breakdown */}
-      {candidate.factor_explanations && candidate.factor_explanations.length > 0 && (
-        <div className="border border-gray-200 rounded-lg overflow-hidden">
-          <div className="bg-gray-50 px-4 py-2 border-b border-gray-200">
-            <h4 className="text-xs font-bold text-gray-600 uppercase tracking-wider">Scoring Breakdown — Why This Score?</h4>
-            <div className="flex gap-4 mt-1 text-xs text-gray-500">
-              <span>Relevance: <strong className="text-blue-700">{candidate.score_breakdown?.relevance_score?.toFixed(4)}</strong></span>
-              <span>Commercial: <strong className="text-green-700">{candidate.score_breakdown?.commercial_score?.toFixed(4)}</strong></span>
-              <span>Final: <strong className="text-gray-900">{candidate.final_score?.toFixed(4)}</strong></span>
-            </div>
+      <details className="group border-t border-gray-100 mt-4 pt-4 [&_summary::-webkit-details-marker]:hidden">
+        <summary className="cursor-pointer list-none select-none outline-none flex justify-between items-center text-gray-500 hover:text-gray-800 transition-colors">
+          <span className="text-xs font-bold uppercase tracking-wider">View Detailed Breakdown (Why Rank, Scoring, Pitch)</span>
+          <div className="text-gray-400 group-open:rotate-180 transition-transform">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
           </div>
-          <div className="divide-y divide-gray-100">
+        </summary>
+        
+        <div className="mt-4 space-y-4">
+          
+          {/* Rank Reason — why this title beats the next one */}
+          {candidate.rank_reason && candidate.rank_reason.length > 0 && candidate.rank_reason[0] !== 'Lowest ranked in slate' && (
+            <div className="bg-indigo-50 border border-indigo-100 p-3 rounded-md">
+              <h4 className="text-xs font-bold text-indigo-800 uppercase tracking-wider mb-1">Why Rank #{candidate.rank} over #{candidate.rank + 1}</h4>
+              <div className="flex flex-wrap gap-2">
+                {candidate.rank_reason.map((reason: string, idx: number) => (
+                  <span key={idx} className="text-xs bg-indigo-100 text-indigo-800 px-2 py-1 rounded font-medium border border-indigo-200">
+                    {reason}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Factor-by-Factor Scoring Breakdown */}
+          {candidate.factor_explanations && candidate.factor_explanations.length > 0 && (
+            <div className="border border-gray-200 rounded-lg overflow-hidden">
+              <div className="bg-gray-50 px-4 py-2 border-b border-gray-200">
+                <h4 className="text-xs font-bold text-gray-600 uppercase tracking-wider">Scoring Breakdown — Why This Score?</h4>
+                <div className="flex gap-4 mt-1 text-xs text-gray-500">
+                  <span>Relevance: <strong className="text-blue-700">{candidate.score_breakdown?.relevance_score?.toFixed(4)}</strong></span>
+                  <span>Commercial: <strong className="text-green-700">{candidate.score_breakdown?.commercial_score?.toFixed(4)}</strong></span>
+                  <span>Final: <strong className="text-gray-900">{candidate.final_score?.toFixed(4)}</strong></span>
+                </div>
+              </div>
+              <div className="divide-y divide-gray-100 bg-white">
             {candidate.factor_explanations.map((fe: any, idx: number) => {
               const labelColors: Record<string, string> = {
                 'Perfect Match': 'bg-green-100 text-green-800 border-green-200',
@@ -391,6 +401,9 @@ export default function RecommendationCard({ candidate, metadata, requestedTalen
           </div>
         )}
       </div>
+      
+        </div> {/* End of inner space-y-4 div */}
+      </details>
 
       {/* Feedback Actions */}
       <div className="mt-4 pt-4 border-t border-gray-200">

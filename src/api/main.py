@@ -5,6 +5,10 @@ This is the main entry point for the recommendation engine API.
 Run with: uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
 """
 
+import os
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
 import logging
 import time
 import uuid
@@ -210,6 +214,16 @@ async def readiness_check():
         "embedding_model_loaded": app_state.embedding_model_loaded,
         "semantic_search_active": app_state.embedding_model_loaded,
     }
+
+
+@app.post("/api/v1/reload-catalog", tags=["operations"])
+def reload_catalog():
+    """Reload all title embeddings from DB into memory."""
+    from src.db.session import SessionLocal
+    from src.engine.stage3_content_intelligence import load_title_embeddings
+    with SessionLocal() as db:
+        cnt = load_title_embeddings(db)
+    return {"status": "ok", "loaded_titles": cnt}
 
 
 # ---------------------------------------------------------------------------

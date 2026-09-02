@@ -137,24 +137,35 @@ class BriefExtractionResult:
 
 # Territory patterns: ISO codes and common names
 _TERRITORY_PATTERNS = {
-    r"\bUAE\b|\bUnited Arab Emirates\b": "AE",
-    r"\bSaudi Arabia\b|\bKSA\b|\bSA\b\b": "SA",
-    r"\bIndia\b|\bIN\b": "IN",
-    r"\bUSA?\b|\bUnited States\b|\bAmerica\b": "US",
-    r"\bUK\b|\bUnited Kingdom\b|\bGreat Britain\b|\bGB\b": "GB",
-    r"\bEgypt\b|\bEG\b": "EG",
-    r"\bQatar\b|\bQA\b": "QA",
-    r"\bKuwait\b|\bKW\b": "KW",
-    r"\bBahrain\b|\bBH\b": "BH",
-    r"\bNigeria\b|\bNG\b": "NG",
-    r"\bKenya\b|\bKE\b": "KE",
-    r"\bSingapore\b|\bSG\b": "SG",
-    r"\bMalaysia\b|\bMY\b": "MY",
-    r"\bPakistan\b|\bPK\b": "PK",
-    r"\bBangladesh\b|\bBD\b": "BD",
+    # Match explicit territory declarations first
+    r"\bacquiring for (?:the )?United States|\bfor (?:the )?United States|\bterritory[:\s]+(?:of\s+)?(?:US|USA|United States)\b": "US",
+    r"\bacquiring for (?:the )?UK|\bfor (?:the )?United Kingdom|\bterritory[:\s]+(?:of\s+)?(?:GB|UK|United Kingdom)\b": "GB",
+    r"\bacquiring for (?:the )?UAE|\bfor (?:the )?United Arab Emirates|\bterritory[:\s]+(?:of\s+)?(?:AE|UAE)\b": "AE",
+    r"\bacquiring for (?:the )?Canada|\bfor Canada|\bterritory[:\s]+(?:of\s+)?(?:CA|Canada)\b": "CA",
+    r"\bacquiring for (?:the )?India|\bfor India|\bterritory[:\s]+(?:of\s+)?(?:IN|India)\b": "IN",
+    r"\bacquiring for (?:the )?Saudi Arabia|\bfor Saudi Arabia|\bterritory[:\s]+(?:of\s+)?(?:SA|KSA)\b": "SA",
+    
+    # Common territory names and unambiguous identifiers (avoid lowercase 2-letter collisions like 'in')
+    r"\bUSA?\b|\bUnited States\b|\bAmerica\b|\b\(US\)\b": "US",
+    r"\bUnited Kingdom\b|\bGreat Britain\b|\bUK\b|\b\(GB\)\b": "GB",
+    r"\bUnited Arab Emirates\b|\bUAE\b|\bDubai\b|\bAbu Dhabi\b|\b\(AE\)\b": "AE",
+    r"\bCanada\b|\bCanadian\b|\b\(CA\)\b": "CA",
+    r"\bIndia\b|\bIndian\b|\bBharat\b|\b\(IN\)\b": "IN",
+    r"\bSaudi Arabia\b|\bKSA\b|\b\(SA\)\b": "SA",
+    r"\bEgypt\b|\bEgyptian\b|\b\(EG\)\b": "EG",
+    r"\bQatar\b|\b\(QA\)\b": "QA",
+    r"\bKuwait\b|\b\(KW\)\b": "KW",
+    r"\bBahrain\b|\b\(BH\)\b": "BH",
+    r"\bNigeria\b|\b\(NG\)\b": "NG",
+    r"\bKenya\b|\b\(KE\)\b": "KE",
+    r"\bSingapore\b|\b\(SG\)\b": "SG",
+    r"\bMalaysia\b|\b\(MY\)\b": "MY",
+    r"\bPakistan\b|\b\(PK\)\b": "PK",
+    r"\bBangladesh\b|\b\(BD\)\b": "BD",
 }
 
 _PLATFORM_PATTERNS = {
+    r"\btheatrical\b|\bcinema\b|\btheatres?\b|\btheaters?\b|\bbig.screen\b": "THEATRICAL",
     r"\bSVOD\b|\bstreaming\b|\bsubscription\b|\bNetflix.style\b": "SVOD",
     r"\bAVOD\b|\bfree.to.air.digital\b|\bad.supported\b": "AVOD",
     r"\blinear\b|\bbroadcast\b|\btelevision\b|\bTV\b": "LINEAR",

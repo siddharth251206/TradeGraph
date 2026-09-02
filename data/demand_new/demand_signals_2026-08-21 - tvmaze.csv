@@ -1,0 +1,181 @@
+source,region_code,geography,signal_date,entity_id,entity_name,metric_name,metric_value,metric_value_text,unit,source_ref,fetched_at
+tvmaze,US-CA,US,2026-08-21,87855,The Story Is with Elex Michaelson,vote_weight,55,,count,87855,2026-08-21T08:00:40.342456+00:00
+tvmaze,US-CA,US,2026-08-21,9697,Bloomberg Daybreak: Europe,vote_weight,74,,count,9697,2026-08-21T08:00:40.342482+00:00
+tvmaze,US-CA,US,2026-08-21,16699,ABC World News Now,vote_weight,85,,count,16699,2026-08-21T08:00:40.342490+00:00
+tvmaze,US-CA,US,2026-08-21,85938,Bloomberg The Opening Trade,vote_weight,53,,count,85938,2026-08-21T08:00:40.342496+00:00
+tvmaze,US-CA,US,2026-08-21,15680,The Pulse,vote_weight,70,,count,15680,2026-08-21T08:00:40.342502+00:00
+tvmaze,US-CA,US,2026-08-21,15308,Way Too Early,vote_weight,76,,count,15308,2026-08-21T08:00:40.342507+00:00
+tvmaze,US-CA,US,2026-08-21,9966,FOX & Friends First,vote_weight,75,,count,9966,2026-08-21T08:00:40.342512+00:00
+tvmaze,US-CA,US,2026-08-21,86122,FOX Weather First,vote_weight,55,,count,86122,2026-08-21T08:00:40.342517+00:00
+tvmaze,US-CA,US,2026-08-21,90929,Morning Call,vote_weight,47,,count,90929,2026-08-21T08:00:40.342522+00:00
+tvmaze,US-CA,US,2026-08-21,84705,Bloomberg Brief,vote_weight,48,,count,84705,2026-08-21T08:00:40.342526+00:00
+tvmaze,US-CA,US,2026-08-21,15309,Morning Joe,rating,1.2,,score_0_10,15309,2026-08-21T08:00:40.342532+00:00
+tvmaze,US-CA,US,2026-08-21,15309,Morning Joe,vote_weight,86,,count,15309,2026-08-21T08:00:40.342536+00:00
+tvmaze,US-CA,US,2026-08-21,76534,Morning in America,vote_weight,51,,count,76534,2026-08-21T08:00:40.342541+00:00
+tvmaze,US-CA,US,2026-08-21,86410,Wake Up America Early,vote_weight,56,,count,86410,2026-08-21T08:00:40.342545+00:00
+tvmaze,US-CA,US,2026-08-21,9965,FOX & Friends,vote_weight,78,,count,9965,2026-08-21T08:00:40.342549+00:00
+tvmaze,US-CA,US,2026-08-21,71565,Mornings with Maria,vote_weight,51,,count,71565,2026-08-21T08:00:40.342553+00:00
+tvmaze,US-CA,US,2026-08-21,74888,CNN This Morning,vote_weight,54,,count,74888,2026-08-21T08:00:40.342557+00:00
+tvmaze,US-CA,US,2026-08-21,10562,Squawk Box,vote_weight,67,,count,10562,2026-08-21T08:00:40.342562+00:00
+tvmaze,US-CA,US,2026-08-21,14277,Bloomberg Surveillance,vote_weight,79,,count,14277,2026-08-21T08:00:40.342567+00:00
+tvmaze,US-CA,US,2026-08-21,76913,Wake Up America,vote_weight,55,,count,76913,2026-08-21T08:00:40.342572+00:00
+tvmaze,US-CA,US,2026-08-21,67443,CNN News Central,vote_weight,59,,count,67443,2026-08-21T08:00:40.342576+00:00
+tvmaze,US-CA,US,2026-08-21,8566,Good Morning America,rating,6.1,,score_0_10,8566,2026-08-21T08:00:40.342581+00:00
+tvmaze,US-CA,US,2026-08-21,8566,Good Morning America,vote_weight,92,,count,8566,2026-08-21T08:00:40.342585+00:00
+tvmaze,US-CA,US,2026-08-21,9564,Today,rating,4.4,,score_0_10,9564,2026-08-21T08:00:40.342589+00:00
+tvmaze,US-CA,US,2026-08-21,9564,Today,vote_weight,91,,count,9564,2026-08-21T08:00:40.342593+00:00
+tvmaze,US-CA,US,2026-08-21,66084,CBS Mornings,vote_weight,72,,count,66084,2026-08-21T08:00:40.342597+00:00
+tvmaze,US-CA,US,2026-08-21,62742,Sleeping with a Killer,vote_weight,92,,count,62742,2026-08-21T08:00:40.342602+00:00
+tvmaze,US-CA,US,2026-08-21,37080,Big City Greens,rating,6.8,,score_0_10,37080,2026-08-21T08:00:40.342606+00:00
+tvmaze,US-CA,US,2026-08-21,37080,Big City Greens,vote_weight,96,,count,37080,2026-08-21T08:00:40.342609+00:00
+tvmaze,US-CA,US,2026-08-21,21738,Good Morning Football,vote_weight,76,,count,21738,2026-08-21T08:00:40.342613+00:00
+tvmaze,US-CA,US,2026-08-21,91903,"Money, Power, Politics with Stephanie Ruhle",vote_weight,48,,count,91903,2026-08-21T08:00:40.342619+00:00
+tvmaze,US-CA,US,2026-08-21,76884,NewsNation Live with Marni Hughes,vote_weight,53,,count,76884,2026-08-21T08:00:40.342623+00:00
+tvmaze,US-CA,US,2026-08-21,76916,National Report,vote_weight,57,,count,76916,2026-08-21T08:00:40.342626+00:00
+tvmaze,US-CA,US,2026-08-21,10093,America's Newsroom,vote_weight,80,,count,10093,2026-08-21T08:00:40.342631+00:00
+tvmaze,US-CA,US,2026-08-21,76216,ABC News Live First,vote_weight,49,,count,76216,2026-08-21T08:00:40.342635+00:00
+tvmaze,US-CA,US,2026-08-21,10354,The 700 Club,vote_weight,73,,count,10354,2026-08-21T08:00:40.342638+00:00
+tvmaze,US-CA,US,2026-08-21,10598,Varney & Company,vote_weight,70,,count,10598,2026-08-21T08:00:40.342642+00:00
+tvmaze,US-CA,US,2026-08-21,9064,Squawk on the Street,vote_weight,66,,count,9064,2026-08-21T08:00:40.342646+00:00
+tvmaze,US-CA,US,2026-08-21,72466,Today 3rd Hour,vote_weight,72,,count,72466,2026-08-21T08:00:40.342650+00:00
+tvmaze,US-CA,US,2026-08-21,84712,Bloomberg Open Interest,vote_weight,53,,count,84712,2026-08-21T08:00:40.342654+00:00
+tvmaze,US-CA,US,2026-08-21,9073,The Situation Room,vote_weight,82,,count,9073,2026-08-21T08:00:40.342658+00:00
+tvmaze,US-CA,US,2026-08-21,77453,CBS News 24/7,vote_weight,56,,count,77453,2026-08-21T08:00:40.342663+00:00
+tvmaze,US-CA,US,2026-08-21,88879,TODAY with Jenna & Sheinelle,vote_weight,58,,count,88879,2026-08-21T08:00:40.342671+00:00
+tvmaze,US-CA,US,2026-08-21,93370,Current with Christine Romans,vote_weight,56,,count,93370,2026-08-21T08:00:40.342675+00:00
+tvmaze,US-CA,US,2026-08-21,75842,The Faulkner Focus,vote_weight,49,,count,75842,2026-08-21T08:00:40.342679+00:00
+tvmaze,US-CA,US,2026-08-21,93429,State of Play with Peter Alexander,vote_weight,55,,count,93429,2026-08-21T08:00:40.342684+00:00
+tvmaze,US-CA,US,2026-08-21,9166,Bloomberg Technology,vote_weight,77,,count,9166,2026-08-21T08:00:40.342687+00:00
+tvmaze,US-CA,US,2026-08-21,91902,On the Line with Alicia Menendez,vote_weight,52,,count,91902,2026-08-21T08:00:40.342691+00:00
+tvmaze,US-CA,US,2026-08-21,76885,NewsNation Live with Nichole Berlie,vote_weight,51,,count,76885,2026-08-21T08:00:40.342695+00:00
+tvmaze,US-CA,US,2026-08-21,76967,Bianca Across the Nation,vote_weight,53,,count,76967,2026-08-21T08:00:40.342702+00:00
+tvmaze,US-CA,US,2026-08-21,18862,Outnumbered,vote_weight,75,,count,18862,2026-08-21T08:00:40.342706+00:00
+tvmaze,US-CA,US,2026-08-21,76779,The Big Money Show,vote_weight,45,,count,76779,2026-08-21T08:00:40.342710+00:00
+tvmaze,US-CA,US,2026-08-21,73175,Inside Politics,vote_weight,55,,count,73175,2026-08-21T08:00:40.342714+00:00
+tvmaze,US-CA,US,2026-08-21,11890,Fast Money Halftime Report,vote_weight,65,,count,11890,2026-08-21T08:00:40.342718+00:00
+tvmaze,US-CA,US,2026-08-21,73192,NBC News Daily,vote_weight,66,,count,73192,2026-08-21T08:00:40.342722+00:00
+tvmaze,US-CA,US,2026-08-21,4344,The Young and the Restless,rating,5.7,,score_0_10,4344,2026-08-21T08:00:40.342726+00:00
+tvmaze,US-CA,US,2026-08-21,4344,The Young and the Restless,vote_weight,97,,count,4344,2026-08-21T08:00:40.342730+00:00
+tvmaze,US-CA,US,2026-08-21,75854,America Reports,vote_weight,51,,count,75854,2026-08-21T08:00:40.342734+00:00
+tvmaze,US-CA,US,2026-08-21,76217,ABC News Live,vote_weight,49,,count,76217,2026-08-21T08:00:40.342738+00:00
+tvmaze,US-CA,US,2026-08-21,71790,CNN News Central (PM),vote_weight,58,,count,71790,2026-08-21T08:00:40.342744+00:00
+tvmaze,US-CA,US,2026-08-21,77766,The Exchange,vote_weight,50,,count,77766,2026-08-21T08:00:40.342750+00:00
+tvmaze,US-CA,US,2026-08-21,72930,GMA3,vote_weight,75,,count,72930,2026-08-21T08:00:40.342755+00:00
+tvmaze,US-CA,US,2026-08-21,806,The Bold and the Beautiful,rating,5.5,,score_0_10,806,2026-08-21T08:00:40.342761+00:00
+tvmaze,US-CA,US,2026-08-21,806,The Bold and the Beautiful,vote_weight,97,,count,806,2026-08-21T08:00:40.342765+00:00
+tvmaze,US-CA,US,2026-08-21,91901,The Moment with Katy Tur,vote_weight,52,,count,91901,2026-08-21T08:00:40.342769+00:00
+tvmaze,US-CA,US,2026-08-21,76968,American Agenda,vote_weight,51,,count,76968,2026-08-21T08:00:40.342776+00:00
+tvmaze,US-CA,US,2026-08-21,10185,Making Money with Charles Payne,vote_weight,73,,count,10185,2026-08-21T08:00:40.342780+00:00
+tvmaze,US-CA,US,2026-08-21,10589,Power Lunch,vote_weight,65,,count,10589,2026-08-21T08:00:40.342784+00:00
+tvmaze,US-CA,US,2026-08-21,75194,Beyond the Gates,rating,5.2,,score_0_10,75194,2026-08-21T08:00:40.342788+00:00
+tvmaze,US-CA,US,2026-08-21,75194,Beyond the Gates,vote_weight,95,,count,75194,2026-08-21T08:00:40.342792+00:00
+tvmaze,US-CA,US,2026-08-21,4189,General Hospital,rating,5.8,,score_0_10,4189,2026-08-21T08:00:40.342796+00:00
+tvmaze,US-CA,US,2026-08-21,4189,General Hospital,vote_weight,97,,count,4189,2026-08-21T08:00:40.342799+00:00
+tvmaze,US-CA,US,2026-08-21,84875,Bloomberg Businessweek Daily,vote_weight,53,,count,84875,2026-08-21T08:00:40.342803+00:00
+tvmaze,US-CA,US,2026-08-21,77650,NewsNation Live With Connell McShane,vote_weight,49,,count,77650,2026-08-21T08:00:40.342807+00:00
+tvmaze,US-CA,US,2026-08-21,25018,The Story,vote_weight,78,,count,25018,2026-08-21T08:00:40.342811+00:00
+tvmaze,US-CA,US,2026-08-21,76771,The Claman Countdown,vote_weight,49,,count,76771,2026-08-21T08:00:40.342815+00:00
+tvmaze,US-CA,US,2026-08-21,10583,Closing Bell,vote_weight,65,,count,10583,2026-08-21T08:00:40.342819+00:00
+tvmaze,US-CA,US,2026-08-21,84877,Bloomberg: The Close,vote_weight,55,,count,84877,2026-08-21T08:00:40.342824+00:00
+tvmaze,US-CA,US,2026-08-21,69269,Ariel,vote_weight,81,,count,69269,2026-08-21T08:00:40.342828+00:00
+tvmaze,US-CA,US,2026-08-21,29563,Deadline: White House,vote_weight,88,,count,29563,2026-08-21T08:00:40.342831+00:00
+tvmaze,US-CA,US,2026-08-21,76914,The Record with Greta Van Susteren,vote_weight,51,,count,76914,2026-08-21T08:00:40.342835+00:00
+tvmaze,US-CA,US,2026-08-21,82237,The Will Cain Show,vote_weight,49,,count,82237,2026-08-21T08:00:40.342839+00:00
+tvmaze,US-CA,US,2026-08-21,12284,Al Rojo Vivo,vote_weight,68,,count,12284,2026-08-21T08:00:40.342843+00:00
+tvmaze,US-CA,US,2026-08-21,82219,The Arena with Kasie Hunt,vote_weight,45,,count,82219,2026-08-21T08:00:40.342847+00:00
+tvmaze,US-CA,US,2026-08-21,76772,Kudlow,vote_weight,49,,count,76772,2026-08-21T08:00:40.342853+00:00
+tvmaze,US-CA,US,2026-08-21,77779,Closing Bell: Overtime,vote_weight,51,,count,77779,2026-08-21T08:00:40.342857+00:00
+tvmaze,US-CA,US,2026-08-21,90279,Ed Henry the Big Take,vote_weight,45,,count,90279,2026-08-21T08:00:40.342861+00:00
+tvmaze,US-CA,US,2026-08-21,9068,The Five,rating,3,,score_0_10,9068,2026-08-21T08:00:40.342865+00:00
+tvmaze,US-CA,US,2026-08-21,9068,The Five,vote_weight,89,,count,9068,2026-08-21T08:00:40.342872+00:00
+tvmaze,US-CA,US,2026-08-21,76220,ABC News Live Reports,vote_weight,47,,count,76220,2026-08-21T08:00:40.342876+00:00
+tvmaze,US-CA,US,2026-08-21,713,SpongeBob SquarePants,rating,8,,score_0_10,713,2026-08-21T08:00:40.342880+00:00
+tvmaze,US-CA,US,2026-08-21,713,SpongeBob SquarePants,vote_weight,98,,count,713,2026-08-21T08:00:40.342883+00:00
+tvmaze,US-CA,US,2026-08-21,76775,The Evening Edit,vote_weight,50,,count,76775,2026-08-21T08:00:40.342887+00:00
+tvmaze,US-CA,US,2026-08-21,18864,The Lead with Jake Tapper,vote_weight,81,,count,18864,2026-08-21T08:00:40.342892+00:00
+tvmaze,US-CA,US,2026-08-21,9057,Fast Money,vote_weight,70,,count,9057,2026-08-21T08:00:40.342895+00:00
+tvmaze,US-CA,US,2026-08-21,31938,Bloomberg Markets: Balance of Power,vote_weight,68,,count,31938,2026-08-21T08:00:40.342899+00:00
+tvmaze,US-CA,US,2026-08-21,73545,Rock Paper Scissors,vote_weight,82,,count,73545,2026-08-21T08:00:40.342903+00:00
+tvmaze,US-CA,US,2026-08-21,93628,Burden of Proof,vote_weight,56,,count,93628,2026-08-21T08:00:40.342907+00:00
+tvmaze,US-CA,US,2026-08-21,53905,The Patrick Star Show,rating,6.9,,score_0_10,53905,2026-08-21T08:00:40.342912+00:00
+tvmaze,US-CA,US,2026-08-21,53905,The Patrick Star Show,vote_weight,88,,count,53905,2026-08-21T08:00:40.342915+00:00
+tvmaze,US-CA,US,2026-08-21,30675,The Beat with Ari Melber,vote_weight,87,,count,30675,2026-08-21T08:00:40.342921+00:00
+tvmaze,US-CA,US,2026-08-21,76886,The Hill,vote_weight,51,,count,76886,2026-08-21T08:00:40.342925+00:00
+tvmaze,US-CA,US,2026-08-21,76966,Carl Higbie Frontline,vote_weight,51,,count,76966,2026-08-21T08:00:40.342929+00:00
+tvmaze,US-CA,US,2026-08-21,9069,Special Report,rating,6.4,,score_0_10,9069,2026-08-21T08:00:40.342933+00:00
+tvmaze,US-CA,US,2026-08-21,9069,Special Report,vote_weight,83,,count,9069,2026-08-21T08:00:40.342937+00:00
+tvmaze,US-CA,US,2026-08-21,76778,The Bottom Line,vote_weight,47,,count,76778,2026-08-21T08:00:40.342941+00:00
+tvmaze,US-CA,US,2026-08-21,9076,Mad Money,vote_weight,75,,count,9076,2026-08-21T08:00:40.342945+00:00
+tvmaze,US-CA,US,2026-08-21,240,Cops,rating,7.1,,score_0_10,240,2026-08-21T08:00:40.342949+00:00
+tvmaze,US-CA,US,2026-08-21,240,Cops,vote_weight,99,,count,240,2026-08-21T08:00:40.342953+00:00
+tvmaze,US-CA,US,2026-08-21,9539,NBC Nightly News,rating,5.5,,score_0_10,9539,2026-08-21T08:00:40.342958+00:00
+tvmaze,US-CA,US,2026-08-21,9539,NBC Nightly News,vote_weight,94,,count,9539,2026-08-21T08:00:40.342964+00:00
+tvmaze,US-CA,US,2026-08-21,9660,CBS Evening News,rating,5.4,,score_0_10,9660,2026-08-21T08:00:40.342968+00:00
+tvmaze,US-CA,US,2026-08-21,9660,CBS Evening News,vote_weight,89,,count,9660,2026-08-21T08:00:40.342972+00:00
+tvmaze,US-CA,US,2026-08-21,9659,ABC World News Tonight with David Muir,rating,4.7,,score_0_10,9659,2026-08-21T08:00:40.342976+00:00
+tvmaze,US-CA,US,2026-08-21,9659,ABC World News Tonight with David Muir,vote_weight,93,,count,9659,2026-08-21T08:00:40.342982+00:00
+tvmaze,US-CA,US,2026-08-21,84267,The Weeknight,vote_weight,57,,count,84267,2026-08-21T08:00:40.342986+00:00
+tvmaze,US-CA,US,2026-08-21,76989,Elizabeth Vargas Reports,vote_weight,51,,count,76989,2026-08-21T08:00:40.342990+00:00
+tvmaze,US-CA,US,2026-08-21,76960,Rob Schmitt Tonight,vote_weight,51,,count,76960,2026-08-21T08:00:40.342994+00:00
+tvmaze,US-CA,US,2026-08-21,46943,The Ingraham Angle,rating,4.4,,score_0_10,46943,2026-08-21T08:00:40.342998+00:00
+tvmaze,US-CA,US,2026-08-21,46943,The Ingraham Angle,vote_weight,83,,count,46943,2026-08-21T08:00:40.343002+00:00
+tvmaze,US-CA,US,2026-08-21,9072,Erin Burnett OutFront,vote_weight,77,,count,9072,2026-08-21T08:00:40.343005+00:00
+tvmaze,US-CA,US,2026-08-21,76215,ABC Prime with Linsey Davis,vote_weight,54,,count,76215,2026-08-21T08:00:40.343009+00:00
+tvmaze,US-CA,US,2026-08-21,803,WWE Friday Night SmackDown,rating,4.2,,score_0_10,803,2026-08-21T08:00:40.343013+00:00
+tvmaze,US-CA,US,2026-08-21,803,WWE Friday Night SmackDown,vote_weight,97,,count,803,2026-08-21T08:00:40.343017+00:00
+tvmaze,US-CA,US,2026-08-21,50187,Ring of Honor PPV,vote_weight,85,,count,50187,2026-08-21T08:00:40.343021+00:00
+tvmaze,US-CA,US,2026-08-21,9311,All In with Chris Hayes,rating,5.5,,score_0_10,9311,2026-08-21T08:00:40.343025+00:00
+tvmaze,US-CA,US,2026-08-21,9311,All In with Chris Hayes,vote_weight,91,,count,9311,2026-08-21T08:00:40.343028+00:00
+tvmaze,US-CA,US,2026-08-21,7179,Washington Week with The Atlantic,vote_weight,83,,count,7179,2026-08-21T08:00:40.343032+00:00
+tvmaze,US-CA,US,2026-08-21,64703,Cuomo,vote_weight,57,,count,64703,2026-08-21T08:00:40.343036+00:00
+tvmaze,US-CA,US,2026-08-21,80161,Finnerty,vote_weight,51,,count,80161,2026-08-21T08:00:40.343041+00:00
+tvmaze,US-CA,US,2026-08-21,75855,Jesse Watters Primetime,rating,7.4,,score_0_10,75855,2026-08-21T08:00:40.343045+00:00
+tvmaze,US-CA,US,2026-08-21,75855,Jesse Watters Primetime,vote_weight,77,,count,75855,2026-08-21T08:00:40.343049+00:00
+tvmaze,US-CA,US,2026-08-21,63525,On Patrol: First Shift,rating,1,,score_0_10,63525,2026-08-21T08:00:40.343053+00:00
+tvmaze,US-CA,US,2026-08-21,63525,On Patrol: First Shift,vote_weight,91,,count,63525,2026-08-21T08:00:40.343056+00:00
+tvmaze,US-CA,US,2026-08-21,798,Deadliest Catch,rating,7.5,,score_0_10,798,2026-08-21T08:00:40.343063+00:00
+tvmaze,US-CA,US,2026-08-21,798,Deadliest Catch,vote_weight,99,,count,798,2026-08-21T08:00:40.343066+00:00
+tvmaze,US-CA,US,2026-08-21,57804,Friday Night Vibes,rating,3.3,,score_0_10,57804,2026-08-21T08:00:40.343070+00:00
+tvmaze,US-CA,US,2026-08-21,57804,Friday Night Vibes,vote_weight,85,,count,57804,2026-08-21T08:00:40.343074+00:00
+tvmaze,US-CA,US,2026-08-21,9070,Anderson Cooper 360°,rating,3.2,,score_0_10,9070,2026-08-21T08:00:40.343078+00:00
+tvmaze,US-CA,US,2026-08-21,9070,Anderson Cooper 360°,vote_weight,92,,count,9070,2026-08-21T08:00:40.343081+00:00
+tvmaze,US-CA,US,2026-08-21,93683,9/11: Reunited,vote_weight,56,,count,93683,2026-08-21T08:00:40.343087+00:00
+tvmaze,US-CA,US,2026-08-21,39679,Firing Line with Margaret Hoover,vote_weight,80,,count,39679,2026-08-21T08:00:40.343094+00:00
+tvmaze,US-CA,US,2026-08-21,65782,Fightland,rating,5.3,,score_0_10,65782,2026-08-21T08:00:40.343110+00:00
+tvmaze,US-CA,US,2026-08-21,65782,Fightland,vote_weight,98,,count,65782,2026-08-21T08:00:40.343120+00:00
+tvmaze,US-CA,US,2026-08-21,2459,"Diners, Drive-Ins and Dives",rating,7.1,,score_0_10,2459,2026-08-21T08:00:40.343129+00:00
+tvmaze,US-CA,US,2026-08-21,2459,"Diners, Drive-Ins and Dives",vote_weight,97,,count,2459,2026-08-21T08:00:40.343136+00:00
+tvmaze,US-CA,US,2026-08-21,42597,The UnXplained,rating,6.5,,score_0_10,42597,2026-08-21T08:00:40.343144+00:00
+tvmaze,US-CA,US,2026-08-21,42597,The UnXplained,vote_weight,99,,count,42597,2026-08-21T08:00:40.343150+00:00
+tvmaze,US-CA,US,2026-08-21,92994,Put a Ring on It: Cheathab,vote_weight,63,,count,92994,2026-08-21T08:00:40.343156+00:00
+tvmaze,US-CA,US,2026-08-21,10260,My Lottery Dream Home,rating,6.7,,score_0_10,10260,2026-08-21T08:00:40.343164+00:00
+tvmaze,US-CA,US,2026-08-21,10260,My Lottery Dream Home,vote_weight,96,,count,10260,2026-08-21T08:00:40.343170+00:00
+tvmaze,US-CA,US,2026-08-21,84271,The Briefing with Jen Psaki,vote_weight,72,,count,84271,2026-08-21T08:00:40.343182+00:00
+tvmaze,US-CA,US,2026-08-21,76990,On Balance with Leland Vittert,vote_weight,49,,count,76990,2026-08-21T08:00:40.343191+00:00
+tvmaze,US-CA,US,2026-08-21,76962,Greg Kelly Reports,vote_weight,53,,count,76962,2026-08-21T08:00:40.343198+00:00
+tvmaze,US-CA,US,2026-08-21,9165,Hannity,rating,3.1,,score_0_10,9165,2026-08-21T08:00:40.343205+00:00
+tvmaze,US-CA,US,2026-08-21,9165,Hannity,vote_weight,86,,count,9165,2026-08-21T08:00:40.343212+00:00
+tvmaze,US-CA,US,2026-08-21,74361,Totally Funny Animals,vote_weight,86,,count,74361,2026-08-21T08:00:40.343218+00:00
+tvmaze,US-CA,US,2026-08-21,62603,On Patrol: Live,rating,5.7,,score_0_10,62603,2026-08-21T08:00:40.343225+00:00
+tvmaze,US-CA,US,2026-08-21,62603,On Patrol: Live,vote_weight,96,,count,62603,2026-08-21T08:00:40.343229+00:00
+tvmaze,US-CA,US,2026-08-21,92185,Age Inappropriate,vote_weight,84,,count,92185,2026-08-21T08:00:40.343235+00:00
+tvmaze,US-CA,US,2026-08-21,11080,Great Performances at the Met,vote_weight,63,,count,11080,2026-08-21T08:00:40.343239+00:00
+tvmaze,US-CA,US,2026-08-21,69831,The Source with Kaitlan Collins,vote_weight,63,,count,69831,2026-08-21T08:00:40.343243+00:00
+tvmaze,US-CA,US,2026-08-21,92804,Guardián de Mi Vida,vote_weight,52,,count,92804,2026-08-21T08:00:40.343259+00:00
+tvmaze,US-CA,US,2026-08-21,84622,Anna Pigeon,rating,4.9,,score_0_10,84622,2026-08-21T08:00:40.343263+00:00
+tvmaze,US-CA,US,2026-08-21,84622,Anna Pigeon,vote_weight,99,,count,84622,2026-08-21T08:00:40.343266+00:00
+tvmaze,US-CA,US,2026-08-21,91883,Roast My Rental,vote_weight,90,,count,91883,2026-08-21T08:00:40.343270+00:00
+tvmaze,US-CA,US,2026-08-21,9312,The Last Word with Lawrence O'Donnell,rating,5.3,,score_0_10,9312,2026-08-21T08:00:40.343274+00:00
+tvmaze,US-CA,US,2026-08-21,9312,The Last Word with Lawrence O'Donnell,vote_weight,90,,count,9312,2026-08-21T08:00:40.343278+00:00
+tvmaze,US-CA,US,2026-08-21,90157,Katie Pavlich Tonight,vote_weight,45,,count,90157,2026-08-21T08:00:40.343282+00:00
+tvmaze,US-CA,US,2026-08-21,76964,Chris Plante: The Right Squad,vote_weight,56,,count,76964,2026-08-21T08:00:40.343286+00:00
+tvmaze,US-CA,US,2026-08-21,60268,Gutfeld!,rating,5.9,,score_0_10,60268,2026-08-21T08:00:40.343290+00:00
+tvmaze,US-CA,US,2026-08-21,60268,Gutfeld!,vote_weight,83,,count,60268,2026-08-21T08:00:40.343293+00:00
+tvmaze,US-CA,US,2026-08-21,71645,CNN NewsNight with Abby Phillip,vote_weight,72,,count,71645,2026-08-21T08:00:40.343297+00:00
+tvmaze,US-CA,US,2026-08-21,279,Real Time with Bill Maher,rating,5.1,,score_0_10,279,2026-08-21T08:00:40.343304+00:00
+tvmaze,US-CA,US,2026-08-21,279,Real Time with Bill Maher,vote_weight,99,,count,279,2026-08-21T08:00:40.343307+00:00
+tvmaze,US-CA,US,2026-08-21,61605,The 11th Hour with Ali Velshi,rating,2,,score_0_10,61605,2026-08-21T08:00:40.343313+00:00
+tvmaze,US-CA,US,2026-08-21,61605,The 11th Hour with Ali Velshi,vote_weight,75,,count,61605,2026-08-21T08:00:40.343316+00:00
+tvmaze,US-CA,US,2026-08-21,90158,Jesse Weber Live,vote_weight,45,,count,90158,2026-08-21T08:00:40.343320+00:00
+tvmaze,US-CA,US,2026-08-21,76581,Fox News @ Night,vote_weight,53,,count,76581,2026-08-21T08:00:40.343324+00:00
+tvmaze,US-CA,US,2026-08-21,75990,Amanpour & Co.,vote_weight,50,,count,75990,2026-08-21T08:00:40.343328+00:00

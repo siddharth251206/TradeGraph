@@ -157,6 +157,8 @@ class StructuredBrief(BaseModel):
     Iteration 1 additions are backward-compatible: all new fields have safe
     defaults so existing downstream code (pipeline, scoring, rights) is unchanged.
     """
+    
+    model_config = {"use_enum_values": True}
 
     # -----------------------------------------------------------------------
     # Identity
@@ -409,6 +411,12 @@ class StructuredBrief(BaseModel):
                     "and used for buyer_fit scoring and pivot detection. "
                     "When False, pipeline treats this as cold-start even if buyer_account_id "
                     "is known. NEVER set by the LLM — API/UI input only.",
+    )
+    strict_territory_demand: bool = Field(
+        False,
+        description="Seller-controlled toggle: when True, only demand signals strictly recorded "
+                    "for the buyer's requested territory are evaluated; global demand fallback is suppressed. "
+                    "When False (default), titles without local data fall back to global demand.",
     )
 
     # -----------------------------------------------------------------------

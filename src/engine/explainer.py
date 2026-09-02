@@ -336,7 +336,10 @@ def generate_factor_explanations(
 
     if is_dem_fallback or (demand and demand.is_missing):
         label = "No Data"
-        reason = f"No demand data available for {territory} — using neutral fallback (0.50)"
+        if getattr(brief, "strict_territory_demand", False):
+            reason = f"No local demand data available for {territory} — global fallback strictly suppressed (neutral 0.50)"
+        else:
+            reason = f"No demand data available for {territory} — using neutral fallback (0.50)"
     elif dem_score >= DEMAND_STRONG:
         scope = territory if is_territory_specific else "globally"
         label = "High Demand"

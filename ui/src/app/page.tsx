@@ -17,6 +17,7 @@ export default function Home() {
   const [error, setError] = useState<string | null>(null);
   const [buyerAccountId, setBuyerAccountId] = useState<number | null>(null);
   const [includeBuyerHistory, setIncludeBuyerHistory] = useState(false);
+  const [strictTerritoryDemand, setStrictTerritoryDemand] = useState(false);
 
   const BUYER_ACCOUNTS = [
     { id: 190, name: 'MBC Group' },
@@ -33,17 +34,23 @@ export default function Home() {
       setError("Transcript cannot be empty.");
       return;
     }
+
     setLoading(true);
     setError(null);
-    setResult(null);
-    setExtractedBrief(null);
     try {
       const response = await fetch('http://localhost:8000/api/v1/buyer-intelligence/extract', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ transcript }),
+        body: JSON.stringify({
+          transcript,
+          buyer_account_id: buyerAccountId || undefined,
+        }),
       });
-      if (!response.ok) throw new Error(`API returned ${response.status}: ${await response.text()}`);
+
+      if (!response.ok) {
+        throw new Error(`Extraction failed: ${await response.text()}`);
+      }
+
       const data = await response.json();
       setExtractedBrief(data);
     } catch (err: any) {
@@ -56,7 +63,10 @@ export default function Home() {
   const handleApproveBrief = (approvedBrief: any) => {
     performRecommendation({ 
         brief_text: "HUMAN_OVERRIDE", 
-        structured_brief_override: approvedBrief 
+        structured_brief_override: {
+          ...approvedBrief,
+          strict_territory_demand: strictTerritoryDemand,
+        }
     });
     setExtractedBrief(null);
   };
@@ -66,11 +76,22 @@ export default function Home() {
     setError(null);
     setResult(null);
 
+    const fullPayload = {
+      strict_territory_demand: strictTerritoryDemand,
+      ...payload,
+    };
+    if (payload.structured_brief_override) {
+      fullPayload.structured_brief_override = {
+        ...payload.structured_brief_override,
+        strict_territory_demand: strictTerritoryDemand,
+      };
+    }
+
     try {
       const response = await fetch('http://localhost:8000/api/v1/recommend', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(fullPayload),
       });
 
       if (!response.ok) {
@@ -93,6 +114,7 @@ export default function Home() {
     }
     performRecommendation({
       brief_text: transcript,
+      strict_territory_demand: strictTerritoryDemand,
       ...(buyerAccountId ? { buyer_account_id: buyerAccountId, include_buyer_history: includeBuyerHistory } : {}),
     });
   };
@@ -156,6 +178,23 @@ export default function Home() {
                     Include buyer purchase history in scoring
                   </label>
                 )}
+
+                <label className="flex items-start gap-2.5 mt-3 text-sm cursor-pointer bg-slate-50 hover:bg-slate-100 transition-colors border border-slate-200 rounded-lg p-3">
+                  <input
+                    type="checkbox"
+                    checked={strictTerritoryDemand}
+                    onChange={(e) => setStrictTerritoryDemand(e.target.checked)}
+                    className="mt-0.5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
+                  />
+                  <div>
+                    <span className="font-semibold text-slate-900 block">Strict Geography Demand</span>
+                    <span className="text-xs text-slate-600 font-normal leading-relaxed block mt-0.5">
+                      {strictTerritoryDemand
+                        ? 'ON: Only use buyer territory demand data. Global demand fallback is strictly ignored.'
+                        : 'OFF: Fall back to global demand if territory data is missing.'}
+                    </span>
+                  </div>
+                </label>
               </div>
 
               <button
@@ -232,6 +271,11 @@ export default function Home() {
                 {result.metadata?.semantic_fallback && (
                   <div className="text-xs font-bold bg-orange-100 text-orange-800 px-2 py-1 rounded inline-block uppercase tracking-wider">
                      Global Semantic Fallback
+                  </div>
+                )}
+                {result.metadata?.strict_territory_demand && (
+                  <div className="text-xs font-bold bg-indigo-100 text-indigo-800 px-2 py-1 rounded inline-block uppercase tracking-wider border border-indigo-200">
+                     Strict Territory Demand Active
                   </div>
                 )}
               </div>

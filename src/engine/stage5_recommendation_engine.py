@@ -73,18 +73,28 @@ def build_slate(
             reason_str = " AND ".join(c.explanations) if getattr(c, "explanations", None) else "Did not meet minimum relevance score threshold"
             rejected.append({"title_id": c.title_id, "title_name": c.title_name, "reason": reason_str, "final_score": c.final_score})
 
-    # Hard Gate: Explicit Talent
+    # Talent Matching: Prioritize talent-matching titles
     has_talent_req = bool(getattr(brief, "requested_talent", []))
     if has_talent_req:
         talent_eligible = [c for c in eligible if getattr(c, "talent_eligible", True)]
         slate.talent_matching_candidates = len(talent_eligible)
         slate.talent_nonmatching_candidates = len(eligible) - len(talent_eligible)
-        for c in eligible:
-            if not getattr(c, "talent_eligible", True):
-                unmatched = getattr(c, "unmatched_talent", [])
-                reason_str = f"Missing requested talent: {', '.join(unmatched)}" if unmatched else "Did not match requested talent constraints"
-                rejected.append({"title_id": c.title_id, "title_name": c.title_name, "reason": reason_str, "final_score": c.final_score})
-        eligible = talent_eligible
+        if talent_eligible:
+            for c in eligible:
+                if not getattr(c, "talent_eligible", True):
+                    unmatched = getattr(c, "unmatched_talent", [])
+                    reason_str = f"Missing requested talent: {', '.join(unmatched)}" if unmatched else "Did not match requested talent constraints"
+                    rejected.append({"title_id": c.title_id, "title_name": c.title_name, "reason": reason_str, "final_score": c.final_score})
+            eligible = talent_eligible
+        else:
+            # Fallback: No titles matched the requested talent in this territory/platform.
+            # Do NOT drop catalog to 0. Softly rank by core content and demand, and set a warning note!
+            logger.info("No candidates matched requested talent; falling back to core content scoring formula.")
+            slate.warnings = getattr(slate, "warnings", [])
+            req_talent_str = ", ".join(getattr(brief, "requested_talent", []))
+            slate.warnings.append(
+                f"No catalog matches found featuring requested talent '{req_talent_str}' with available rights in {getattr(brief, 'territory', '')}. Recommended based on the engine's core content and demand formula."
+            )
 
     # Global Deduplication by title_id
     unique_eligible = []

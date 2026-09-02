@@ -1,0 +1,587 @@
+source,region_code,geography,signal_date,entity_id,entity_name,metric_name,metric_value,metric_value_text,unit,source_ref,fetched_at
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,streaming_popularity_rank,8,,rank,tm1674759,2026-08-21T08:01:47.391224+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,release_year,2026,,year,tm1674759,2026-08-21T08:01:47.391253+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,genre,,Horror,,tm1674759,2026-08-21T08:01:47.391267+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,genre,,Mystery & Thriller,,tm1674759,2026-08-21T08:01:47.391275+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,genre,,Romance,,tm1674759,2026-08-21T08:01:47.391280+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,streaming_platform,,peacocktv,,tm1674759,2026-08-21T08:01:47.391293+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,streaming_offer,,Peacock Premium,,tm1674759,2026-08-21T08:01:47.391298+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,monetization_type,,FLATRATE,,tm1674759,2026-08-21T08:01:47.391302+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,streaming_platform,,peacocktvpremium,,tm1674759,2026-08-21T08:01:47.391312+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,streaming_offer,,Peacock Premium Plus,,tm1674759,2026-08-21T08:01:47.391316+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,streaming_platform,,amazon,,tm1674759,2026-08-21T08:01:47.391322+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,streaming_offer,,Amazon Video,,tm1674759,2026-08-21T08:01:47.391327+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,monetization_type,,RENT,,tm1674759,2026-08-21T08:01:47.391331+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,streaming_platform,,itunes,,tm1674759,2026-08-21T08:01:47.391337+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,streaming_offer,,Apple TV Store,,tm1674759,2026-08-21T08:01:47.391341+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,streaming_platform,,vudu,,tm1674759,2026-08-21T08:01:47.391348+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,streaming_offer,,Fandango At Home,,tm1674759,2026-08-21T08:01:47.391352+00:00
+justwatch,US-CA,US,2026-08-21,tm1674759,Obsession,monetization_type,,BUY,,tm1674759,2026-08-21T08:01:47.391358+00:00
+justwatch,US-CA,US,2026-08-21,tm1593183,Backrooms,streaming_popularity_rank,11,,rank,tm1593183,2026-08-21T08:01:47.391376+00:00
+justwatch,US-CA,US,2026-08-21,tm1593183,Backrooms,release_year,2026,,year,tm1593183,2026-08-21T08:01:47.391383+00:00
+justwatch,US-CA,US,2026-08-21,tm1593183,Backrooms,genre,,Horror,,tm1593183,2026-08-21T08:01:47.391387+00:00
+justwatch,US-CA,US,2026-08-21,tm1593183,Backrooms,genre,,Mystery & Thriller,,tm1593183,2026-08-21T08:01:47.391391+00:00
+justwatch,US-CA,US,2026-08-21,tm1593183,Backrooms,genre,,Science-Fiction,,tm1593183,2026-08-21T08:01:47.391395+00:00
+justwatch,US-CA,US,2026-08-21,tm1593183,Backrooms,streaming_platform,,amazon,,tm1593183,2026-08-21T08:01:47.391401+00:00
+justwatch,US-CA,US,2026-08-21,tm1593183,Backrooms,streaming_offer,,Amazon Video,,tm1593183,2026-08-21T08:01:47.391413+00:00
+justwatch,US-CA,US,2026-08-21,tm1593183,Backrooms,monetization_type,,RENT,,tm1593183,2026-08-21T08:01:47.391417+00:00
+justwatch,US-CA,US,2026-08-21,tm1593183,Backrooms,streaming_platform,,itunes,,tm1593183,2026-08-21T08:01:47.391423+00:00
+justwatch,US-CA,US,2026-08-21,tm1593183,Backrooms,streaming_offer,,Apple TV Store,,tm1593183,2026-08-21T08:01:47.391427+00:00
+justwatch,US-CA,US,2026-08-21,tm1593183,Backrooms,streaming_platform,,vudu,,tm1593183,2026-08-21T08:01:47.391433+00:00
+justwatch,US-CA,US,2026-08-21,tm1593183,Backrooms,streaming_offer,,Fandango At Home,,tm1593183,2026-08-21T08:01:47.391437+00:00
+justwatch,US-CA,US,2026-08-21,tm1593183,Backrooms,monetization_type,,BUY,,tm1593183,2026-08-21T08:01:47.391443+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_popularity_rank,12,,rank,tm1486587,2026-08-21T08:01:47.391455+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,release_year,2026,,year,tm1486587,2026-08-21T08:01:47.391459+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,genre,,Action & Adventure,,tm1486587,2026-08-21T08:01:47.391463+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,genre,,Comedy,,tm1486587,2026-08-21T08:01:47.391467+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,genre,,Drama,,tm1486587,2026-08-21T08:01:47.391471+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,genre,,Science-Fiction,,tm1486587,2026-08-21T08:01:47.391474+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,amazonprime,,tm1486587,2026-08-21T08:01:47.391479+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Amazon Prime Video,,tm1486587,2026-08-21T08:01:47.391483+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,monetization_type,,FLATRATE,,tm1486587,2026-08-21T08:01:47.391486+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,fubotv,,tm1486587,2026-08-21T08:01:47.391492+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,fuboTV,,tm1486587,2026-08-21T08:01:47.391496+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,amazonepix,,tm1486587,2026-08-21T08:01:47.391502+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,MGM+ Amazon Channel,,tm1486587,2026-08-21T08:01:47.391505+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,philo,,tm1486587,2026-08-21T08:01:47.391510+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Philo,,tm1486587,2026-08-21T08:01:47.391513+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,rokuchannelepix,,tm1486587,2026-08-21T08:01:47.391519+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,MGM Plus Roku Premium Channel,,tm1486587,2026-08-21T08:01:47.391525+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,epix,,tm1486587,2026-08-21T08:01:47.391531+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,MGM Plus,,tm1486587,2026-08-21T08:01:47.391535+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,amazonprimevideowithads,,tm1486587,2026-08-21T08:01:47.391541+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Amazon Prime Video with Ads,,tm1486587,2026-08-21T08:01:47.391544+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,philofast,,tm1486587,2026-08-21T08:01:47.391550+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Philo Live,,tm1486587,2026-08-21T08:01:47.391554+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,monetization_type,,LINEAR_FLATRATE,,tm1486587,2026-08-21T08:01:47.391558+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,amazon,,tm1486587,2026-08-21T08:01:47.391564+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Amazon Video,,tm1486587,2026-08-21T08:01:47.391568+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,monetization_type,,RENT,,tm1486587,2026-08-21T08:01:47.391571+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,itunes,,tm1486587,2026-08-21T08:01:47.391577+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Apple TV Store,,tm1486587,2026-08-21T08:01:47.391581+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,vudu,,tm1486587,2026-08-21T08:01:47.391588+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Fandango At Home,,tm1486587,2026-08-21T08:01:47.391601+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,barnesandnoble,,tm1486587,2026-08-21T08:01:47.391608+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Barnes & Noble,,tm1486587,2026-08-21T08:01:47.391612+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,monetization_type,,BUY,,tm1486587,2026-08-21T08:01:47.391615+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,zavvi,,tm1486587,2026-08-21T08:01:47.391627+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Zavvi,,tm1486587,2026-08-21T08:01:47.391630+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,amazondvdbr,,tm1486587,2026-08-21T08:01:47.391635+00:00
+justwatch,US-CA,US,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Amazon DVD / Blu-ray,,tm1486587,2026-08-21T08:01:47.391638+00:00
+justwatch,US-CA,US,2026-08-21,tm1265001,Spider-Man: Brand New Day,streaming_popularity_rank,14,,rank,tm1265001,2026-08-21T08:01:47.391645+00:00
+justwatch,US-CA,US,2026-08-21,tm1265001,Spider-Man: Brand New Day,release_year,2026,,year,tm1265001,2026-08-21T08:01:47.391649+00:00
+justwatch,US-CA,US,2026-08-21,tm1265001,Spider-Man: Brand New Day,genre,,Action & Adventure,,tm1265001,2026-08-21T08:01:47.391653+00:00
+justwatch,US-CA,US,2026-08-21,tm1265001,Spider-Man: Brand New Day,genre,,Science-Fiction,,tm1265001,2026-08-21T08:01:47.391656+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,streaming_popularity_rank,16,,rank,tm1526979,2026-08-21T08:01:47.391663+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,release_year,2026,,year,tm1526979,2026-08-21T08:01:47.391666+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,genre,,Action & Adventure,,tm1526979,2026-08-21T08:01:47.391670+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,genre,,Drama,,tm1526979,2026-08-21T08:01:47.391674+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,genre,,Mystery & Thriller,,tm1526979,2026-08-21T08:01:47.391679+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,genre,,Science-Fiction,,tm1526979,2026-08-21T08:01:47.391683+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,streaming_platform,,amazon,,tm1526979,2026-08-21T08:01:47.391687+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,streaming_offer,,Amazon Video,,tm1526979,2026-08-21T08:01:47.391690+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,monetization_type,,RENT,,tm1526979,2026-08-21T08:01:47.391694+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,streaming_platform,,itunes,,tm1526979,2026-08-21T08:01:47.391699+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,streaming_offer,,Apple TV Store,,tm1526979,2026-08-21T08:01:47.391702+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,streaming_platform,,vudu,,tm1526979,2026-08-21T08:01:47.391707+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,streaming_offer,,Fandango At Home,,tm1526979,2026-08-21T08:01:47.391711+00:00
+justwatch,US-CA,US,2026-08-21,tm1526979,Disclosure Day,monetization_type,,BUY,,tm1526979,2026-08-21T08:01:47.391716+00:00
+justwatch,US-CA,US,2026-08-21,tm1928868,The Invite,streaming_popularity_rank,18,,rank,tm1928868,2026-08-21T08:01:47.391727+00:00
+justwatch,US-CA,US,2026-08-21,tm1928868,The Invite,release_year,2026,,year,tm1928868,2026-08-21T08:01:47.391730+00:00
+justwatch,US-CA,US,2026-08-21,tm1928868,The Invite,genre,,Comedy,,tm1928868,2026-08-21T08:01:47.391733+00:00
+justwatch,US-CA,US,2026-08-21,tm1928868,The Invite,genre,,Drama,,tm1928868,2026-08-21T08:01:47.391737+00:00
+justwatch,US-CA,US,2026-08-21,tm1928868,The Invite,genre,,Romance,,tm1928868,2026-08-21T08:01:47.391740+00:00
+justwatch,US-CA,US,2026-08-21,tm1928868,The Invite,streaming_platform,,amazon,,tm1928868,2026-08-21T08:01:47.391745+00:00
+justwatch,US-CA,US,2026-08-21,tm1928868,The Invite,streaming_offer,,Amazon Video,,tm1928868,2026-08-21T08:01:47.391749+00:00
+justwatch,US-CA,US,2026-08-21,tm1928868,The Invite,monetization_type,,RENT,,tm1928868,2026-08-21T08:01:47.391752+00:00
+justwatch,US-CA,US,2026-08-21,tm1928868,The Invite,streaming_platform,,itunes,,tm1928868,2026-08-21T08:01:47.391758+00:00
+justwatch,US-CA,US,2026-08-21,tm1928868,The Invite,streaming_offer,,Apple TV Store,,tm1928868,2026-08-21T08:01:47.391761+00:00
+justwatch,US-CA,US,2026-08-21,tm1928868,The Invite,streaming_platform,,vudu,,tm1928868,2026-08-21T08:01:47.391766+00:00
+justwatch,US-CA,US,2026-08-21,tm1928868,The Invite,streaming_offer,,Fandango At Home,,tm1928868,2026-08-21T08:01:47.391769+00:00
+justwatch,US-CA,US,2026-08-21,tm1928868,The Invite,monetization_type,,BUY,,tm1928868,2026-08-21T08:01:47.391775+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,streaming_popularity_rank,22,,rank,tm319412,2026-08-21T08:01:47.391787+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,release_year,2026,,year,tm319412,2026-08-21T08:01:47.391790+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,genre,,Action & Adventure,,tm319412,2026-08-21T08:01:47.391793+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,genre,,Fantasy,,tm319412,2026-08-21T08:01:47.391797+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,genre,,Kids & Family,,tm319412,2026-08-21T08:01:47.391800+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,genre,,Science-Fiction,,tm319412,2026-08-21T08:01:47.391803+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,streaming_platform,,amazonprime,,tm319412,2026-08-21T08:01:47.391808+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,streaming_offer,,Amazon Prime Video,,tm319412,2026-08-21T08:01:47.391811+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,monetization_type,,FLATRATE,,tm319412,2026-08-21T08:01:47.391814+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,streaming_platform,,amazonprimevideowithads,,tm319412,2026-08-21T08:01:47.391821+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,streaming_offer,,Amazon Prime Video with Ads,,tm319412,2026-08-21T08:01:47.391824+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,streaming_platform,,amazondvdbr,,tm319412,2026-08-21T08:01:47.391829+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,streaming_offer,,Amazon DVD / Blu-ray,,tm319412,2026-08-21T08:01:47.391833+00:00
+justwatch,US-CA,US,2026-08-21,tm319412,Masters of the Universe,monetization_type,,BUY,,tm319412,2026-08-21T08:01:47.391836+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_popularity_rank,25,,rank,tm1591329,2026-08-21T08:01:47.391841+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,release_year,2026,,year,tm1591329,2026-08-21T08:01:47.391844+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,genre,,Comedy,,tm1591329,2026-08-21T08:01:47.391848+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,genre,,Crime,,tm1591329,2026-08-21T08:01:47.391851+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,genre,,Drama,,tm1591329,2026-08-21T08:01:47.391855+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,genre,,Romance,,tm1591329,2026-08-21T08:01:47.391858+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_platform,,amazonhbomax,,tm1591329,2026-08-21T08:01:47.391863+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_offer,,HBO Max Amazon Channel,,tm1591329,2026-08-21T08:01:47.391866+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,monetization_type,,FLATRATE,,tm1591329,2026-08-21T08:01:47.391870+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_platform,,max,,tm1591329,2026-08-21T08:01:47.391875+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_offer,,HBO Max,,tm1591329,2026-08-21T08:01:47.391879+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_platform,,philofast,,tm1591329,2026-08-21T08:01:47.391884+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_offer,,Philo Live,,tm1591329,2026-08-21T08:01:47.391888+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,monetization_type,,LINEAR_FLATRATE,,tm1591329,2026-08-21T08:01:47.391891+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_platform,,amazon,,tm1591329,2026-08-21T08:01:47.391895+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_offer,,Amazon Video,,tm1591329,2026-08-21T08:01:47.391901+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,monetization_type,,RENT,,tm1591329,2026-08-21T08:01:47.391904+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_platform,,itunes,,tm1591329,2026-08-21T08:01:47.391910+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_offer,,Apple TV Store,,tm1591329,2026-08-21T08:01:47.391913+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_platform,,vudu,,tm1591329,2026-08-21T08:01:47.391918+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_offer,,Fandango At Home,,tm1591329,2026-08-21T08:01:47.391921+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,monetization_type,,BUY,,tm1591329,2026-08-21T08:01:47.391926+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_platform,,barnesandnoble,,tm1591329,2026-08-21T08:01:47.391935+00:00
+justwatch,US-CA,US,2026-08-21,tm1591329,The Drama,streaming_offer,,Barnes & Noble,,tm1591329,2026-08-21T08:01:47.391938+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_popularity_rank,27,,rank,tm1436931,2026-08-21T08:01:47.391943+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,release_year,2026,,year,tm1436931,2026-08-21T08:01:47.391947+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,genre,,Drama,,tm1436931,2026-08-21T08:01:47.391951+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,genre,,History,,tm1436931,2026-08-21T08:01:47.391954+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,genre,,Music & Musical,,tm1436931,2026-08-21T08:01:47.391957+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_platform,,philo,,tm1436931,2026-08-21T08:01:47.391962+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_offer,,Philo,,tm1436931,2026-08-21T08:01:47.391965+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,monetization_type,,FLATRATE,,tm1436931,2026-08-21T08:01:47.391968+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_platform,,amazonstarz,,tm1436931,2026-08-21T08:01:47.391973+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_offer,,Starz Amazon Channel,,tm1436931,2026-08-21T08:01:47.391976+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_platform,,starz,,tm1436931,2026-08-21T08:01:47.391981+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_offer,,Starz,,tm1436931,2026-08-21T08:01:47.391985+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_platform,,appletvstarz,,tm1436931,2026-08-21T08:01:47.391989+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_offer,,Starz Apple TV channel,,tm1436931,2026-08-21T08:01:47.391992+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_platform,,rokuchannelstarz,,tm1436931,2026-08-21T08:01:47.391998+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_offer,,Starz Roku Premium Channel,,tm1436931,2026-08-21T08:01:47.392001+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_platform,,philofast,,tm1436931,2026-08-21T08:01:47.392006+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_offer,,Philo Live,,tm1436931,2026-08-21T08:01:47.392009+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,monetization_type,,LINEAR_FLATRATE,,tm1436931,2026-08-21T08:01:47.392012+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_platform,,amazon,,tm1436931,2026-08-21T08:01:47.392016+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_offer,,Amazon Video,,tm1436931,2026-08-21T08:01:47.392019+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,monetization_type,,RENT,,tm1436931,2026-08-21T08:01:47.392023+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_platform,,itunes,,tm1436931,2026-08-21T08:01:47.392027+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_offer,,Apple TV Store,,tm1436931,2026-08-21T08:01:47.392031+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_platform,,vudu,,tm1436931,2026-08-21T08:01:47.392036+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_offer,,Fandango At Home,,tm1436931,2026-08-21T08:01:47.392039+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,monetization_type,,BUY,,tm1436931,2026-08-21T08:01:47.392044+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_platform,,barnesandnoble,,tm1436931,2026-08-21T08:01:47.392054+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_offer,,Barnes & Noble,,tm1436931,2026-08-21T08:01:47.392057+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_platform,,amazondvdbr,,tm1436931,2026-08-21T08:01:47.392061+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_offer,,Amazon DVD / Blu-ray,,tm1436931,2026-08-21T08:01:47.392065+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_platform,,zavvi,,tm1436931,2026-08-21T08:01:47.392069+00:00
+justwatch,US-CA,US,2026-08-21,tm1436931,Michael,streaming_offer,,Zavvi,,tm1436931,2026-08-21T08:01:47.392072+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_popularity_rank,29,,rank,tm1635677,2026-08-21T08:01:47.392076+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,release_year,2026,,year,tm1635677,2026-08-21T08:01:47.392080+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,genre,,Comedy,,tm1635677,2026-08-21T08:01:47.392085+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,genre,,Drama,,tm1635677,2026-08-21T08:01:47.392088+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_platform,,hulu,,tm1635677,2026-08-21T08:01:47.392093+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_offer,,Hulu,,tm1635677,2026-08-21T08:01:47.392096+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,monetization_type,,FLATRATE,,tm1635677,2026-08-21T08:01:47.392099+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_platform,,amazon,,tm1635677,2026-08-21T08:01:47.392103+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_offer,,Amazon Video,,tm1635677,2026-08-21T08:01:47.392106+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,monetization_type,,RENT,,tm1635677,2026-08-21T08:01:47.392110+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_platform,,itunes,,tm1635677,2026-08-21T08:01:47.392114+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_offer,,Apple TV Store,,tm1635677,2026-08-21T08:01:47.392118+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_platform,,vudu,,tm1635677,2026-08-21T08:01:47.392123+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_offer,,Fandango At Home,,tm1635677,2026-08-21T08:01:47.392126+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,monetization_type,,BUY,,tm1635677,2026-08-21T08:01:47.392131+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_platform,,barnesandnoble,,tm1635677,2026-08-21T08:01:47.392139+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_offer,,Barnes & Noble,,tm1635677,2026-08-21T08:01:47.392142+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_platform,,amazondvdbr,,tm1635677,2026-08-21T08:01:47.392146+00:00
+justwatch,US-CA,US,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_offer,,Amazon DVD / Blu-ray,,tm1635677,2026-08-21T08:01:47.392149+00:00
+justwatch,US-CA,US,2026-08-21,tm1544003,The Odyssey,streaming_popularity_rank,30,,rank,tm1544003,2026-08-21T08:01:47.392155+00:00
+justwatch,US-CA,US,2026-08-21,tm1544003,The Odyssey,release_year,2026,,year,tm1544003,2026-08-21T08:01:47.392158+00:00
+justwatch,US-CA,US,2026-08-21,tm1544003,The Odyssey,genre,,Action & Adventure,,tm1544003,2026-08-21T08:01:47.392162+00:00
+justwatch,US-CA,US,2026-08-21,tm1544003,The Odyssey,genre,,Fantasy,,tm1544003,2026-08-21T08:01:47.392166+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_popularity_rank,40,,rank,tm95477,2026-08-21T08:01:47.392173+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,release_year,2004,,year,tm95477,2026-08-21T08:01:47.392176+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,genre,,Action & Adventure,,tm95477,2026-08-21T08:01:47.392180+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,genre,,History,,tm95477,2026-08-21T08:01:47.392183+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,genre,,War & Military,,tm95477,2026-08-21T08:01:47.392187+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,genre,,Made in Europe,,tm95477,2026-08-21T08:01:47.392190+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_platform,,peacocktv,,tm95477,2026-08-21T08:01:47.392194+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_offer,,Peacock Premium,,tm95477,2026-08-21T08:01:47.392198+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,monetization_type,,FLATRATE,,tm95477,2026-08-21T08:01:47.392202+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_platform,,youtubetv,,tm95477,2026-08-21T08:01:47.392206+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_offer,,YouTube TV,,tm95477,2026-08-21T08:01:47.392210+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_platform,,peacocktvpremium,,tm95477,2026-08-21T08:01:47.392214+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_offer,,Peacock Premium Plus,,tm95477,2026-08-21T08:01:47.392217+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_platform,,amazondvdbr,,tm95477,2026-08-21T08:01:47.392221+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_offer,,Amazon DVD / Blu-ray,,tm95477,2026-08-21T08:01:47.392224+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,monetization_type,,BUY,,tm95477,2026-08-21T08:01:47.392228+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_platform,,itunes,,tm95477,2026-08-21T08:01:47.392232+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_offer,,Apple TV Store,,tm95477,2026-08-21T08:01:47.392235+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,monetization_type,,RENT,,tm95477,2026-08-21T08:01:47.392238+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_platform,,vudu,,tm95477,2026-08-21T08:01:47.392243+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_offer,,Fandango At Home,,tm95477,2026-08-21T08:01:47.392246+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_platform,,amazon,,tm95477,2026-08-21T08:01:47.392250+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_offer,,Amazon Video,,tm95477,2026-08-21T08:01:47.392253+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_platform,,barnesandnoble,,tm95477,2026-08-21T08:01:47.392261+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_offer,,Barnes & Noble,,tm95477,2026-08-21T08:01:47.392265+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_platform,,zavvi,,tm95477,2026-08-21T08:01:47.392268+00:00
+justwatch,US-CA,US,2026-08-21,tm95477,Troy,streaming_offer,,Zavvi,,tm95477,2026-08-21T08:01:47.392272+00:00
+justwatch,US-CA,US,2026-08-21,tm2873976,The Last House,streaming_popularity_rank,42,,rank,tm2873976,2026-08-21T08:01:47.392277+00:00
+justwatch,US-CA,US,2026-08-21,tm2873976,The Last House,release_year,2026,,year,tm2873976,2026-08-21T08:01:47.392281+00:00
+justwatch,US-CA,US,2026-08-21,tm2873976,The Last House,genre,,Action & Adventure,,tm2873976,2026-08-21T08:01:47.392284+00:00
+justwatch,US-CA,US,2026-08-21,tm2873976,The Last House,genre,,Horror,,tm2873976,2026-08-21T08:01:47.392288+00:00
+justwatch,US-CA,US,2026-08-21,tm2873976,The Last House,genre,,Mystery & Thriller,,tm2873976,2026-08-21T08:01:47.392291+00:00
+justwatch,US-CA,US,2026-08-21,tm2873976,The Last House,genre,,Science-Fiction,,tm2873976,2026-08-21T08:01:47.392294+00:00
+justwatch,US-CA,US,2026-08-21,tm2873976,The Last House,streaming_platform,,netflix,,tm2873976,2026-08-21T08:01:47.392299+00:00
+justwatch,US-CA,US,2026-08-21,tm2873976,The Last House,streaming_offer,,Netflix,,tm2873976,2026-08-21T08:01:47.392302+00:00
+justwatch,US-CA,US,2026-08-21,tm2873976,The Last House,monetization_type,,FLATRATE,,tm2873976,2026-08-21T08:01:47.392305+00:00
+justwatch,US-CA,US,2026-08-21,tm2873976,The Last House,streaming_platform,,netflixbasicwithads,,tm2873976,2026-08-21T08:01:47.392311+00:00
+justwatch,US-CA,US,2026-08-21,tm2873976,The Last House,streaming_offer,,Netflix Standard with Ads,,tm2873976,2026-08-21T08:01:47.392315+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,streaming_popularity_rank,43,,rank,tm1610095,2026-08-21T08:01:47.392319+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,release_year,2026,,year,tm1610095,2026-08-21T08:01:47.392324+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,genre,,Action & Adventure,,tm1610095,2026-08-21T08:01:47.392327+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,genre,,Comedy,,tm1610095,2026-08-21T08:01:47.392330+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,genre,,Kids & Family,,tm1610095,2026-08-21T08:01:47.392334+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,genre,,Mystery & Thriller,,tm1610095,2026-08-21T08:01:47.392337+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,streaming_platform,,amazonprime,,tm1610095,2026-08-21T08:01:47.392341+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,streaming_offer,,Amazon Prime Video,,tm1610095,2026-08-21T08:01:47.392344+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,monetization_type,,FLATRATE,,tm1610095,2026-08-21T08:01:47.392348+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,streaming_platform,,amazonprimevideowithads,,tm1610095,2026-08-21T08:01:47.392353+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,streaming_offer,,Amazon Prime Video with Ads,,tm1610095,2026-08-21T08:01:47.392357+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,streaming_platform,,amazondvdbr,,tm1610095,2026-08-21T08:01:47.392364+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,streaming_offer,,Amazon DVD / Blu-ray,,tm1610095,2026-08-21T08:01:47.392370+00:00
+justwatch,US-CA,US,2026-08-21,tm1610095,The Sheep Detectives,monetization_type,,BUY,,tm1610095,2026-08-21T08:01:47.392375+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_popularity_rank,45,,rank,tm835252,2026-08-21T08:01:47.392381+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,release_year,2021,,year,tm835252,2026-08-21T08:01:47.392385+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,genre,,Action & Adventure,,tm835252,2026-08-21T08:01:47.392388+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,genre,,Fantasy,,tm835252,2026-08-21T08:01:47.392391+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,genre,,Science-Fiction,,tm835252,2026-08-21T08:01:47.392395+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,disneyplus,,tm835252,2026-08-21T08:01:47.392399+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,Disney Plus,,tm835252,2026-08-21T08:01:47.392403+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,monetization_type,,FLATRATE,,tm835252,2026-08-21T08:01:47.392406+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,fubotv,,tm835252,2026-08-21T08:01:47.392413+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,fuboTV,,tm835252,2026-08-21T08:01:47.392416+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,youtubetv,,tm835252,2026-08-21T08:01:47.392421+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,YouTube TV,,tm835252,2026-08-21T08:01:47.392424+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,fxnow,,tm835252,2026-08-21T08:01:47.392430+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,FXNow,,tm835252,2026-08-21T08:01:47.392433+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,appletvstarz,,tm835252,2026-08-21T08:01:47.392438+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,Starz Apple TV channel,,tm835252,2026-08-21T08:01:47.392441+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,amazon,,tm835252,2026-08-21T08:01:47.392446+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,Amazon Video,,tm835252,2026-08-21T08:01:47.392449+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,monetization_type,,RENT,,tm835252,2026-08-21T08:01:47.392453+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,itunes,,tm835252,2026-08-21T08:01:47.392458+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,Apple TV Store,,tm835252,2026-08-21T08:01:47.392461+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,vudu,,tm835252,2026-08-21T08:01:47.392467+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,Fandango At Home,,tm835252,2026-08-21T08:01:47.392470+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,spectrumondemand,,tm835252,2026-08-21T08:01:47.392477+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,Spectrum On Demand,,tm835252,2026-08-21T08:01:47.392480+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,monetization_type,,BUY,,tm835252,2026-08-21T08:01:47.392485+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,amazondvdbr,,tm835252,2026-08-21T08:01:47.392490+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,Amazon DVD / Blu-ray,,tm835252,2026-08-21T08:01:47.392493+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,zavvi,,tm835252,2026-08-21T08:01:47.392502+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,Zavvi,,tm835252,2026-08-21T08:01:47.392506+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,barnesandnoble,,tm835252,2026-08-21T08:01:47.392510+00:00
+justwatch,US-CA,US,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,Barnes & Noble,,tm835252,2026-08-21T08:01:47.392513+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,streaming_popularity_rank,46,,rank,tm1486845,2026-08-21T08:01:47.392518+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,release_year,2026,,year,tm1486845,2026-08-21T08:01:47.392521+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,genre,,Action & Adventure,,tm1486845,2026-08-21T08:01:47.392525+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,genre,,Drama,,tm1486845,2026-08-21T08:01:47.392528+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,genre,,Fantasy,,tm1486845,2026-08-21T08:01:47.392532+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,genre,,Science-Fiction,,tm1486845,2026-08-21T08:01:47.392536+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,streaming_platform,,amazon,,tm1486845,2026-08-21T08:01:47.392540+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,streaming_offer,,Amazon Video,,tm1486845,2026-08-21T08:01:47.392543+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,monetization_type,,RENT,,tm1486845,2026-08-21T08:01:47.392547+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,streaming_platform,,itunes,,tm1486845,2026-08-21T08:01:47.392551+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,streaming_offer,,Apple TV Store,,tm1486845,2026-08-21T08:01:47.392555+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,streaming_platform,,vudu,,tm1486845,2026-08-21T08:01:47.392561+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,streaming_offer,,Fandango At Home,,tm1486845,2026-08-21T08:01:47.392564+00:00
+justwatch,US-CA,US,2026-08-21,tm1486845,Supergirl,monetization_type,,BUY,,tm1486845,2026-08-21T08:01:47.392569+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_popularity_rank,47,,rank,tm1952326,2026-08-21T08:01:47.392579+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,release_year,2026,,year,tm1952326,2026-08-21T08:01:47.392582+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,genre,,Drama,,tm1952326,2026-08-21T08:01:47.392586+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,genre,,History,,tm1952326,2026-08-21T08:01:47.392589+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,genre,,Mystery & Thriller,,tm1952326,2026-08-21T08:01:47.392593+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,genre,,War & Military,,tm1952326,2026-08-21T08:01:47.392596+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_platform,,peacocktv,,tm1952326,2026-08-21T08:01:47.392600+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_offer,,Peacock Premium,,tm1952326,2026-08-21T08:01:47.392608+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,monetization_type,,FLATRATE,,tm1952326,2026-08-21T08:01:47.392611+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_platform,,peacocktvpremium,,tm1952326,2026-08-21T08:01:47.392616+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_offer,,Peacock Premium Plus,,tm1952326,2026-08-21T08:01:47.392619+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_platform,,amazon,,tm1952326,2026-08-21T08:01:47.392624+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_offer,,Amazon Video,,tm1952326,2026-08-21T08:01:47.392627+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,monetization_type,,RENT,,tm1952326,2026-08-21T08:01:47.392630+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_platform,,itunes,,tm1952326,2026-08-21T08:01:47.392637+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_offer,,Apple TV Store,,tm1952326,2026-08-21T08:01:47.392640+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_platform,,vudu,,tm1952326,2026-08-21T08:01:47.392646+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_offer,,Fandango At Home,,tm1952326,2026-08-21T08:01:47.392651+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,monetization_type,,BUY,,tm1952326,2026-08-21T08:01:47.392656+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_platform,,amazondvdbr,,tm1952326,2026-08-21T08:01:47.392666+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_offer,,Amazon DVD / Blu-ray,,tm1952326,2026-08-21T08:01:47.392669+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_platform,,barnesandnoble,,tm1952326,2026-08-21T08:01:47.392675+00:00
+justwatch,US-CA,US,2026-08-21,tm1952326,Pressure,streaming_offer,,Barnes & Noble,,tm1952326,2026-08-21T08:01:47.392678+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,streaming_popularity_rank,49,,rank,tm1925040,2026-08-21T08:01:47.392683+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,release_year,2026,,year,tm1925040,2026-08-21T08:01:47.392686+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,genre,,Horror,,tm1925040,2026-08-21T08:01:47.392690+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,genre,,Mystery & Thriller,,tm1925040,2026-08-21T08:01:47.392693+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,streaming_platform,,amazon,,tm1925040,2026-08-21T08:01:47.392698+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,streaming_offer,,Amazon Video,,tm1925040,2026-08-21T08:01:47.392701+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,monetization_type,,RENT,,tm1925040,2026-08-21T08:01:47.392704+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,streaming_platform,,itunes,,tm1925040,2026-08-21T08:01:47.392709+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,streaming_offer,,Apple TV Store,,tm1925040,2026-08-21T08:01:47.392713+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,streaming_platform,,vudu,,tm1925040,2026-08-21T08:01:47.392718+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,streaming_offer,,Fandango At Home,,tm1925040,2026-08-21T08:01:47.392721+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,monetization_type,,BUY,,tm1925040,2026-08-21T08:01:47.392727+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,streaming_platform,,barnesandnoble,,tm1925040,2026-08-21T08:01:47.392736+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,streaming_offer,,Barnes & Noble,,tm1925040,2026-08-21T08:01:47.392739+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,streaming_platform,,amazondvdbr,,tm1925040,2026-08-21T08:01:47.392746+00:00
+justwatch,US-CA,US,2026-08-21,tm1925040,Hokum,streaming_offer,,Amazon DVD / Blu-ray,,tm1925040,2026-08-21T08:01:47.392749+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,streaming_popularity_rank,50,,rank,tm1663575,2026-08-21T08:01:47.392753+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,release_year,2026,,year,tm1663575,2026-08-21T08:01:47.392757+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,genre,,Crime,,tm1663575,2026-08-21T08:01:47.392760+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,genre,,Drama,,tm1663575,2026-08-21T08:01:47.392764+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,genre,,Music & Musical,,tm1663575,2026-08-21T08:01:47.392768+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,genre,,Mystery & Thriller,,tm1663575,2026-08-21T08:01:47.392771+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,genre,,Romance,,tm1663575,2026-08-21T08:01:47.392775+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,streaming_platform,,amazon,,tm1663575,2026-08-21T08:01:47.392779+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,streaming_offer,,Amazon Video,,tm1663575,2026-08-21T08:01:47.392783+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,monetization_type,,RENT,,tm1663575,2026-08-21T08:01:47.392786+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,streaming_platform,,itunes,,tm1663575,2026-08-21T08:01:47.392791+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,streaming_offer,,Apple TV Store,,tm1663575,2026-08-21T08:01:47.392795+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,streaming_platform,,vudu,,tm1663575,2026-08-21T08:01:47.392800+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,streaming_offer,,Fandango At Home,,tm1663575,2026-08-21T08:01:47.392803+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,monetization_type,,BUY,,tm1663575,2026-08-21T08:01:47.392809+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,streaming_platform,,amazondvdbr,,tm1663575,2026-08-21T08:01:47.392818+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,streaming_offer,,Amazon DVD / Blu-ray,,tm1663575,2026-08-21T08:01:47.392821+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,streaming_platform,,barnesandnoble,,tm1663575,2026-08-21T08:01:47.392826+00:00
+justwatch,US-CA,US,2026-08-21,tm1663575,Tuner,streaming_offer,,Barnes & Noble,,tm1663575,2026-08-21T08:01:47.392829+00:00
+justwatch,US-CA,CA,2026-08-21,tm1674759,Obsession,streaming_popularity_rank,5,,rank,tm1674759,2026-08-21T08:01:48.153373+00:00
+justwatch,US-CA,CA,2026-08-21,tm1674759,Obsession,release_year,2026,,year,tm1674759,2026-08-21T08:01:48.153395+00:00
+justwatch,US-CA,CA,2026-08-21,tm1674759,Obsession,genre,,Horror,,tm1674759,2026-08-21T08:01:48.153405+00:00
+justwatch,US-CA,CA,2026-08-21,tm1674759,Obsession,genre,,Mystery & Thriller,,tm1674759,2026-08-21T08:01:48.153409+00:00
+justwatch,US-CA,CA,2026-08-21,tm1674759,Obsession,genre,,Romance,,tm1674759,2026-08-21T08:01:48.153413+00:00
+justwatch,US-CA,CA,2026-08-21,tm1674759,Obsession,streaming_platform,,itunes,,tm1674759,2026-08-21T08:01:48.153420+00:00
+justwatch,US-CA,CA,2026-08-21,tm1674759,Obsession,streaming_offer,,Apple TV Store,,tm1674759,2026-08-21T08:01:48.153425+00:00
+justwatch,US-CA,CA,2026-08-21,tm1674759,Obsession,monetization_type,,RENT,,tm1674759,2026-08-21T08:01:48.153429+00:00
+justwatch,US-CA,CA,2026-08-21,tm1674759,Obsession,streaming_platform,,cineplex,,tm1674759,2026-08-21T08:01:48.153435+00:00
+justwatch,US-CA,CA,2026-08-21,tm1674759,Obsession,streaming_offer,,CosmoGo,,tm1674759,2026-08-21T08:01:48.153440+00:00
+justwatch,US-CA,CA,2026-08-21,tm1674759,Obsession,streaming_platform,,amazon,,tm1674759,2026-08-21T08:01:48.153446+00:00
+justwatch,US-CA,CA,2026-08-21,tm1674759,Obsession,streaming_offer,,Amazon Video,,tm1674759,2026-08-21T08:01:48.153450+00:00
+justwatch,US-CA,CA,2026-08-21,tm1674759,Obsession,monetization_type,,BUY,,tm1674759,2026-08-21T08:01:48.153456+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_popularity_rank,17,,rank,tm835252,2026-08-21T08:01:48.153467+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,release_year,2021,,year,tm835252,2026-08-21T08:01:48.153471+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,genre,,Action & Adventure,,tm835252,2026-08-21T08:01:48.153474+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,genre,,Fantasy,,tm835252,2026-08-21T08:01:48.153478+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,genre,,Science-Fiction,,tm835252,2026-08-21T08:01:48.153481+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,crave,,tm835252,2026-08-21T08:01:48.153486+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,Crave,,tm835252,2026-08-21T08:01:48.153490+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,monetization_type,,FLATRATE,,tm835252,2026-08-21T08:01:48.153493+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,amazoncrave,,tm835252,2026-08-21T08:01:48.153498+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,Crave Amazon Channel,,tm835252,2026-08-21T08:01:48.153501+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,itunes,,tm835252,2026-08-21T08:01:48.153506+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,Apple TV Store,,tm835252,2026-08-21T08:01:48.153509+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,monetization_type,,RENT,,tm835252,2026-08-21T08:01:48.153513+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,amazon,,tm835252,2026-08-21T08:01:48.153518+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,Amazon Video,,tm835252,2026-08-21T08:01:48.153521+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_platform,,cineplex,,tm835252,2026-08-21T08:01:48.153527+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,streaming_offer,,CosmoGo,,tm835252,2026-08-21T08:01:48.153530+00:00
+justwatch,US-CA,CA,2026-08-21,tm835252,Spider-Man: No Way Home,monetization_type,,BUY,,tm835252,2026-08-21T08:01:48.153535+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,streaming_popularity_rank,18,,rank,tm1486587,2026-08-21T08:01:48.153543+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,release_year,2026,,year,tm1486587,2026-08-21T08:01:48.153546+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,genre,,Action & Adventure,,tm1486587,2026-08-21T08:01:48.153550+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,genre,,Comedy,,tm1486587,2026-08-21T08:01:48.153553+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,genre,,Drama,,tm1486587,2026-08-21T08:01:48.153558+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,genre,,Science-Fiction,,tm1486587,2026-08-21T08:01:48.153561+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,amazonprimevideo,,tm1486587,2026-08-21T08:01:48.153566+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Amazon Prime Video,,tm1486587,2026-08-21T08:01:48.153569+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,monetization_type,,FLATRATE,,tm1486587,2026-08-21T08:01:48.153572+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,amazonprimevideowithads,,tm1486587,2026-08-21T08:01:48.153577+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Amazon Prime Video with Ads,,tm1486587,2026-08-21T08:01:48.153581+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,itunes,,tm1486587,2026-08-21T08:01:48.153586+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Apple TV Store,,tm1486587,2026-08-21T08:01:48.153590+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,monetization_type,,RENT,,tm1486587,2026-08-21T08:01:48.153593+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,cineplex,,tm1486587,2026-08-21T08:01:48.153599+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,CosmoGo,,tm1486587,2026-08-21T08:01:48.153602+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,streaming_platform,,amazon,,tm1486587,2026-08-21T08:01:48.153607+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,streaming_offer,,Amazon Video,,tm1486587,2026-08-21T08:01:48.153610+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486587,Project Hail Mary,monetization_type,,BUY,,tm1486587,2026-08-21T08:01:48.153616+00:00
+justwatch,US-CA,CA,2026-08-21,tm1593183,Backrooms,streaming_popularity_rank,19,,rank,tm1593183,2026-08-21T08:01:48.153623+00:00
+justwatch,US-CA,CA,2026-08-21,tm1593183,Backrooms,release_year,2026,,year,tm1593183,2026-08-21T08:01:48.153627+00:00
+justwatch,US-CA,CA,2026-08-21,tm1593183,Backrooms,genre,,Horror,,tm1593183,2026-08-21T08:01:48.153631+00:00
+justwatch,US-CA,CA,2026-08-21,tm1593183,Backrooms,genre,,Mystery & Thriller,,tm1593183,2026-08-21T08:01:48.153635+00:00
+justwatch,US-CA,CA,2026-08-21,tm1593183,Backrooms,genre,,Science-Fiction,,tm1593183,2026-08-21T08:01:48.153639+00:00
+justwatch,US-CA,CA,2026-08-21,tm1593183,Backrooms,streaming_platform,,itunes,,tm1593183,2026-08-21T08:01:48.153644+00:00
+justwatch,US-CA,CA,2026-08-21,tm1593183,Backrooms,streaming_offer,,Apple TV Store,,tm1593183,2026-08-21T08:01:48.153648+00:00
+justwatch,US-CA,CA,2026-08-21,tm1593183,Backrooms,monetization_type,,RENT,,tm1593183,2026-08-21T08:01:48.153651+00:00
+justwatch,US-CA,CA,2026-08-21,tm1593183,Backrooms,streaming_platform,,cineplex,,tm1593183,2026-08-21T08:01:48.153656+00:00
+justwatch,US-CA,CA,2026-08-21,tm1593183,Backrooms,streaming_offer,,CosmoGo,,tm1593183,2026-08-21T08:01:48.153660+00:00
+justwatch,US-CA,CA,2026-08-21,tm1593183,Backrooms,streaming_platform,,amazon,,tm1593183,2026-08-21T08:01:48.153664+00:00
+justwatch,US-CA,CA,2026-08-21,tm1593183,Backrooms,streaming_offer,,Amazon Video,,tm1593183,2026-08-21T08:01:48.153668+00:00
+justwatch,US-CA,CA,2026-08-21,tm1593183,Backrooms,monetization_type,,BUY,,tm1593183,2026-08-21T08:01:48.153674+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_popularity_rank,20,,rank,tm1591329,2026-08-21T08:01:48.153681+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,release_year,2026,,year,tm1591329,2026-08-21T08:01:48.153685+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,genre,,Comedy,,tm1591329,2026-08-21T08:01:48.153690+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,genre,,Crime,,tm1591329,2026-08-21T08:01:48.153694+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,genre,,Drama,,tm1591329,2026-08-21T08:01:48.153698+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,genre,,Romance,,tm1591329,2026-08-21T08:01:48.153701+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_platform,,hoopla,,tm1591329,2026-08-21T08:01:48.153706+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_offer,,Hoopla,,tm1591329,2026-08-21T08:01:48.153710+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,monetization_type,,FREE,,tm1591329,2026-08-21T08:01:48.153714+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_platform,,paramountplus,,tm1591329,2026-08-21T08:01:48.153718+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_offer,,Paramount Plus,,tm1591329,2026-08-21T08:01:48.153722+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,monetization_type,,FLATRATE,,tm1591329,2026-08-21T08:01:48.153726+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_platform,,amazonparamountplus,,tm1591329,2026-08-21T08:01:48.153732+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_offer,,Paramount+ Amazon Channel,,tm1591329,2026-08-21T08:01:48.153736+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_platform,,paramountpluspremium,,tm1591329,2026-08-21T08:01:48.153743+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_offer,,Paramount Plus Premium,,tm1591329,2026-08-21T08:01:48.153747+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_platform,,paramountplusbasicwithads,,tm1591329,2026-08-21T08:01:48.153752+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_offer,,Paramount Plus Basic with Ads,,tm1591329,2026-08-21T08:01:48.153756+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_platform,,amazoncrave,,tm1591329,2026-08-21T08:01:48.153761+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_offer,,Crave Amazon Channel,,tm1591329,2026-08-21T08:01:48.153765+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_platform,,itunes,,tm1591329,2026-08-21T08:01:48.153770+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_offer,,Apple TV Store,,tm1591329,2026-08-21T08:01:48.153774+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,monetization_type,,RENT,,tm1591329,2026-08-21T08:01:48.153777+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_platform,,cineplex,,tm1591329,2026-08-21T08:01:48.153783+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_offer,,CosmoGo,,tm1591329,2026-08-21T08:01:48.153787+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_platform,,amazon,,tm1591329,2026-08-21T08:01:48.153791+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,streaming_offer,,Amazon Video,,tm1591329,2026-08-21T08:01:48.153795+00:00
+justwatch,US-CA,CA,2026-08-21,tm1591329,The Drama,monetization_type,,BUY,,tm1591329,2026-08-21T08:01:48.153800+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_popularity_rank,22,,rank,tm940647,2026-08-21T08:01:48.153808+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,release_year,2020,,year,tm940647,2026-08-21T08:01:48.153812+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,genre,,Comedy,,tm940647,2026-08-21T08:01:48.153817+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_platform,,amazonprimevideo,,tm940647,2026-08-21T08:01:48.153822+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_offer,,Amazon Prime Video,,tm940647,2026-08-21T08:01:48.153826+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,monetization_type,,FLATRATE,,tm940647,2026-08-21T08:01:48.153830+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_platform,,justwatchtv,,tm940647,2026-08-21T08:01:48.153835+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_offer,,JustWatch TV,,tm940647,2026-08-21T08:01:48.153839+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,monetization_type,,FREE,,tm940647,2026-08-21T08:01:48.153843+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_platform,,hoopla,,tm940647,2026-08-21T08:01:48.153848+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_offer,,Hoopla,,tm940647,2026-08-21T08:01:48.153852+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_platform,,tubitv,,tm940647,2026-08-21T08:01:48.153856+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_offer,,Tubi TV,,tm940647,2026-08-21T08:01:48.153860+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,monetization_type,,ADS,,tm940647,2026-08-21T08:01:48.153864+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_platform,,amazonprimevideowithads,,tm940647,2026-08-21T08:01:48.153868+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_offer,,Amazon Prime Video with Ads,,tm940647,2026-08-21T08:01:48.153872+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_platform,,itunes,,tm940647,2026-08-21T08:01:48.153877+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_offer,,Apple TV Store,,tm940647,2026-08-21T08:01:48.153881+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,monetization_type,,RENT,,tm940647,2026-08-21T08:01:48.153886+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_platform,,cineplex,,tm940647,2026-08-21T08:01:48.153891+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_offer,,CosmoGo,,tm940647,2026-08-21T08:01:48.153895+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_platform,,amazon,,tm940647,2026-08-21T08:01:48.153900+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,streaming_offer,,Amazon Video,,tm940647,2026-08-21T08:01:48.153904+00:00
+justwatch,US-CA,CA,2026-08-21,tm940647,Golden Arm,monetization_type,,BUY,,tm940647,2026-08-21T08:01:48.153909+00:00
+justwatch,US-CA,CA,2026-08-21,tm319412,Masters of the Universe,streaming_popularity_rank,23,,rank,tm319412,2026-08-21T08:01:48.153916+00:00
+justwatch,US-CA,CA,2026-08-21,tm319412,Masters of the Universe,release_year,2026,,year,tm319412,2026-08-21T08:01:48.153920+00:00
+justwatch,US-CA,CA,2026-08-21,tm319412,Masters of the Universe,genre,,Action & Adventure,,tm319412,2026-08-21T08:01:48.153924+00:00
+justwatch,US-CA,CA,2026-08-21,tm319412,Masters of the Universe,genre,,Fantasy,,tm319412,2026-08-21T08:01:48.153928+00:00
+justwatch,US-CA,CA,2026-08-21,tm319412,Masters of the Universe,genre,,Kids & Family,,tm319412,2026-08-21T08:01:48.153932+00:00
+justwatch,US-CA,CA,2026-08-21,tm319412,Masters of the Universe,genre,,Science-Fiction,,tm319412,2026-08-21T08:01:48.153936+00:00
+justwatch,US-CA,CA,2026-08-21,tm319412,Masters of the Universe,streaming_platform,,amazonprimevideo,,tm319412,2026-08-21T08:01:48.153941+00:00
+justwatch,US-CA,CA,2026-08-21,tm319412,Masters of the Universe,streaming_offer,,Amazon Prime Video,,tm319412,2026-08-21T08:01:48.153945+00:00
+justwatch,US-CA,CA,2026-08-21,tm319412,Masters of the Universe,monetization_type,,FLATRATE,,tm319412,2026-08-21T08:01:48.153948+00:00
+justwatch,US-CA,CA,2026-08-21,tm319412,Masters of the Universe,streaming_platform,,amazonprimevideowithads,,tm319412,2026-08-21T08:01:48.153954+00:00
+justwatch,US-CA,CA,2026-08-21,tm319412,Masters of the Universe,streaming_offer,,Amazon Prime Video with Ads,,tm319412,2026-08-21T08:01:48.153958+00:00
+justwatch,US-CA,CA,2026-08-21,tm1928868,The Invite,streaming_popularity_rank,25,,rank,tm1928868,2026-08-21T08:01:48.153964+00:00
+justwatch,US-CA,CA,2026-08-21,tm1928868,The Invite,release_year,2026,,year,tm1928868,2026-08-21T08:01:48.153968+00:00
+justwatch,US-CA,CA,2026-08-21,tm1928868,The Invite,genre,,Comedy,,tm1928868,2026-08-21T08:01:48.153972+00:00
+justwatch,US-CA,CA,2026-08-21,tm1928868,The Invite,genre,,Drama,,tm1928868,2026-08-21T08:01:48.153977+00:00
+justwatch,US-CA,CA,2026-08-21,tm1928868,The Invite,genre,,Romance,,tm1928868,2026-08-21T08:01:48.153981+00:00
+justwatch,US-CA,CA,2026-08-21,tm1928868,The Invite,streaming_platform,,itunes,,tm1928868,2026-08-21T08:01:48.153986+00:00
+justwatch,US-CA,CA,2026-08-21,tm1928868,The Invite,streaming_offer,,Apple TV Store,,tm1928868,2026-08-21T08:01:48.153990+00:00
+justwatch,US-CA,CA,2026-08-21,tm1928868,The Invite,monetization_type,,RENT,,tm1928868,2026-08-21T08:01:48.153993+00:00
+justwatch,US-CA,CA,2026-08-21,tm1928868,The Invite,streaming_platform,,cineplex,,tm1928868,2026-08-21T08:01:48.153999+00:00
+justwatch,US-CA,CA,2026-08-21,tm1928868,The Invite,streaming_offer,,CosmoGo,,tm1928868,2026-08-21T08:01:48.154003+00:00
+justwatch,US-CA,CA,2026-08-21,tm1928868,The Invite,streaming_platform,,amazon,,tm1928868,2026-08-21T08:01:48.154007+00:00
+justwatch,US-CA,CA,2026-08-21,tm1928868,The Invite,streaming_offer,,Amazon Video,,tm1928868,2026-08-21T08:01:48.154011+00:00
+justwatch,US-CA,CA,2026-08-21,tm1928868,The Invite,monetization_type,,BUY,,tm1928868,2026-08-21T08:01:48.154017+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,streaming_popularity_rank,27,,rank,tm1526979,2026-08-21T08:01:48.154024+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,release_year,2026,,year,tm1526979,2026-08-21T08:01:48.154028+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,genre,,Action & Adventure,,tm1526979,2026-08-21T08:01:48.154032+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,genre,,Drama,,tm1526979,2026-08-21T08:01:48.154036+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,genre,,Mystery & Thriller,,tm1526979,2026-08-21T08:01:48.154040+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,genre,,Science-Fiction,,tm1526979,2026-08-21T08:01:48.154044+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,streaming_platform,,itunes,,tm1526979,2026-08-21T08:01:48.154048+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,streaming_offer,,Apple TV Store,,tm1526979,2026-08-21T08:01:48.154052+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,monetization_type,,RENT,,tm1526979,2026-08-21T08:01:48.154057+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,streaming_platform,,cineplex,,tm1526979,2026-08-21T08:01:48.154062+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,streaming_offer,,CosmoGo,,tm1526979,2026-08-21T08:01:48.154067+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,streaming_platform,,amazon,,tm1526979,2026-08-21T08:01:48.154072+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,streaming_offer,,Amazon Video,,tm1526979,2026-08-21T08:01:48.154076+00:00
+justwatch,US-CA,CA,2026-08-21,tm1526979,Disclosure Day,monetization_type,,BUY,,tm1526979,2026-08-21T08:01:48.154081+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_popularity_rank,32,,rank,tm422,2026-08-21T08:01:48.154090+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,release_year,2017,,year,tm422,2026-08-21T08:01:48.154093+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,genre,,Action & Adventure,,tm422,2026-08-21T08:01:48.154097+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,genre,,Science-Fiction,,tm422,2026-08-21T08:01:48.154101+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_platform,,crave,,tm422,2026-08-21T08:01:48.154106+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_offer,,Crave,,tm422,2026-08-21T08:01:48.154110+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,monetization_type,,FLATRATE,,tm422,2026-08-21T08:01:48.154114+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_platform,,amazonstarz,,tm422,2026-08-21T08:01:48.154119+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_offer,,Starz Amazon Channel,,tm422,2026-08-21T08:01:48.154123+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_platform,,amazoncrave,,tm422,2026-08-21T08:01:48.154127+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_offer,,Crave Amazon Channel,,tm422,2026-08-21T08:01:48.154131+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_platform,,amazonspcore,,tm422,2026-08-21T08:01:48.154136+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_offer,,Sony Pictures Core Amazon Channel,,tm422,2026-08-21T08:01:48.154139+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_platform,,itunes,,tm422,2026-08-21T08:01:48.154145+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_offer,,Apple TV Store,,tm422,2026-08-21T08:01:48.154149+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,monetization_type,,RENT,,tm422,2026-08-21T08:01:48.154152+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_platform,,amazon,,tm422,2026-08-21T08:01:48.154158+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_offer,,Amazon Video,,tm422,2026-08-21T08:01:48.154162+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_platform,,cineplex,,tm422,2026-08-21T08:01:48.154167+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,streaming_offer,,CosmoGo,,tm422,2026-08-21T08:01:48.154171+00:00
+justwatch,US-CA,CA,2026-08-21,tm422,Spider-Man: Homecoming,monetization_type,,BUY,,tm422,2026-08-21T08:01:48.154177+00:00
+justwatch,US-CA,CA,2026-08-21,tm1265001,Spider-Man: Brand New Day,streaming_popularity_rank,33,,rank,tm1265001,2026-08-21T08:01:48.154185+00:00
+justwatch,US-CA,CA,2026-08-21,tm1265001,Spider-Man: Brand New Day,release_year,2026,,year,tm1265001,2026-08-21T08:01:48.154189+00:00
+justwatch,US-CA,CA,2026-08-21,tm1265001,Spider-Man: Brand New Day,genre,,Action & Adventure,,tm1265001,2026-08-21T08:01:48.154193+00:00
+justwatch,US-CA,CA,2026-08-21,tm1265001,Spider-Man: Brand New Day,genre,,Science-Fiction,,tm1265001,2026-08-21T08:01:48.154197+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_popularity_rank,36,,rank,tm1635677,2026-08-21T08:01:48.154203+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,release_year,2026,,year,tm1635677,2026-08-21T08:01:48.154207+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,genre,,Comedy,,tm1635677,2026-08-21T08:01:48.154210+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,genre,,Drama,,tm1635677,2026-08-21T08:01:48.154214+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_platform,,disneyplus,,tm1635677,2026-08-21T08:01:48.154219+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_offer,,Disney Plus,,tm1635677,2026-08-21T08:01:48.154222+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,monetization_type,,FLATRATE,,tm1635677,2026-08-21T08:01:48.154226+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_platform,,itunes,,tm1635677,2026-08-21T08:01:48.154232+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_offer,,Apple TV Store,,tm1635677,2026-08-21T08:01:48.154235+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,monetization_type,,RENT,,tm1635677,2026-08-21T08:01:48.154239+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_platform,,cineplex,,tm1635677,2026-08-21T08:01:48.154244+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_offer,,CosmoGo,,tm1635677,2026-08-21T08:01:48.154248+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_platform,,amazon,,tm1635677,2026-08-21T08:01:48.154252+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,streaming_offer,,Amazon Video,,tm1635677,2026-08-21T08:01:48.154256+00:00
+justwatch,US-CA,CA,2026-08-21,tm1635677,The Devil Wears Prada 2,monetization_type,,BUY,,tm1635677,2026-08-21T08:01:48.154262+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,streaming_popularity_rank,44,,rank,tm1486845,2026-08-21T08:01:48.154272+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,release_year,2026,,year,tm1486845,2026-08-21T08:01:48.154275+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,genre,,Action & Adventure,,tm1486845,2026-08-21T08:01:48.154279+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,genre,,Drama,,tm1486845,2026-08-21T08:01:48.154283+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,genre,,Fantasy,,tm1486845,2026-08-21T08:01:48.154287+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,genre,,Science-Fiction,,tm1486845,2026-08-21T08:01:48.154291+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,streaming_platform,,itunes,,tm1486845,2026-08-21T08:01:48.154295+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,streaming_offer,,Apple TV Store,,tm1486845,2026-08-21T08:01:48.154299+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,monetization_type,,RENT,,tm1486845,2026-08-21T08:01:48.154305+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,streaming_platform,,cineplex,,tm1486845,2026-08-21T08:01:48.154310+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,streaming_offer,,CosmoGo,,tm1486845,2026-08-21T08:01:48.154314+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,streaming_platform,,amazon,,tm1486845,2026-08-21T08:01:48.154318+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,streaming_offer,,Amazon Video,,tm1486845,2026-08-21T08:01:48.154322+00:00
+justwatch,US-CA,CA,2026-08-21,tm1486845,Supergirl,monetization_type,,BUY,,tm1486845,2026-08-21T08:01:48.154328+00:00
+justwatch,US-CA,CA,2026-08-21,tm1544003,The Odyssey,streaming_popularity_rank,46,,rank,tm1544003,2026-08-21T08:01:48.154334+00:00
+justwatch,US-CA,CA,2026-08-21,tm1544003,The Odyssey,release_year,2026,,year,tm1544003,2026-08-21T08:01:48.154338+00:00
+justwatch,US-CA,CA,2026-08-21,tm1544003,The Odyssey,genre,,Action & Adventure,,tm1544003,2026-08-21T08:01:48.154342+00:00
+justwatch,US-CA,CA,2026-08-21,tm1544003,The Odyssey,genre,,Fantasy,,tm1544003,2026-08-21T08:01:48.154346+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_popularity_rank,50,,rank,tm95477,2026-08-21T08:01:48.154351+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,release_year,2004,,year,tm95477,2026-08-21T08:01:48.154355+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,genre,,Action & Adventure,,tm95477,2026-08-21T08:01:48.154359+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,genre,,History,,tm95477,2026-08-21T08:01:48.154364+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,genre,,War & Military,,tm95477,2026-08-21T08:01:48.154367+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,genre,,Made in Europe,,tm95477,2026-08-21T08:01:48.154371+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_platform,,paramountplus,,tm95477,2026-08-21T08:01:48.154376+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_offer,,Paramount Plus,,tm95477,2026-08-21T08:01:48.154380+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,monetization_type,,FLATRATE,,tm95477,2026-08-21T08:01:48.154383+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_platform,,amazonparamountplus,,tm95477,2026-08-21T08:01:48.154388+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_offer,,Paramount+ Amazon Channel,,tm95477,2026-08-21T08:01:48.154392+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_platform,,amazonstarz,,tm95477,2026-08-21T08:01:48.154397+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_offer,,Starz Amazon Channel,,tm95477,2026-08-21T08:01:48.154401+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_platform,,paramountpluspremium,,tm95477,2026-08-21T08:01:48.154406+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_offer,,Paramount Plus Premium,,tm95477,2026-08-21T08:01:48.154410+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_platform,,paramountplusbasicwithads,,tm95477,2026-08-21T08:01:48.154415+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_offer,,Paramount Plus Basic with Ads,,tm95477,2026-08-21T08:01:48.154419+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_platform,,itunes,,tm95477,2026-08-21T08:01:48.154423+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_offer,,Apple TV Store,,tm95477,2026-08-21T08:01:48.154427+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,monetization_type,,RENT,,tm95477,2026-08-21T08:01:48.154431+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_platform,,cineplex,,tm95477,2026-08-21T08:01:48.154436+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_offer,,CosmoGo,,tm95477,2026-08-21T08:01:48.154440+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,monetization_type,,BUY,,tm95477,2026-08-21T08:01:48.154445+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_platform,,amazon,,tm95477,2026-08-21T08:01:48.154450+00:00
+justwatch,US-CA,CA,2026-08-21,tm95477,Troy,streaming_offer,,Amazon Video,,tm95477,2026-08-21T08:01:48.154454+00:00

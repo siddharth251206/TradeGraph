@@ -1,0 +1,12 @@
+source,region_code,geography,signal_date,entity_id,entity_name,metric_name,metric_value,metric_value_text,unit,source_ref,fetched_at
+remittance,US-CA,IND,2026-08-21,2025,India personal remittances received,remittance_usd,142143286804,,usd,2025,2026-08-21T08:01:51.689129+00:00
+remittance,US-CA,IND,2026-08-21,2024,India personal remittances received,remittance_usd,129430244556,,usd,2024,2026-08-21T08:01:51.689159+00:00
+remittance,US-CA,IND,2026-08-21,2023,India personal remittances received,remittance_usd,112233605176,,usd,2023,2026-08-21T08:01:51.689170+00:00
+remittance,US-CA,IND,2026-08-21,2022,India personal remittances received,remittance_usd,104570919176,,usd,2022,2026-08-21T08:01:51.689178+00:00
+remittance,US-CA,IND,2026-08-21,2021,India personal remittances received,remittance_usd,82977274515,,usd,2021,2026-08-21T08:01:51.689182+00:00
+remittance,US-CA,IND,2026-08-21,2020,India personal remittances received,remittance_usd,77378637923,,usd,2020,2026-08-21T08:01:51.689186+00:00
+remittance,US-CA,IND,2026-08-21,2019,India personal remittances received,remittance_usd,77978955988,,usd,2019,2026-08-21T08:01:51.689190+00:00
+remittance,US-CA,IND,2026-08-21,2018,India personal remittances received,remittance_usd,74079856484,,usd,2018,2026-08-21T08:01:51.689193+00:00
+remittance,US-CA,IND,2026-08-21,2017,India personal remittances received,remittance_usd,64523217413,,usd,2017,2026-08-21T08:01:51.689197+00:00
+remittance,US-CA,IND,2026-08-21,2016,India personal remittances received,remittance_usd,59083771822,,usd,2016,2026-08-21T08:01:51.689200+00:00
+remittance,US-CA,IND,2026-08-21,2015,India personal remittances received,remittance_usd,65229600361,,usd,2015,2026-08-21T08:01:51.689204+00:00

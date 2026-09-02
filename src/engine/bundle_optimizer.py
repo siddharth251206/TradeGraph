@@ -277,7 +277,13 @@ def build_bundle_with_value_function(
             max_same_genre_fraction=0.5,
         )
         selection_mode = "strategic_value_function"
-        total_price = sum(float(c.price) for c in selected if c.price and c.currency == brief.budget_currency)
+        currencies = [c.currency for c in selected if c.price and c.currency]
+        if currencies:
+            from collections import Counter
+            bundle_currency = Counter(currencies).most_common(1)[0][0]
+            total_price = sum(float(c.price) for c in selected if c.price and c.currency == bundle_currency)
+        else:
+            total_price = 0.0
     else:
         # Legacy greedy top-N by final_score (existing behavior)
         eligible = [c for c in candidates if c.final_score > 0]

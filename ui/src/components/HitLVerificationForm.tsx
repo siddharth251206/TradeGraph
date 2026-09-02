@@ -1,8 +1,9 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 
 export default function HitLVerificationForm({ extractedBrief, onApprove, onCancel }: { extractedBrief: any, onApprove: (brief: any) => void, onCancel: () => void }) {
-  const [brief, setBrief] = useState(extractedBrief.structured_brief || {});
-  const provenance = extractedBrief.structured_brief?.provenance || {};
+  const rawBrief = extractedBrief?.structured_brief || extractedBrief || {};
+  const [brief, setBrief] = useState(rawBrief);
+  const provenance = rawBrief?.provenance || {};
 
   const handleChange = (field: string, value: any) => {
     setBrief((prev: any) => ({ ...prev, [field]: value }));
@@ -33,6 +34,12 @@ export default function HitLVerificationForm({ extractedBrief, onApprove, onCanc
             <option value="AVOD">AVOD</option>
             <option value="TVOD">TVOD</option>
             <option value="LINEAR">LINEAR</option>
+            <option value="PAY_TV">PAY_TV</option>
+            <option value="THEATRICAL">THEATRICAL</option>
+            <option value="FAST">FAST</option>
+            {brief.platform && !["", "SVOD", "AVOD", "TVOD", "LINEAR", "PAY_TV", "THEATRICAL", "FAST"].includes(brief.platform) && (
+              <option value={brief.platform}>{brief.platform} (Invalid)</option>
+            )}
           </select>
         </div>
         <div>

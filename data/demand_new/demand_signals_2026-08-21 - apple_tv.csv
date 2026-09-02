@@ -1,0 +1,501 @@
+source,region_code,geography,signal_date,entity_id,entity_name,metric_name,metric_value,metric_value_text,unit,source_ref,fetched_at
+apple_tv,US-CA,US,2026-08-21,6791110621,Toy Story 5,chart_rank,1,,rank,topmovies:6791110621,2026-08-21T08:00:41.385264+00:00
+apple_tv,US-CA,US,2026-08-21,6791110621,Toy Story 5,chart_type,,topmovies,,topmovies:6791110621,2026-08-21T08:00:41.385290+00:00
+apple_tv,US-CA,US,2026-08-21,6791110621,Toy Story 5,category,,Action & Adventure,,topmovies:6791110621,2026-08-21T08:00:41.385299+00:00
+apple_tv,US-CA,US,2026-08-21,6791110621,Toy Story 5,release_date,,2026-06-19T00:00:00-07:00,,topmovies:6791110621,2026-08-21T08:00:41.385306+00:00
+apple_tv,US-CA,US,2026-08-21,6791110621,Toy Story 5,price,29.99,,local_currency,topmovies:6791110621,2026-08-21T08:00:41.385317+00:00
+apple_tv,US-CA,US,2026-08-21,6786801261,The Invite,chart_rank,2,,rank,topmovies:6786801261,2026-08-21T08:00:41.385333+00:00
+apple_tv,US-CA,US,2026-08-21,6786801261,The Invite,chart_type,,topmovies,,topmovies:6786801261,2026-08-21T08:00:41.385341+00:00
+apple_tv,US-CA,US,2026-08-21,6786801261,The Invite,category,,Comedy,,topmovies:6786801261,2026-08-21T08:00:41.385380+00:00
+apple_tv,US-CA,US,2026-08-21,6786801261,The Invite,release_date,,2026-07-10T00:00:00-07:00,,topmovies:6786801261,2026-08-21T08:00:41.385387+00:00
+apple_tv,US-CA,US,2026-08-21,6786801261,The Invite,price,24.99,,local_currency,topmovies:6786801261,2026-08-21T08:00:41.385395+00:00
+apple_tv,US-CA,US,2026-08-21,1896873728,Backrooms,chart_rank,3,,rank,topmovies:1896873728,2026-08-21T08:00:41.385407+00:00
+apple_tv,US-CA,US,2026-08-21,1896873728,Backrooms,chart_type,,topmovies,,topmovies:1896873728,2026-08-21T08:00:41.385414+00:00
+apple_tv,US-CA,US,2026-08-21,1896873728,Backrooms,category,,Sci-Fi & Fantasy,,topmovies:1896873728,2026-08-21T08:00:41.385421+00:00
+apple_tv,US-CA,US,2026-08-21,1896873728,Backrooms,release_date,,2026-05-29T00:00:00-07:00,,topmovies:1896873728,2026-08-21T08:00:41.385428+00:00
+apple_tv,US-CA,US,2026-08-21,1896873728,Backrooms,price,19.99,,local_currency,topmovies:1896873728,2026-08-21T08:00:41.385436+00:00
+apple_tv,US-CA,US,2026-08-21,6779829484,Minions & Monsters,chart_rank,4,,rank,topmovies:6779829484,2026-08-21T08:00:41.385446+00:00
+apple_tv,US-CA,US,2026-08-21,6779829484,Minions & Monsters,chart_type,,topmovies,,topmovies:6779829484,2026-08-21T08:00:41.385452+00:00
+apple_tv,US-CA,US,2026-08-21,6779829484,Minions & Monsters,category,,Kids & Family,,topmovies:6779829484,2026-08-21T08:00:41.385457+00:00
+apple_tv,US-CA,US,2026-08-21,6779829484,Minions & Monsters,release_date,,2026-07-01T00:00:00-07:00,,topmovies:6779829484,2026-08-21T08:00:41.385461+00:00
+apple_tv,US-CA,US,2026-08-21,6779829484,Minions & Monsters,price,29.99,,local_currency,topmovies:6779829484,2026-08-21T08:00:41.385465+00:00
+apple_tv,US-CA,US,2026-08-21,285220108,Bring It On: All or Nothing,chart_rank,5,,rank,topmovies:285220108,2026-08-21T08:00:41.385473+00:00
+apple_tv,US-CA,US,2026-08-21,285220108,Bring It On: All or Nothing,chart_type,,topmovies,,topmovies:285220108,2026-08-21T08:00:41.385477+00:00
+apple_tv,US-CA,US,2026-08-21,285220108,Bring It On: All or Nothing,category,,Comedy,,topmovies:285220108,2026-08-21T08:00:41.385481+00:00
+apple_tv,US-CA,US,2026-08-21,285220108,Bring It On: All or Nothing,release_date,,2006-08-08T00:00:00-07:00,,topmovies:285220108,2026-08-21T08:00:41.385484+00:00
+apple_tv,US-CA,US,2026-08-21,285220108,Bring It On: All or Nothing,price,7.99,,local_currency,topmovies:285220108,2026-08-21T08:00:41.385488+00:00
+apple_tv,US-CA,US,2026-08-21,1895945921,Obsession (2026),chart_rank,6,,rank,topmovies:1895945921,2026-08-21T08:00:41.385495+00:00
+apple_tv,US-CA,US,2026-08-21,1895945921,Obsession (2026),chart_type,,topmovies,,topmovies:1895945921,2026-08-21T08:00:41.385498+00:00
+apple_tv,US-CA,US,2026-08-21,1895945921,Obsession (2026),category,,Horror,,topmovies:1895945921,2026-08-21T08:00:41.385501+00:00
+apple_tv,US-CA,US,2026-08-21,1895945921,Obsession (2026),release_date,,2026-05-15T00:00:00-07:00,,topmovies:1895945921,2026-08-21T08:00:41.385504+00:00
+apple_tv,US-CA,US,2026-08-21,1895945921,Obsession (2026),price,14.99,,local_currency,topmovies:1895945921,2026-08-21T08:00:41.385508+00:00
+apple_tv,US-CA,US,2026-08-21,1896435417,In the Grey,chart_rank,7,,rank,topmovies:1896435417,2026-08-21T08:00:41.385515+00:00
+apple_tv,US-CA,US,2026-08-21,1896435417,In the Grey,chart_type,,topmovies,,topmovies:1896435417,2026-08-21T08:00:41.385518+00:00
+apple_tv,US-CA,US,2026-08-21,1896435417,In the Grey,category,,Action & Adventure,,topmovies:1896435417,2026-08-21T08:00:41.385521+00:00
+apple_tv,US-CA,US,2026-08-21,1896435417,In the Grey,release_date,,2026-05-15T00:00:00-07:00,,topmovies:1896435417,2026-08-21T08:00:41.385525+00:00
+apple_tv,US-CA,US,2026-08-21,1896435417,In the Grey,price,7.99,,local_currency,topmovies:1896435417,2026-08-21T08:00:41.385528+00:00
+apple_tv,US-CA,US,2026-08-21,1895068395,Michael,chart_rank,8,,rank,topmovies:1895068395,2026-08-21T08:00:41.385535+00:00
+apple_tv,US-CA,US,2026-08-21,1895068395,Michael,chart_type,,topmovies,,topmovies:1895068395,2026-08-21T08:00:41.385538+00:00
+apple_tv,US-CA,US,2026-08-21,1895068395,Michael,category,,Drama,,topmovies:1895068395,2026-08-21T08:00:41.385541+00:00
+apple_tv,US-CA,US,2026-08-21,1895068395,Michael,release_date,,2026-04-24T00:00:00-07:00,,topmovies:1895068395,2026-08-21T08:00:41.385544+00:00
+apple_tv,US-CA,US,2026-08-21,1895068395,Michael,price,19.99,,local_currency,topmovies:1895068395,2026-08-21T08:00:41.385548+00:00
+apple_tv,US-CA,US,2026-08-21,1896844187,Disclosure Day,chart_rank,9,,rank,topmovies:1896844187,2026-08-21T08:00:41.385553+00:00
+apple_tv,US-CA,US,2026-08-21,1896844187,Disclosure Day,chart_type,,topmovies,,topmovies:1896844187,2026-08-21T08:00:41.385557+00:00
+apple_tv,US-CA,US,2026-08-21,1896844187,Disclosure Day,category,,Sci-Fi & Fantasy,,topmovies:1896844187,2026-08-21T08:00:41.385561+00:00
+apple_tv,US-CA,US,2026-08-21,1896844187,Disclosure Day,release_date,,2026-06-12T00:00:00-07:00,,topmovies:1896844187,2026-08-21T08:00:41.385564+00:00
+apple_tv,US-CA,US,2026-08-21,1896844187,Disclosure Day,price,24.99,,local_currency,topmovies:1896844187,2026-08-21T08:00:41.385567+00:00
+apple_tv,US-CA,US,2026-08-21,6781748241,Young Washington,chart_rank,10,,rank,topmovies:6781748241,2026-08-21T08:00:41.385574+00:00
+apple_tv,US-CA,US,2026-08-21,6781748241,Young Washington,chart_type,,topmovies,,topmovies:6781748241,2026-08-21T08:00:41.385578+00:00
+apple_tv,US-CA,US,2026-08-21,6781748241,Young Washington,category,,Action & Adventure,,topmovies:6781748241,2026-08-21T08:00:41.385581+00:00
+apple_tv,US-CA,US,2026-08-21,6781748241,Young Washington,release_date,,2026-07-03T00:00:00-07:00,,topmovies:6781748241,2026-08-21T08:00:41.385584+00:00
+apple_tv,US-CA,US,2026-08-21,6781748241,Young Washington,price,24.99,,local_currency,topmovies:6781748241,2026-08-21T08:00:41.385588+00:00
+apple_tv,US-CA,US,2026-08-21,6783861554,Star Wars: The Mandalorian and Grogu,chart_rank,11,,rank,topmovies:6783861554,2026-08-21T08:00:41.385594+00:00
+apple_tv,US-CA,US,2026-08-21,6783861554,Star Wars: The Mandalorian and Grogu,chart_type,,topmovies,,topmovies:6783861554,2026-08-21T08:00:41.385597+00:00
+apple_tv,US-CA,US,2026-08-21,6783861554,Star Wars: The Mandalorian and Grogu,category,,Action & Adventure,,topmovies:6783861554,2026-08-21T08:00:41.385600+00:00
+apple_tv,US-CA,US,2026-08-21,6783861554,Star Wars: The Mandalorian and Grogu,release_date,,2026-05-22T00:00:00-07:00,,topmovies:6783861554,2026-08-21T08:00:41.385604+00:00
+apple_tv,US-CA,US,2026-08-21,6783861554,Star Wars: The Mandalorian and Grogu,price,19.99,,local_currency,topmovies:6783861554,2026-08-21T08:00:41.385608+00:00
+apple_tv,US-CA,US,2026-08-21,6778723782,Jackass: Best and Last,chart_rank,12,,rank,topmovies:6778723782,2026-08-21T08:00:41.385614+00:00
+apple_tv,US-CA,US,2026-08-21,6778723782,Jackass: Best and Last,chart_type,,topmovies,,topmovies:6778723782,2026-08-21T08:00:41.385617+00:00
+apple_tv,US-CA,US,2026-08-21,6778723782,Jackass: Best and Last,category,,Comedy,,topmovies:6778723782,2026-08-21T08:00:41.385621+00:00
+apple_tv,US-CA,US,2026-08-21,6778723782,Jackass: Best and Last,release_date,,2026-06-26T00:00:00-07:00,,topmovies:6778723782,2026-08-21T08:00:41.385624+00:00
+apple_tv,US-CA,US,2026-08-21,6778723782,Jackass: Best and Last,price,24.99,,local_currency,topmovies:6778723782,2026-08-21T08:00:41.385628+00:00
+apple_tv,US-CA,US,2026-08-21,1896820247,Tuner,chart_rank,13,,rank,topmovies:1896820247,2026-08-21T08:00:41.385634+00:00
+apple_tv,US-CA,US,2026-08-21,1896820247,Tuner,chart_type,,topmovies,,topmovies:1896820247,2026-08-21T08:00:41.385637+00:00
+apple_tv,US-CA,US,2026-08-21,1896820247,Tuner,category,,Thriller,,topmovies:1896820247,2026-08-21T08:00:41.385641+00:00
+apple_tv,US-CA,US,2026-08-21,1896820247,Tuner,release_date,,2026-05-22T00:00:00-07:00,,topmovies:1896820247,2026-08-21T08:00:41.385644+00:00
+apple_tv,US-CA,US,2026-08-21,1896820247,Tuner,price,14.99,,local_currency,topmovies:1896820247,2026-08-21T08:00:41.385648+00:00
+apple_tv,US-CA,US,2026-08-21,6788901468,Scary Movie (2026) Extended Cut,chart_rank,14,,rank,topmovies:6788901468,2026-08-21T08:00:41.385654+00:00
+apple_tv,US-CA,US,2026-08-21,6788901468,Scary Movie (2026) Extended Cut,chart_type,,topmovies,,topmovies:6788901468,2026-08-21T08:00:41.385657+00:00
+apple_tv,US-CA,US,2026-08-21,6788901468,Scary Movie (2026) Extended Cut,category,,Comedy,,topmovies:6788901468,2026-08-21T08:00:41.385661+00:00
+apple_tv,US-CA,US,2026-08-21,6788901468,Scary Movie (2026) Extended Cut,release_date,,2026-06-05T00:00:00-07:00,,topmovies:6788901468,2026-08-21T08:00:41.385664+00:00
+apple_tv,US-CA,US,2026-08-21,6788901468,Scary Movie (2026) Extended Cut,price,19.99,,local_currency,topmovies:6788901468,2026-08-21T08:00:41.385668+00:00
+apple_tv,US-CA,US,2026-08-21,1896841142,Supergirl,chart_rank,15,,rank,topmovies:1896841142,2026-08-21T08:00:41.385674+00:00
+apple_tv,US-CA,US,2026-08-21,1896841142,Supergirl,chart_type,,topmovies,,topmovies:1896841142,2026-08-21T08:00:41.385677+00:00
+apple_tv,US-CA,US,2026-08-21,1896841142,Supergirl,category,,Sci-Fi & Fantasy,,topmovies:1896841142,2026-08-21T08:00:41.385680+00:00
+apple_tv,US-CA,US,2026-08-21,1896841142,Supergirl,release_date,,2026-06-26T00:00:00-07:00,,topmovies:1896841142,2026-08-21T08:00:41.385684+00:00
+apple_tv,US-CA,US,2026-08-21,1896841142,Supergirl,price,19.99,,local_currency,topmovies:1896841142,2026-08-21T08:00:41.385688+00:00
+apple_tv,US-CA,US,2026-08-21,6781826249,The Death of Robin Hood,chart_rank,16,,rank,topmovies:6781826249,2026-08-21T08:00:41.385694+00:00
+apple_tv,US-CA,US,2026-08-21,6781826249,The Death of Robin Hood,chart_type,,topmovies,,topmovies:6781826249,2026-08-21T08:00:41.385697+00:00
+apple_tv,US-CA,US,2026-08-21,6781826249,The Death of Robin Hood,category,,Action & Adventure,,topmovies:6781826249,2026-08-21T08:00:41.385702+00:00
+apple_tv,US-CA,US,2026-08-21,6781826249,The Death of Robin Hood,release_date,,2026-06-19T00:00:00-07:00,,topmovies:6781826249,2026-08-21T08:00:41.385705+00:00
+apple_tv,US-CA,US,2026-08-21,6781826249,The Death of Robin Hood,price,19.99,,local_currency,topmovies:6781826249,2026-08-21T08:00:41.385709+00:00
+apple_tv,US-CA,US,2026-08-21,1896801400,The Devil Wears Prada 2,chart_rank,17,,rank,topmovies:1896801400,2026-08-21T08:00:41.385715+00:00
+apple_tv,US-CA,US,2026-08-21,1896801400,The Devil Wears Prada 2,chart_type,,topmovies,,topmovies:1896801400,2026-08-21T08:00:41.385718+00:00
+apple_tv,US-CA,US,2026-08-21,1896801400,The Devil Wears Prada 2,category,,Drama,,topmovies:1896801400,2026-08-21T08:00:41.385722+00:00
+apple_tv,US-CA,US,2026-08-21,1896801400,The Devil Wears Prada 2,release_date,,2026-05-01T00:00:00-07:00,,topmovies:1896801400,2026-08-21T08:00:41.385725+00:00
+apple_tv,US-CA,US,2026-08-21,1896801400,The Devil Wears Prada 2,price,19.99,,local_currency,topmovies:1896801400,2026-08-21T08:00:41.385729+00:00
+apple_tv,US-CA,US,2026-08-21,1892515758,Hokum,chart_rank,18,,rank,topmovies:1892515758,2026-08-21T08:00:41.385735+00:00
+apple_tv,US-CA,US,2026-08-21,1892515758,Hokum,chart_type,,topmovies,,topmovies:1892515758,2026-08-21T08:00:41.385738+00:00
+apple_tv,US-CA,US,2026-08-21,1892515758,Hokum,category,,Horror,,topmovies:1892515758,2026-08-21T08:00:41.385742+00:00
+apple_tv,US-CA,US,2026-08-21,1892515758,Hokum,release_date,,2026-05-01T00:00:00-07:00,,topmovies:1892515758,2026-08-21T08:00:41.385745+00:00
+apple_tv,US-CA,US,2026-08-21,1892515758,Hokum,price,14.99,,local_currency,topmovies:1892515758,2026-08-21T08:00:41.385748+00:00
+apple_tv,US-CA,US,2026-08-21,6778552750,Lucky Strike,chart_rank,19,,rank,topmovies:6778552750,2026-08-21T08:00:41.385755+00:00
+apple_tv,US-CA,US,2026-08-21,6778552750,Lucky Strike,chart_type,,topmovies,,topmovies:6778552750,2026-08-21T08:00:41.385764+00:00
+apple_tv,US-CA,US,2026-08-21,6778552750,Lucky Strike,category,,Action & Adventure,,topmovies:6778552750,2026-08-21T08:00:41.385767+00:00
+apple_tv,US-CA,US,2026-08-21,6778552750,Lucky Strike,release_date,,2026-06-26T00:00:00-07:00,,topmovies:6778552750,2026-08-21T08:00:41.385771+00:00
+apple_tv,US-CA,US,2026-08-21,6778552750,Lucky Strike,price,14.99,,local_currency,topmovies:6778552750,2026-08-21T08:00:41.385775+00:00
+apple_tv,US-CA,US,2026-08-21,1873192852,Shelter,chart_rank,20,,rank,topmovies:1873192852,2026-08-21T08:00:41.385780+00:00
+apple_tv,US-CA,US,2026-08-21,1873192852,Shelter,chart_type,,topmovies,,topmovies:1873192852,2026-08-21T08:00:41.385783+00:00
+apple_tv,US-CA,US,2026-08-21,1873192852,Shelter,category,,Action & Adventure,,topmovies:1873192852,2026-08-21T08:00:41.385787+00:00
+apple_tv,US-CA,US,2026-08-21,1873192852,Shelter,release_date,,2026-01-30T00:00:00-07:00,,topmovies:1873192852,2026-08-21T08:00:41.385790+00:00
+apple_tv,US-CA,US,2026-08-21,1873192852,Shelter,price,7.99,,local_currency,topmovies:1873192852,2026-08-21T08:00:41.385793+00:00
+apple_tv,US-CA,US,2026-08-21,452283395,Jurassic Park,chart_rank,21,,rank,topmovies:452283395,2026-08-21T08:00:41.385799+00:00
+apple_tv,US-CA,US,2026-08-21,452283395,Jurassic Park,chart_type,,topmovies,,topmovies:452283395,2026-08-21T08:00:41.385802+00:00
+apple_tv,US-CA,US,2026-08-21,452283395,Jurassic Park,category,,Action & Adventure,,topmovies:452283395,2026-08-21T08:00:41.385806+00:00
+apple_tv,US-CA,US,2026-08-21,452283395,Jurassic Park,release_date,,1993-06-11T00:00:00-07:00,,topmovies:452283395,2026-08-21T08:00:41.385809+00:00
+apple_tv,US-CA,US,2026-08-21,452283395,Jurassic Park,price,4.99,,local_currency,topmovies:452283395,2026-08-21T08:00:41.385813+00:00
+apple_tv,US-CA,US,2026-08-21,277223201,The Bourne Supremacy,chart_rank,22,,rank,topmovies:277223201,2026-08-21T08:00:41.385818+00:00
+apple_tv,US-CA,US,2026-08-21,277223201,The Bourne Supremacy,chart_type,,topmovies,,topmovies:277223201,2026-08-21T08:00:41.385822+00:00
+apple_tv,US-CA,US,2026-08-21,277223201,The Bourne Supremacy,category,,Action & Adventure,,topmovies:277223201,2026-08-21T08:00:41.385825+00:00
+apple_tv,US-CA,US,2026-08-21,277223201,The Bourne Supremacy,release_date,,2004-07-15T00:00:00-07:00,,topmovies:277223201,2026-08-21T08:00:41.385828+00:00
+apple_tv,US-CA,US,2026-08-21,277223201,The Bourne Supremacy,price,14.99,,local_currency,topmovies:277223201,2026-08-21T08:00:41.385833+00:00
+apple_tv,US-CA,US,2026-08-21,6785782991,Evil Dead Burn,chart_rank,23,,rank,topmovies:6785782991,2026-08-21T08:00:41.385839+00:00
+apple_tv,US-CA,US,2026-08-21,6785782991,Evil Dead Burn,chart_type,,topmovies,,topmovies:6785782991,2026-08-21T08:00:41.385842+00:00
+apple_tv,US-CA,US,2026-08-21,6785782991,Evil Dead Burn,category,,Horror,,topmovies:6785782991,2026-08-21T08:00:41.385845+00:00
+apple_tv,US-CA,US,2026-08-21,6785782991,Evil Dead Burn,release_date,,2026-07-10T00:00:00-07:00,,topmovies:6785782991,2026-08-21T08:00:41.385849+00:00
+apple_tv,US-CA,US,2026-08-21,6785782991,Evil Dead Burn,price,24.99,,local_currency,topmovies:6785782991,2026-08-21T08:00:41.385855+00:00
+apple_tv,US-CA,US,2026-08-21,1896631017,The Breadwinner,chart_rank,24,,rank,topmovies:1896631017,2026-08-21T08:00:41.385861+00:00
+apple_tv,US-CA,US,2026-08-21,1896631017,The Breadwinner,chart_type,,topmovies,,topmovies:1896631017,2026-08-21T08:00:41.385864+00:00
+apple_tv,US-CA,US,2026-08-21,1896631017,The Breadwinner,category,,Comedy,,topmovies:1896631017,2026-08-21T08:00:41.385867+00:00
+apple_tv,US-CA,US,2026-08-21,1896631017,The Breadwinner,release_date,,2026-05-29T00:00:00-07:00,,topmovies:1896631017,2026-08-21T08:00:41.385871+00:00
+apple_tv,US-CA,US,2026-08-21,1896631017,The Breadwinner,price,14.99,,local_currency,topmovies:1896631017,2026-08-21T08:00:41.385875+00:00
+apple_tv,US-CA,US,2026-08-21,188703703,Tombstone,chart_rank,25,,rank,topmovies:188703703,2026-08-21T08:00:41.385880+00:00
+apple_tv,US-CA,US,2026-08-21,188703703,Tombstone,chart_type,,topmovies,,topmovies:188703703,2026-08-21T08:00:41.385884+00:00
+apple_tv,US-CA,US,2026-08-21,188703703,Tombstone,category,,Western,,topmovies:188703703,2026-08-21T08:00:41.385887+00:00
+apple_tv,US-CA,US,2026-08-21,188703703,Tombstone,release_date,,1993-12-24T00:00:00-07:00,,topmovies:188703703,2026-08-21T08:00:41.385890+00:00
+apple_tv,US-CA,US,2026-08-21,188703703,Tombstone,price,4.99,,local_currency,topmovies:188703703,2026-08-21T08:00:41.385894+00:00
+apple_tv,US-CA,US,2026-08-21,1886871755,The Super Mario Galaxy Movie,chart_rank,26,,rank,topmovies:1886871755,2026-08-21T08:00:41.385900+00:00
+apple_tv,US-CA,US,2026-08-21,1886871755,The Super Mario Galaxy Movie,chart_type,,topmovies,,topmovies:1886871755,2026-08-21T08:00:41.385903+00:00
+apple_tv,US-CA,US,2026-08-21,1886871755,The Super Mario Galaxy Movie,category,,Kids & Family,,topmovies:1886871755,2026-08-21T08:00:41.385906+00:00
+apple_tv,US-CA,US,2026-08-21,1886871755,The Super Mario Galaxy Movie,release_date,,2026-04-01T00:00:00-07:00,,topmovies:1886871755,2026-08-21T08:00:41.385909+00:00
+apple_tv,US-CA,US,2026-08-21,1886871755,The Super Mario Galaxy Movie,price,19.99,,local_currency,topmovies:1886871755,2026-08-21T08:00:41.385914+00:00
+apple_tv,US-CA,US,2026-08-21,1640554133,Coraline,chart_rank,27,,rank,topmovies:1640554133,2026-08-21T08:00:41.385920+00:00
+apple_tv,US-CA,US,2026-08-21,1640554133,Coraline,chart_type,,topmovies,,topmovies:1640554133,2026-08-21T08:00:41.385923+00:00
+apple_tv,US-CA,US,2026-08-21,1640554133,Coraline,category,,Kids & Family,,topmovies:1640554133,2026-08-21T08:00:41.385926+00:00
+apple_tv,US-CA,US,2026-08-21,1640554133,Coraline,release_date,,2009-02-06T00:00:00-07:00,,topmovies:1640554133,2026-08-21T08:00:41.385932+00:00
+apple_tv,US-CA,US,2026-08-21,1640554133,Coraline,price,14.99,,local_currency,topmovies:1640554133,2026-08-21T08:00:41.385939+00:00
+apple_tv,US-CA,US,2026-08-21,1028001760,Heat (1995),chart_rank,28,,rank,topmovies:1028001760,2026-08-21T08:00:41.385958+00:00
+apple_tv,US-CA,US,2026-08-21,1028001760,Heat (1995),chart_type,,topmovies,,topmovies:1028001760,2026-08-21T08:00:41.385968+00:00
+apple_tv,US-CA,US,2026-08-21,1028001760,Heat (1995),category,,Thriller,,topmovies:1028001760,2026-08-21T08:00:41.385975+00:00
+apple_tv,US-CA,US,2026-08-21,1028001760,Heat (1995),release_date,,1995-12-15T00:00:00-07:00,,topmovies:1028001760,2026-08-21T08:00:41.385982+00:00
+apple_tv,US-CA,US,2026-08-21,1028001760,Heat (1995),price,4.99,,local_currency,topmovies:1028001760,2026-08-21T08:00:41.385989+00:00
+apple_tv,US-CA,US,2026-08-21,1880810604,Project Hail Mary,chart_rank,29,,rank,topmovies:1880810604,2026-08-21T08:00:41.385998+00:00
+apple_tv,US-CA,US,2026-08-21,1880810604,Project Hail Mary,chart_type,,topmovies,,topmovies:1880810604,2026-08-21T08:00:41.386004+00:00
+apple_tv,US-CA,US,2026-08-21,1880810604,Project Hail Mary,category,,Action & Adventure,,topmovies:1880810604,2026-08-21T08:00:41.386010+00:00
+apple_tv,US-CA,US,2026-08-21,1880810604,Project Hail Mary,release_date,,2026-03-20T00:00:00-07:00,,topmovies:1880810604,2026-08-21T08:00:41.386016+00:00
+apple_tv,US-CA,US,2026-08-21,1880810604,Project Hail Mary,price,19.99,,local_currency,topmovies:1880810604,2026-08-21T08:00:41.386022+00:00
+apple_tv,US-CA,US,2026-08-21,1860214325,The Housemaid,chart_rank,30,,rank,topmovies:1860214325,2026-08-21T08:00:41.386030+00:00
+apple_tv,US-CA,US,2026-08-21,1860214325,The Housemaid,chart_type,,topmovies,,topmovies:1860214325,2026-08-21T08:00:41.386036+00:00
+apple_tv,US-CA,US,2026-08-21,1860214325,The Housemaid,category,,Drama,,topmovies:1860214325,2026-08-21T08:00:41.386041+00:00
+apple_tv,US-CA,US,2026-08-21,1860214325,The Housemaid,release_date,,2025-12-19T00:00:00-07:00,,topmovies:1860214325,2026-08-21T08:00:41.386047+00:00
+apple_tv,US-CA,US,2026-08-21,1860214325,The Housemaid,price,19.99,,local_currency,topmovies:1860214325,2026-08-21T08:00:41.386054+00:00
+apple_tv,US-CA,US,2026-08-21,279598771,The Devil's Advocate,chart_rank,31,,rank,topmovies:279598771,2026-08-21T08:00:41.386062+00:00
+apple_tv,US-CA,US,2026-08-21,279598771,The Devil's Advocate,chart_type,,topmovies,,topmovies:279598771,2026-08-21T08:00:41.386068+00:00
+apple_tv,US-CA,US,2026-08-21,279598771,The Devil's Advocate,category,,Thriller,,topmovies:279598771,2026-08-21T08:00:41.386074+00:00
+apple_tv,US-CA,US,2026-08-21,279598771,The Devil's Advocate,release_date,,1998-01-01T00:00:00-07:00,,topmovies:279598771,2026-08-21T08:00:41.386079+00:00
+apple_tv,US-CA,US,2026-08-21,279598771,The Devil's Advocate,price,4.99,,local_currency,topmovies:279598771,2026-08-21T08:00:41.386085+00:00
+apple_tv,US-CA,US,2026-08-21,1598961641,Spider-Man: No Way Home,chart_rank,32,,rank,topmovies:1598961641,2026-08-21T08:00:41.386094+00:00
+apple_tv,US-CA,US,2026-08-21,1598961641,Spider-Man: No Way Home,chart_type,,topmovies,,topmovies:1598961641,2026-08-21T08:00:41.386099+00:00
+apple_tv,US-CA,US,2026-08-21,1598961641,Spider-Man: No Way Home,category,,Action & Adventure,,topmovies:1598961641,2026-08-21T08:00:41.386105+00:00
+apple_tv,US-CA,US,2026-08-21,1598961641,Spider-Man: No Way Home,release_date,,2021-12-17T00:00:00-07:00,,topmovies:1598961641,2026-08-21T08:00:41.386110+00:00
+apple_tv,US-CA,US,2026-08-21,1598961641,Spider-Man: No Way Home,price,14.99,,local_currency,topmovies:1598961641,2026-08-21T08:00:41.386122+00:00
+apple_tv,US-CA,US,2026-08-21,1280839200,Ace Ventura: Pet Detective,chart_rank,33,,rank,topmovies:1280839200,2026-08-21T08:00:41.386130+00:00
+apple_tv,US-CA,US,2026-08-21,1280839200,Ace Ventura: Pet Detective,chart_type,,topmovies,,topmovies:1280839200,2026-08-21T08:00:41.386136+00:00
+apple_tv,US-CA,US,2026-08-21,1280839200,Ace Ventura: Pet Detective,category,,Comedy,,topmovies:1280839200,2026-08-21T08:00:41.386141+00:00
+apple_tv,US-CA,US,2026-08-21,1280839200,Ace Ventura: Pet Detective,release_date,,1994-02-04T00:00:00-07:00,,topmovies:1280839200,2026-08-21T08:00:41.386146+00:00
+apple_tv,US-CA,US,2026-08-21,1280839200,Ace Ventura: Pet Detective,price,4.99,,local_currency,topmovies:1280839200,2026-08-21T08:00:41.386152+00:00
+apple_tv,US-CA,US,2026-08-21,274094801,The Bourne Ultimatum,chart_rank,34,,rank,topmovies:274094801,2026-08-21T08:00:41.386161+00:00
+apple_tv,US-CA,US,2026-08-21,274094801,The Bourne Ultimatum,chart_type,,topmovies,,topmovies:274094801,2026-08-21T08:00:41.386166+00:00
+apple_tv,US-CA,US,2026-08-21,274094801,The Bourne Ultimatum,category,,Action & Adventure,,topmovies:274094801,2026-08-21T08:00:41.386171+00:00
+apple_tv,US-CA,US,2026-08-21,274094801,The Bourne Ultimatum,release_date,,2007-08-03T00:00:00-07:00,,topmovies:274094801,2026-08-21T08:00:41.386177+00:00
+apple_tv,US-CA,US,2026-08-21,274094801,The Bourne Ultimatum,price,14.99,,local_currency,topmovies:274094801,2026-08-21T08:00:41.386183+00:00
+apple_tv,US-CA,US,2026-08-21,553404448,Sleepless In Seattle,chart_rank,35,,rank,topmovies:553404448,2026-08-21T08:00:41.386191+00:00
+apple_tv,US-CA,US,2026-08-21,553404448,Sleepless In Seattle,chart_type,,topmovies,,topmovies:553404448,2026-08-21T08:00:41.386197+00:00
+apple_tv,US-CA,US,2026-08-21,553404448,Sleepless In Seattle,category,,Romance,,topmovies:553404448,2026-08-21T08:00:41.386202+00:00
+apple_tv,US-CA,US,2026-08-21,553404448,Sleepless In Seattle,release_date,,1993-06-25T00:00:00-07:00,,topmovies:553404448,2026-08-21T08:00:41.386209+00:00
+apple_tv,US-CA,US,2026-08-21,553404448,Sleepless In Seattle,price,4.99,,local_currency,topmovies:553404448,2026-08-21T08:00:41.386215+00:00
+apple_tv,US-CA,US,2026-08-21,188765164,Remember the Titans,chart_rank,36,,rank,topmovies:188765164,2026-08-21T08:00:41.386241+00:00
+apple_tv,US-CA,US,2026-08-21,188765164,Remember the Titans,chart_type,,topmovies,,topmovies:188765164,2026-08-21T08:00:41.386247+00:00
+apple_tv,US-CA,US,2026-08-21,188765164,Remember the Titans,category,,Drama,,topmovies:188765164,2026-08-21T08:00:41.386253+00:00
+apple_tv,US-CA,US,2026-08-21,188765164,Remember the Titans,release_date,,2000-09-29T00:00:00-07:00,,topmovies:188765164,2026-08-21T08:00:41.386258+00:00
+apple_tv,US-CA,US,2026-08-21,188765164,Remember the Titans,price,4.99,,local_currency,topmovies:188765164,2026-08-21T08:00:41.386265+00:00
+apple_tv,US-CA,US,2026-08-21,700911218,Rush,chart_rank,37,,rank,topmovies:700911218,2026-08-21T08:00:41.386276+00:00
+apple_tv,US-CA,US,2026-08-21,700911218,Rush,chart_type,,topmovies,,topmovies:700911218,2026-08-21T08:00:41.386281+00:00
+apple_tv,US-CA,US,2026-08-21,700911218,Rush,category,,Action & Adventure,,topmovies:700911218,2026-08-21T08:00:41.386287+00:00
+apple_tv,US-CA,US,2026-08-21,700911218,Rush,release_date,,2013-09-27T00:00:00-07:00,,topmovies:700911218,2026-08-21T08:00:41.386297+00:00
+apple_tv,US-CA,US,2026-08-21,700911218,Rush,price,4.99,,local_currency,topmovies:700911218,2026-08-21T08:00:41.386303+00:00
+apple_tv,US-CA,US,2026-08-21,1896874962,The Furious,chart_rank,38,,rank,topmovies:1896874962,2026-08-21T08:00:41.386313+00:00
+apple_tv,US-CA,US,2026-08-21,1896874962,The Furious,chart_type,,topmovies,,topmovies:1896874962,2026-08-21T08:00:41.386318+00:00
+apple_tv,US-CA,US,2026-08-21,1896874962,The Furious,category,,Action & Adventure,,topmovies:1896874962,2026-08-21T08:00:41.386323+00:00
+apple_tv,US-CA,US,2026-08-21,1896874962,The Furious,release_date,,2026-02-20T00:00:00-07:00,,topmovies:1896874962,2026-08-21T08:00:41.386329+00:00
+apple_tv,US-CA,US,2026-08-21,1896874962,The Furious,price,14.99,,local_currency,topmovies:1896874962,2026-08-21T08:00:41.386334+00:00
+apple_tv,US-CA,US,2026-08-21,587742072,Schindler's List,chart_rank,39,,rank,topmovies:587742072,2026-08-21T08:00:41.386345+00:00
+apple_tv,US-CA,US,2026-08-21,587742072,Schindler's List,chart_type,,topmovies,,topmovies:587742072,2026-08-21T08:00:41.386350+00:00
+apple_tv,US-CA,US,2026-08-21,587742072,Schindler's List,category,,Drama,,topmovies:587742072,2026-08-21T08:00:41.386355+00:00
+apple_tv,US-CA,US,2026-08-21,587742072,Schindler's List,release_date,,1993-12-15T00:00:00-07:00,,topmovies:587742072,2026-08-21T08:00:41.386361+00:00
+apple_tv,US-CA,US,2026-08-21,587742072,Schindler's List,price,4.99,,local_currency,topmovies:587742072,2026-08-21T08:00:41.386366+00:00
+apple_tv,US-CA,US,2026-08-21,290531770,Fight Club,chart_rank,40,,rank,topmovies:290531770,2026-08-21T08:00:41.386377+00:00
+apple_tv,US-CA,US,2026-08-21,290531770,Fight Club,chart_type,,topmovies,,topmovies:290531770,2026-08-21T08:00:41.386383+00:00
+apple_tv,US-CA,US,2026-08-21,290531770,Fight Club,category,,Thriller,,topmovies:290531770,2026-08-21T08:00:41.386388+00:00
+apple_tv,US-CA,US,2026-08-21,290531770,Fight Club,release_date,,1999-10-15T00:00:00-07:00,,topmovies:290531770,2026-08-21T08:00:41.386394+00:00
+apple_tv,US-CA,US,2026-08-21,290531770,Fight Club,price,4.99,,local_currency,topmovies:290531770,2026-08-21T08:00:41.386400+00:00
+apple_tv,US-CA,US,2026-08-21,1598232840,The Green Mile,chart_rank,41,,rank,topmovies:1598232840,2026-08-21T08:00:41.386412+00:00
+apple_tv,US-CA,US,2026-08-21,1598232840,The Green Mile,chart_type,,topmovies,,topmovies:1598232840,2026-08-21T08:00:41.386420+00:00
+apple_tv,US-CA,US,2026-08-21,1598232840,The Green Mile,category,,Drama,,topmovies:1598232840,2026-08-21T08:00:41.386425+00:00
+apple_tv,US-CA,US,2026-08-21,1598232840,The Green Mile,release_date,,1999-12-10T00:00:00-07:00,,topmovies:1598232840,2026-08-21T08:00:41.386431+00:00
+apple_tv,US-CA,US,2026-08-21,1598232840,The Green Mile,price,4.99,,local_currency,topmovies:1598232840,2026-08-21T08:00:41.386437+00:00
+apple_tv,US-CA,US,2026-08-21,320476689,"I Love You, Beth Cooper",chart_rank,42,,rank,topmovies:320476689,2026-08-21T08:00:41.386448+00:00
+apple_tv,US-CA,US,2026-08-21,320476689,"I Love You, Beth Cooper",chart_type,,topmovies,,topmovies:320476689,2026-08-21T08:00:41.386458+00:00
+apple_tv,US-CA,US,2026-08-21,320476689,"I Love You, Beth Cooper",category,,Comedy,,topmovies:320476689,2026-08-21T08:00:41.386463+00:00
+apple_tv,US-CA,US,2026-08-21,320476689,"I Love You, Beth Cooper",release_date,,2009-07-10T00:00:00-07:00,,topmovies:320476689,2026-08-21T08:00:41.386469+00:00
+apple_tv,US-CA,US,2026-08-21,320476689,"I Love You, Beth Cooper",price,4.99,,local_currency,topmovies:320476689,2026-08-21T08:00:41.386476+00:00
+apple_tv,US-CA,US,2026-08-21,1896790298,Stop! That! Train!,chart_rank,43,,rank,topmovies:1896790298,2026-08-21T08:00:41.386487+00:00
+apple_tv,US-CA,US,2026-08-21,1896790298,Stop! That! Train!,chart_type,,topmovies,,topmovies:1896790298,2026-08-21T08:00:41.386492+00:00
+apple_tv,US-CA,US,2026-08-21,1896790298,Stop! That! Train!,category,,Comedy,,topmovies:1896790298,2026-08-21T08:00:41.386498+00:00
+apple_tv,US-CA,US,2026-08-21,1896790298,Stop! That! Train!,release_date,,2026-06-12T00:00:00-07:00,,topmovies:1896790298,2026-08-21T08:00:41.386504+00:00
+apple_tv,US-CA,US,2026-08-21,1896790298,Stop! That! Train!,price,9.99,,local_currency,topmovies:1896790298,2026-08-21T08:00:41.386510+00:00
+apple_tv,US-CA,US,2026-08-21,284580850,You've Got Mail,chart_rank,44,,rank,topmovies:284580850,2026-08-21T08:00:41.386521+00:00
+apple_tv,US-CA,US,2026-08-21,284580850,You've Got Mail,chart_type,,topmovies,,topmovies:284580850,2026-08-21T08:00:41.386527+00:00
+apple_tv,US-CA,US,2026-08-21,284580850,You've Got Mail,category,,Comedy,,topmovies:284580850,2026-08-21T08:00:41.386533+00:00
+apple_tv,US-CA,US,2026-08-21,284580850,You've Got Mail,release_date,,1999-02-12T00:00:00-07:00,,topmovies:284580850,2026-08-21T08:00:41.386538+00:00
+apple_tv,US-CA,US,2026-08-21,284580850,You've Got Mail,price,4.99,,local_currency,topmovies:284580850,2026-08-21T08:00:41.386544+00:00
+apple_tv,US-CA,US,2026-08-21,6793827117,If These Walls Could Rock,chart_rank,45,,rank,topmovies:6793827117,2026-08-21T08:00:41.386554+00:00
+apple_tv,US-CA,US,2026-08-21,6793827117,If These Walls Could Rock,chart_type,,topmovies,,topmovies:6793827117,2026-08-21T08:00:41.386559+00:00
+apple_tv,US-CA,US,2026-08-21,6793827117,If These Walls Could Rock,category,,Documentary,,topmovies:6793827117,2026-08-21T08:00:41.386564+00:00
+apple_tv,US-CA,US,2026-08-21,6793827117,If These Walls Could Rock,release_date,,2025-11-14T00:00:00-07:00,,topmovies:6793827117,2026-08-21T08:00:41.386569+00:00
+apple_tv,US-CA,US,2026-08-21,6793827117,If These Walls Could Rock,price,14.99,,local_currency,topmovies:6793827117,2026-08-21T08:00:41.386575+00:00
+apple_tv,US-CA,US,2026-08-21,1896864843,Pressure (2026),chart_rank,46,,rank,topmovies:1896864843,2026-08-21T08:00:41.386586+00:00
+apple_tv,US-CA,US,2026-08-21,1896864843,Pressure (2026),chart_type,,topmovies,,topmovies:1896864843,2026-08-21T08:00:41.386591+00:00
+apple_tv,US-CA,US,2026-08-21,1896864843,Pressure (2026),category,,Thriller,,topmovies:1896864843,2026-08-21T08:00:41.386597+00:00
+apple_tv,US-CA,US,2026-08-21,1896864843,Pressure (2026),release_date,,2026-05-29T00:00:00-07:00,,topmovies:1896864843,2026-08-21T08:00:41.386602+00:00
+apple_tv,US-CA,US,2026-08-21,1896864843,Pressure (2026),price,14.99,,local_currency,topmovies:1896864843,2026-08-21T08:00:41.386609+00:00
+apple_tv,US-CA,US,2026-08-21,379802600,Dazed and Confused,chart_rank,47,,rank,topmovies:379802600,2026-08-21T08:00:41.386619+00:00
+apple_tv,US-CA,US,2026-08-21,379802600,Dazed and Confused,chart_type,,topmovies,,topmovies:379802600,2026-08-21T08:00:41.386625+00:00
+apple_tv,US-CA,US,2026-08-21,379802600,Dazed and Confused,category,,Comedy,,topmovies:379802600,2026-08-21T08:00:41.386630+00:00
+apple_tv,US-CA,US,2026-08-21,379802600,Dazed and Confused,release_date,,1993-09-24T00:00:00-07:00,,topmovies:379802600,2026-08-21T08:00:41.386637+00:00
+apple_tv,US-CA,US,2026-08-21,379802600,Dazed and Confused,price,4.99,,local_currency,topmovies:379802600,2026-08-21T08:00:41.386643+00:00
+apple_tv,US-CA,US,2026-08-21,282551004,The Fugitive,chart_rank,48,,rank,topmovies:282551004,2026-08-21T08:00:41.386653+00:00
+apple_tv,US-CA,US,2026-08-21,282551004,The Fugitive,chart_type,,topmovies,,topmovies:282551004,2026-08-21T08:00:41.386658+00:00
+apple_tv,US-CA,US,2026-08-21,282551004,The Fugitive,category,,Action & Adventure,,topmovies:282551004,2026-08-21T08:00:41.386664+00:00
+apple_tv,US-CA,US,2026-08-21,282551004,The Fugitive,release_date,,1993-08-06T00:00:00-07:00,,topmovies:282551004,2026-08-21T08:00:41.386669+00:00
+apple_tv,US-CA,US,2026-08-21,282551004,The Fugitive,price,4.99,,local_currency,topmovies:282551004,2026-08-21T08:00:41.386675+00:00
+apple_tv,US-CA,US,2026-08-21,209960866,The Prestige,chart_rank,49,,rank,topmovies:209960866,2026-08-21T08:00:41.386685+00:00
+apple_tv,US-CA,US,2026-08-21,209960866,The Prestige,chart_type,,topmovies,,topmovies:209960866,2026-08-21T08:00:41.386690+00:00
+apple_tv,US-CA,US,2026-08-21,209960866,The Prestige,category,,Drama,,topmovies:209960866,2026-08-21T08:00:41.386696+00:00
+apple_tv,US-CA,US,2026-08-21,209960866,The Prestige,release_date,,2006-10-17T00:00:00-07:00,,topmovies:209960866,2026-08-21T08:00:41.386701+00:00
+apple_tv,US-CA,US,2026-08-21,209960866,The Prestige,price,17.99,,local_currency,topmovies:209960866,2026-08-21T08:00:41.386708+00:00
+apple_tv,US-CA,US,2026-08-21,433990759,My Cousin Vinny,chart_rank,50,,rank,topmovies:433990759,2026-08-21T08:00:41.386718+00:00
+apple_tv,US-CA,US,2026-08-21,433990759,My Cousin Vinny,chart_type,,topmovies,,topmovies:433990759,2026-08-21T08:00:41.386723+00:00
+apple_tv,US-CA,US,2026-08-21,433990759,My Cousin Vinny,category,,Comedy,,topmovies:433990759,2026-08-21T08:00:41.386728+00:00
+apple_tv,US-CA,US,2026-08-21,433990759,My Cousin Vinny,release_date,,1992-03-13T00:00:00-07:00,,topmovies:433990759,2026-08-21T08:00:41.386734+00:00
+apple_tv,US-CA,US,2026-08-21,433990759,My Cousin Vinny,price,4.99,,local_currency,topmovies:433990759,2026-08-21T08:00:41.386740+00:00
+apple_tv,US-CA,CA,2026-08-21,6791110621,Toy Story 5,chart_rank,1,,rank,topmovies:6791110621,2026-08-21T08:00:43.128021+00:00
+apple_tv,US-CA,CA,2026-08-21,6791110621,Toy Story 5,chart_type,,topmovies,,topmovies:6791110621,2026-08-21T08:00:43.128054+00:00
+apple_tv,US-CA,CA,2026-08-21,6791110621,Toy Story 5,category,,Action & Adventure,,topmovies:6791110621,2026-08-21T08:00:43.128063+00:00
+apple_tv,US-CA,CA,2026-08-21,6791110621,Toy Story 5,release_date,,2026-06-19T00:00:00-07:00,,topmovies:6791110621,2026-08-21T08:00:43.128070+00:00
+apple_tv,US-CA,CA,2026-08-21,6791110621,Toy Story 5,price,34.99,,local_currency,topmovies:6791110621,2026-08-21T08:00:43.128082+00:00
+apple_tv,US-CA,CA,2026-08-21,1895945921,Obsession (2026),chart_rank,2,,rank,topmovies:1895945921,2026-08-21T08:00:43.128093+00:00
+apple_tv,US-CA,CA,2026-08-21,1895945921,Obsession (2026),chart_type,,topmovies,,topmovies:1895945921,2026-08-21T08:00:43.128099+00:00
+apple_tv,US-CA,CA,2026-08-21,1895945921,Obsession (2026),category,,Horror,,topmovies:1895945921,2026-08-21T08:00:43.128106+00:00
+apple_tv,US-CA,CA,2026-08-21,1895945921,Obsession (2026),release_date,,2026-05-15T00:00:00-07:00,,topmovies:1895945921,2026-08-21T08:00:43.128112+00:00
+apple_tv,US-CA,CA,2026-08-21,1895945921,Obsession (2026),price,19.99,,local_currency,topmovies:1895945921,2026-08-21T08:00:43.128119+00:00
+apple_tv,US-CA,CA,2026-08-21,6783047429,The Invite,chart_rank,3,,rank,topmovies:6783047429,2026-08-21T08:00:43.128130+00:00
+apple_tv,US-CA,CA,2026-08-21,6783047429,The Invite,chart_type,,topmovies,,topmovies:6783047429,2026-08-21T08:00:43.128135+00:00
+apple_tv,US-CA,CA,2026-08-21,6783047429,The Invite,category,,Comedy,,topmovies:6783047429,2026-08-21T08:00:43.128141+00:00
+apple_tv,US-CA,CA,2026-08-21,6783047429,The Invite,release_date,,2026-07-03T00:00:00-07:00,,topmovies:6783047429,2026-08-21T08:00:43.128146+00:00
+apple_tv,US-CA,CA,2026-08-21,6783047429,The Invite,price,24.99,,local_currency,topmovies:6783047429,2026-08-21T08:00:43.128152+00:00
+apple_tv,US-CA,CA,2026-08-21,1896635483,Backrooms,chart_rank,4,,rank,topmovies:1896635483,2026-08-21T08:00:43.128163+00:00
+apple_tv,US-CA,CA,2026-08-21,1896635483,Backrooms,chart_type,,topmovies,,topmovies:1896635483,2026-08-21T08:00:43.128169+00:00
+apple_tv,US-CA,CA,2026-08-21,1896635483,Backrooms,category,,Horror,,topmovies:1896635483,2026-08-21T08:00:43.128175+00:00
+apple_tv,US-CA,CA,2026-08-21,1896635483,Backrooms,release_date,,2026-05-29T00:00:00-07:00,,topmovies:1896635483,2026-08-21T08:00:43.128180+00:00
+apple_tv,US-CA,CA,2026-08-21,1896635483,Backrooms,price,19.99,,local_currency,topmovies:1896635483,2026-08-21T08:00:43.128186+00:00
+apple_tv,US-CA,CA,2026-08-21,6779829484,Minions & Monsters,chart_rank,5,,rank,topmovies:6779829484,2026-08-21T08:00:43.128195+00:00
+apple_tv,US-CA,CA,2026-08-21,6779829484,Minions & Monsters,chart_type,,topmovies,,topmovies:6779829484,2026-08-21T08:00:43.128201+00:00
+apple_tv,US-CA,CA,2026-08-21,6779829484,Minions & Monsters,category,,Kids & Family,,topmovies:6779829484,2026-08-21T08:00:43.128207+00:00
+apple_tv,US-CA,CA,2026-08-21,6779829484,Minions & Monsters,release_date,,2026-07-01T00:00:00-07:00,,topmovies:6779829484,2026-08-21T08:00:43.128213+00:00
+apple_tv,US-CA,CA,2026-08-21,6779829484,Minions & Monsters,price,34.99,,local_currency,topmovies:6779829484,2026-08-21T08:00:43.128219+00:00
+apple_tv,US-CA,CA,2026-08-21,1896600903,Tuner,chart_rank,6,,rank,topmovies:1896600903,2026-08-21T08:00:43.128228+00:00
+apple_tv,US-CA,CA,2026-08-21,1896600903,Tuner,chart_type,,topmovies,,topmovies:1896600903,2026-08-21T08:00:43.128234+00:00
+apple_tv,US-CA,CA,2026-08-21,1896600903,Tuner,category,,Drama,,topmovies:1896600903,2026-08-21T08:00:43.128240+00:00
+apple_tv,US-CA,CA,2026-08-21,1896600903,Tuner,release_date,,2026-05-29T00:00:00-07:00,,topmovies:1896600903,2026-08-21T08:00:43.128245+00:00
+apple_tv,US-CA,CA,2026-08-21,1896600903,Tuner,price,19.99,,local_currency,topmovies:1896600903,2026-08-21T08:00:43.128251+00:00
+apple_tv,US-CA,CA,2026-08-21,285220108,Bring It On: All or Nothing,chart_rank,7,,rank,topmovies:285220108,2026-08-21T08:00:43.128262+00:00
+apple_tv,US-CA,CA,2026-08-21,285220108,Bring It On: All or Nothing,chart_type,,topmovies,,topmovies:285220108,2026-08-21T08:00:43.128268+00:00
+apple_tv,US-CA,CA,2026-08-21,285220108,Bring It On: All or Nothing,category,,Comedy,,topmovies:285220108,2026-08-21T08:00:43.128273+00:00
+apple_tv,US-CA,CA,2026-08-21,285220108,Bring It On: All or Nothing,release_date,,2006-08-08T00:00:00-07:00,,topmovies:285220108,2026-08-21T08:00:43.128280+00:00
+apple_tv,US-CA,CA,2026-08-21,285220108,Bring It On: All or Nothing,price,7.99,,local_currency,topmovies:285220108,2026-08-21T08:00:43.128286+00:00
+apple_tv,US-CA,CA,2026-08-21,1896844187,Disclosure Day,chart_rank,8,,rank,topmovies:1896844187,2026-08-21T08:00:43.128298+00:00
+apple_tv,US-CA,CA,2026-08-21,1896844187,Disclosure Day,chart_type,,topmovies,,topmovies:1896844187,2026-08-21T08:00:43.128304+00:00
+apple_tv,US-CA,CA,2026-08-21,1896844187,Disclosure Day,category,,Sci-Fi & Fantasy,,topmovies:1896844187,2026-08-21T08:00:43.128310+00:00
+apple_tv,US-CA,CA,2026-08-21,1896844187,Disclosure Day,release_date,,2026-06-12T00:00:00-07:00,,topmovies:1896844187,2026-08-21T08:00:43.128315+00:00
+apple_tv,US-CA,CA,2026-08-21,1896844187,Disclosure Day,price,29.99,,local_currency,topmovies:1896844187,2026-08-21T08:00:43.128322+00:00
+apple_tv,US-CA,CA,2026-08-21,1896801400,The Devil Wears Prada 2,chart_rank,9,,rank,topmovies:1896801400,2026-08-21T08:00:43.128332+00:00
+apple_tv,US-CA,CA,2026-08-21,1896801400,The Devil Wears Prada 2,chart_type,,topmovies,,topmovies:1896801400,2026-08-21T08:00:43.128338+00:00
+apple_tv,US-CA,CA,2026-08-21,1896801400,The Devil Wears Prada 2,category,,Drama,,topmovies:1896801400,2026-08-21T08:00:43.128344+00:00
+apple_tv,US-CA,CA,2026-08-21,1896801400,The Devil Wears Prada 2,release_date,,2026-05-01T00:00:00-07:00,,topmovies:1896801400,2026-08-21T08:00:43.128350+00:00
+apple_tv,US-CA,CA,2026-08-21,1896801400,The Devil Wears Prada 2,price,24.99,,local_currency,topmovies:1896801400,2026-08-21T08:00:43.128356+00:00
+apple_tv,US-CA,CA,2026-08-21,1891477627,Exit 8,chart_rank,10,,rank,topmovies:1891477627,2026-08-21T08:00:43.128367+00:00
+apple_tv,US-CA,CA,2026-08-21,1891477627,Exit 8,chart_type,,topmovies,,topmovies:1891477627,2026-08-21T08:00:43.128373+00:00
+apple_tv,US-CA,CA,2026-08-21,1891477627,Exit 8,category,,Horror,,topmovies:1891477627,2026-08-21T08:00:43.128378+00:00
+apple_tv,US-CA,CA,2026-08-21,1891477627,Exit 8,release_date,,2026-04-10T00:00:00-07:00,,topmovies:1891477627,2026-08-21T08:00:43.128384+00:00
+apple_tv,US-CA,CA,2026-08-21,1891477627,Exit 8,price,7.99,,local_currency,topmovies:1891477627,2026-08-21T08:00:43.128391+00:00
+apple_tv,US-CA,CA,2026-08-21,6778723782,Jackass: Best and Last,chart_rank,11,,rank,topmovies:6778723782,2026-08-21T08:00:43.128401+00:00
+apple_tv,US-CA,CA,2026-08-21,6778723782,Jackass: Best and Last,chart_type,,topmovies,,topmovies:6778723782,2026-08-21T08:00:43.128406+00:00
+apple_tv,US-CA,CA,2026-08-21,6778723782,Jackass: Best and Last,category,,Comedy,,topmovies:6778723782,2026-08-21T08:00:43.128412+00:00
+apple_tv,US-CA,CA,2026-08-21,6778723782,Jackass: Best and Last,release_date,,2026-06-26T00:00:00-07:00,,topmovies:6778723782,2026-08-21T08:00:43.128418+00:00
+apple_tv,US-CA,CA,2026-08-21,6778723782,Jackass: Best and Last,price,29.99,,local_currency,topmovies:6778723782,2026-08-21T08:00:43.128424+00:00
+apple_tv,US-CA,CA,2026-08-21,1896864843,Pressure (2026),chart_rank,12,,rank,topmovies:1896864843,2026-08-21T08:00:43.128435+00:00
+apple_tv,US-CA,CA,2026-08-21,1896864843,Pressure (2026),chart_type,,topmovies,,topmovies:1896864843,2026-08-21T08:00:43.128441+00:00
+apple_tv,US-CA,CA,2026-08-21,1896864843,Pressure (2026),category,,Thriller,,topmovies:1896864843,2026-08-21T08:00:43.128447+00:00
+apple_tv,US-CA,CA,2026-08-21,1896864843,Pressure (2026),release_date,,2026-05-29T00:00:00-07:00,,topmovies:1896864843,2026-08-21T08:00:43.128453+00:00
+apple_tv,US-CA,CA,2026-08-21,1896864843,Pressure (2026),price,19.99,,local_currency,topmovies:1896864843,2026-08-21T08:00:43.128459+00:00
+apple_tv,US-CA,CA,2026-08-21,6783861554,Star Wars: The Mandalorian and Grogu,chart_rank,13,,rank,topmovies:6783861554,2026-08-21T08:00:43.128470+00:00
+apple_tv,US-CA,CA,2026-08-21,6783861554,Star Wars: The Mandalorian and Grogu,chart_type,,topmovies,,topmovies:6783861554,2026-08-21T08:00:43.128475+00:00
+apple_tv,US-CA,CA,2026-08-21,6783861554,Star Wars: The Mandalorian and Grogu,category,,Action & Adventure,,topmovies:6783861554,2026-08-21T08:00:43.128481+00:00
+apple_tv,US-CA,CA,2026-08-21,6783861554,Star Wars: The Mandalorian and Grogu,release_date,,2026-05-22T00:00:00-07:00,,topmovies:6783861554,2026-08-21T08:00:43.128487+00:00
+apple_tv,US-CA,CA,2026-08-21,6783861554,Star Wars: The Mandalorian and Grogu,price,24.99,,local_currency,topmovies:6783861554,2026-08-21T08:00:43.128493+00:00
+apple_tv,US-CA,CA,2026-08-21,1893477696,The Wrecking Crew,chart_rank,14,,rank,topmovies:1893477696,2026-08-21T08:00:43.128505+00:00
+apple_tv,US-CA,CA,2026-08-21,1893477696,The Wrecking Crew,chart_type,,topmovies,,topmovies:1893477696,2026-08-21T08:00:43.128511+00:00
+apple_tv,US-CA,CA,2026-08-21,1893477696,The Wrecking Crew,category,,Comedy,,topmovies:1893477696,2026-08-21T08:00:43.128516+00:00
+apple_tv,US-CA,CA,2026-08-21,1893477696,The Wrecking Crew,release_date,,2026-01-28T00:00:00-07:00,,topmovies:1893477696,2026-08-21T08:00:43.128522+00:00
+apple_tv,US-CA,CA,2026-08-21,1893477696,The Wrecking Crew,price,4.99,,local_currency,topmovies:1893477696,2026-08-21T08:00:43.128528+00:00
+apple_tv,US-CA,CA,2026-08-21,1598961641,Spider-Man: No Way Home,chart_rank,15,,rank,topmovies:1598961641,2026-08-21T08:00:43.128539+00:00
+apple_tv,US-CA,CA,2026-08-21,1598961641,Spider-Man: No Way Home,chart_type,,topmovies,,topmovies:1598961641,2026-08-21T08:00:43.128545+00:00
+apple_tv,US-CA,CA,2026-08-21,1598961641,Spider-Man: No Way Home,category,,Action & Adventure,,topmovies:1598961641,2026-08-21T08:00:43.128551+00:00
+apple_tv,US-CA,CA,2026-08-21,1598961641,Spider-Man: No Way Home,release_date,,2021-12-17T00:00:00-07:00,,topmovies:1598961641,2026-08-21T08:00:43.128557+00:00
+apple_tv,US-CA,CA,2026-08-21,1598961641,Spider-Man: No Way Home,price,17.99,,local_currency,topmovies:1598961641,2026-08-21T08:00:43.128564+00:00
+apple_tv,US-CA,CA,2026-08-21,1895068395,Michael,chart_rank,16,,rank,topmovies:1895068395,2026-08-21T08:00:43.128575+00:00
+apple_tv,US-CA,CA,2026-08-21,1895068395,Michael,chart_type,,topmovies,,topmovies:1895068395,2026-08-21T08:00:43.128582+00:00
+apple_tv,US-CA,CA,2026-08-21,1895068395,Michael,category,,Drama,,topmovies:1895068395,2026-08-21T08:00:43.128591+00:00
+apple_tv,US-CA,CA,2026-08-21,1895068395,Michael,release_date,,2026-04-24T00:00:00-07:00,,topmovies:1895068395,2026-08-21T08:00:43.128596+00:00
+apple_tv,US-CA,CA,2026-08-21,1895068395,Michael,price,19.99,,local_currency,topmovies:1895068395,2026-08-21T08:00:43.128602+00:00
+apple_tv,US-CA,CA,2026-08-21,1617135100,Everything Everywhere All at Once,chart_rank,17,,rank,topmovies:1617135100,2026-08-21T08:00:43.128612+00:00
+apple_tv,US-CA,CA,2026-08-21,1617135100,Everything Everywhere All at Once,chart_type,,topmovies,,topmovies:1617135100,2026-08-21T08:00:43.128619+00:00
+apple_tv,US-CA,CA,2026-08-21,1617135100,Everything Everywhere All at Once,category,,Action & Adventure,,topmovies:1617135100,2026-08-21T08:00:43.128626+00:00
+apple_tv,US-CA,CA,2026-08-21,1617135100,Everything Everywhere All at Once,release_date,,2022-04-01T00:00:00-07:00,,topmovies:1617135100,2026-08-21T08:00:43.128631+00:00
+apple_tv,US-CA,CA,2026-08-21,1617135100,Everything Everywhere All at Once,price,4.99,,local_currency,topmovies:1617135100,2026-08-21T08:00:43.128638+00:00
+apple_tv,US-CA,CA,2026-08-21,6781748241,Young Washington,chart_rank,18,,rank,topmovies:6781748241,2026-08-21T08:00:43.128647+00:00
+apple_tv,US-CA,CA,2026-08-21,6781748241,Young Washington,chart_type,,topmovies,,topmovies:6781748241,2026-08-21T08:00:43.128653+00:00
+apple_tv,US-CA,CA,2026-08-21,6781748241,Young Washington,category,,Action & Adventure,,topmovies:6781748241,2026-08-21T08:00:43.128658+00:00
+apple_tv,US-CA,CA,2026-08-21,6781748241,Young Washington,release_date,,2026-07-03T00:00:00-07:00,,topmovies:6781748241,2026-08-21T08:00:43.128664+00:00
+apple_tv,US-CA,CA,2026-08-21,6781748241,Young Washington,price,24.99,,local_currency,topmovies:6781748241,2026-08-21T08:00:43.128670+00:00
+apple_tv,US-CA,CA,2026-08-21,1880810604,Project Hail Mary,chart_rank,19,,rank,topmovies:1880810604,2026-08-21T08:00:43.128678+00:00
+apple_tv,US-CA,CA,2026-08-21,1880810604,Project Hail Mary,chart_type,,topmovies,,topmovies:1880810604,2026-08-21T08:00:43.128684+00:00
+apple_tv,US-CA,CA,2026-08-21,1880810604,Project Hail Mary,category,,Action & Adventure,,topmovies:1880810604,2026-08-21T08:00:43.128689+00:00
+apple_tv,US-CA,CA,2026-08-21,1880810604,Project Hail Mary,release_date,,2026-03-20T00:00:00-07:00,,topmovies:1880810604,2026-08-21T08:00:43.128695+00:00
+apple_tv,US-CA,CA,2026-08-21,1880810604,Project Hail Mary,price,24.99,,local_currency,topmovies:1880810604,2026-08-21T08:00:43.128701+00:00
+apple_tv,US-CA,CA,2026-08-21,1725365997,Dune: Part Two,chart_rank,20,,rank,topmovies:1725365997,2026-08-21T08:00:43.128711+00:00
+apple_tv,US-CA,CA,2026-08-21,1725365997,Dune: Part Two,chart_type,,topmovies,,topmovies:1725365997,2026-08-21T08:00:43.128717+00:00
+apple_tv,US-CA,CA,2026-08-21,1725365997,Dune: Part Two,category,,Action & Adventure,,topmovies:1725365997,2026-08-21T08:00:43.128723+00:00
+apple_tv,US-CA,CA,2026-08-21,1725365997,Dune: Part Two,release_date,,2024-03-01T00:00:00-07:00,,topmovies:1725365997,2026-08-21T08:00:43.128728+00:00
+apple_tv,US-CA,CA,2026-08-21,1725365997,Dune: Part Two,price,9.99,,local_currency,topmovies:1725365997,2026-08-21T08:00:43.128735+00:00
+apple_tv,US-CA,CA,2026-08-21,1896777909,Scary Movie (2026),chart_rank,21,,rank,topmovies:1896777909,2026-08-21T08:00:43.128744+00:00
+apple_tv,US-CA,CA,2026-08-21,1896777909,Scary Movie (2026),chart_type,,topmovies,,topmovies:1896777909,2026-08-21T08:00:43.128750+00:00
+apple_tv,US-CA,CA,2026-08-21,1896777909,Scary Movie (2026),category,,Comedy,,topmovies:1896777909,2026-08-21T08:00:43.128756+00:00
+apple_tv,US-CA,CA,2026-08-21,1896777909,Scary Movie (2026),release_date,,2026-06-05T00:00:00-07:00,,topmovies:1896777909,2026-08-21T08:00:43.128762+00:00
+apple_tv,US-CA,CA,2026-08-21,1896777909,Scary Movie (2026),price,24.99,,local_currency,topmovies:1896777909,2026-08-21T08:00:43.128768+00:00
+apple_tv,US-CA,CA,2026-08-21,468625457,Horrible Bosses (Totally Inappropriate Edition),chart_rank,22,,rank,topmovies:468625457,2026-08-21T08:00:43.128777+00:00
+apple_tv,US-CA,CA,2026-08-21,468625457,Horrible Bosses (Totally Inappropriate Edition),chart_type,,topmovies,,topmovies:468625457,2026-08-21T08:00:43.128783+00:00
+apple_tv,US-CA,CA,2026-08-21,468625457,Horrible Bosses (Totally Inappropriate Edition),category,,Comedy,,topmovies:468625457,2026-08-21T08:00:43.128789+00:00
+apple_tv,US-CA,CA,2026-08-21,468625457,Horrible Bosses (Totally Inappropriate Edition),release_date,,2011-07-08T00:00:00-07:00,,topmovies:468625457,2026-08-21T08:00:43.128795+00:00
+apple_tv,US-CA,CA,2026-08-21,468625457,Horrible Bosses (Totally Inappropriate Edition),price,4.99,,local_currency,topmovies:468625457,2026-08-21T08:00:43.128804+00:00
+apple_tv,US-CA,CA,2026-08-21,291563909,Tropic Thunder,chart_rank,23,,rank,topmovies:291563909,2026-08-21T08:00:43.128814+00:00
+apple_tv,US-CA,CA,2026-08-21,291563909,Tropic Thunder,chart_type,,topmovies,,topmovies:291563909,2026-08-21T08:00:43.128820+00:00
+apple_tv,US-CA,CA,2026-08-21,291563909,Tropic Thunder,category,,Comedy,,topmovies:291563909,2026-08-21T08:00:43.128826+00:00
+apple_tv,US-CA,CA,2026-08-21,291563909,Tropic Thunder,release_date,,2008-08-13T00:00:00-07:00,,topmovies:291563909,2026-08-21T08:00:43.128832+00:00
+apple_tv,US-CA,CA,2026-08-21,291563909,Tropic Thunder,price,6.99,,local_currency,topmovies:291563909,2026-08-21T08:00:43.128839+00:00
+apple_tv,US-CA,CA,2026-08-21,6785653442,The Death of Robin Hood,chart_rank,24,,rank,topmovies:6785653442,2026-08-21T08:00:43.128848+00:00
+apple_tv,US-CA,CA,2026-08-21,6785653442,The Death of Robin Hood,chart_type,,topmovies,,topmovies:6785653442,2026-08-21T08:00:43.128854+00:00
+apple_tv,US-CA,CA,2026-08-21,6785653442,The Death of Robin Hood,category,,Action & Adventure,,topmovies:6785653442,2026-08-21T08:00:43.128861+00:00
+apple_tv,US-CA,CA,2026-08-21,6785653442,The Death of Robin Hood,release_date,,2026-06-19T00:00:00-07:00,,topmovies:6785653442,2026-08-21T08:00:43.128867+00:00
+apple_tv,US-CA,CA,2026-08-21,6785653442,The Death of Robin Hood,price,24.99,,local_currency,topmovies:6785653442,2026-08-21T08:00:43.128873+00:00
+apple_tv,US-CA,CA,2026-08-21,1896841142,Supergirl,chart_rank,25,,rank,topmovies:1896841142,2026-08-21T08:00:43.128884+00:00
+apple_tv,US-CA,CA,2026-08-21,1896841142,Supergirl,chart_type,,topmovies,,topmovies:1896841142,2026-08-21T08:00:43.128890+00:00
+apple_tv,US-CA,CA,2026-08-21,1896841142,Supergirl,category,,Sci-Fi & Fantasy,,topmovies:1896841142,2026-08-21T08:00:43.128896+00:00
+apple_tv,US-CA,CA,2026-08-21,1896841142,Supergirl,release_date,,2026-06-26T00:00:00-07:00,,topmovies:1896841142,2026-08-21T08:00:43.128902+00:00
+apple_tv,US-CA,CA,2026-08-21,1896841142,Supergirl,price,24.99,,local_currency,topmovies:1896841142,2026-08-21T08:00:43.128909+00:00
+apple_tv,US-CA,CA,2026-08-21,6792262449,Toy Story 5 (VF),chart_rank,26,,rank,topmovies:6792262449,2026-08-21T08:00:43.128918+00:00
+apple_tv,US-CA,CA,2026-08-21,6792262449,Toy Story 5 (VF),chart_type,,topmovies,,topmovies:6792262449,2026-08-21T08:00:43.128954+00:00
+apple_tv,US-CA,CA,2026-08-21,6792262449,Toy Story 5 (VF),category,,Action & Adventure,,topmovies:6792262449,2026-08-21T08:00:43.128959+00:00
+apple_tv,US-CA,CA,2026-08-21,6792262449,Toy Story 5 (VF),release_date,,2026-06-19T00:00:00-07:00,,topmovies:6792262449,2026-08-21T08:00:43.128965+00:00
+apple_tv,US-CA,CA,2026-08-21,6792262449,Toy Story 5 (VF),price,34.99,,local_currency,topmovies:6792262449,2026-08-21T08:00:43.128973+00:00
+apple_tv,US-CA,CA,2026-08-21,1896375913,Hokum,chart_rank,27,,rank,topmovies:1896375913,2026-08-21T08:00:43.128982+00:00
+apple_tv,US-CA,CA,2026-08-21,1896375913,Hokum,chart_type,,topmovies,,topmovies:1896375913,2026-08-21T08:00:43.128988+00:00
+apple_tv,US-CA,CA,2026-08-21,1896375913,Hokum,category,,Horror,,topmovies:1896375913,2026-08-21T08:00:43.128994+00:00
+apple_tv,US-CA,CA,2026-08-21,1896375913,Hokum,release_date,,2026-05-01T00:00:00-07:00,,topmovies:1896375913,2026-08-21T08:00:43.129000+00:00
+apple_tv,US-CA,CA,2026-08-21,1896375913,Hokum,price,19.99,,local_currency,topmovies:1896375913,2026-08-21T08:00:43.129006+00:00
+apple_tv,US-CA,CA,2026-08-21,1585877256,Dune,chart_rank,28,,rank,topmovies:1585877256,2026-08-21T08:00:43.129015+00:00
+apple_tv,US-CA,CA,2026-08-21,1585877256,Dune,chart_type,,topmovies,,topmovies:1585877256,2026-08-21T08:00:43.129020+00:00
+apple_tv,US-CA,CA,2026-08-21,1585877256,Dune,category,,Sci-Fi & Fantasy,,topmovies:1585877256,2026-08-21T08:00:43.129026+00:00
+apple_tv,US-CA,CA,2026-08-21,1585877256,Dune,release_date,,2021-09-15T00:00:00-07:00,,topmovies:1585877256,2026-08-21T08:00:43.129031+00:00
+apple_tv,US-CA,CA,2026-08-21,1585877256,Dune,price,9.99,,local_currency,topmovies:1585877256,2026-08-21T08:00:43.129037+00:00
+apple_tv,US-CA,CA,2026-08-21,1892104988,Fuze,chart_rank,29,,rank,topmovies:1892104988,2026-08-21T08:00:43.129046+00:00
+apple_tv,US-CA,CA,2026-08-21,1892104988,Fuze,chart_type,,topmovies,,topmovies:1892104988,2026-08-21T08:00:43.129051+00:00
+apple_tv,US-CA,CA,2026-08-21,1892104988,Fuze,category,,Action & Adventure,,topmovies:1892104988,2026-08-21T08:00:43.129056+00:00
+apple_tv,US-CA,CA,2026-08-21,1892104988,Fuze,release_date,,2026-04-24T00:00:00-07:00,,topmovies:1892104988,2026-08-21T08:00:43.129062+00:00
+apple_tv,US-CA,CA,2026-08-21,1892104988,Fuze,price,7.99,,local_currency,topmovies:1892104988,2026-08-21T08:00:43.129068+00:00
+apple_tv,US-CA,CA,2026-08-21,6783030168,Black Box,chart_rank,30,,rank,topmovies:6783030168,2026-08-21T08:00:43.129077+00:00
+apple_tv,US-CA,CA,2026-08-21,6783030168,Black Box,chart_type,,topmovies,,topmovies:6783030168,2026-08-21T08:00:43.129082+00:00
+apple_tv,US-CA,CA,2026-08-21,6783030168,Black Box,category,,Thriller,,topmovies:6783030168,2026-08-21T08:00:43.129088+00:00
+apple_tv,US-CA,CA,2026-08-21,6783030168,Black Box,release_date,,2026-08-28T00:00:00-07:00,,topmovies:6783030168,2026-08-21T08:00:43.129093+00:00
+apple_tv,US-CA,CA,2026-08-21,6783030168,Black Box,price,19.99,,local_currency,topmovies:6783030168,2026-08-21T08:00:43.129101+00:00
+apple_tv,US-CA,CA,2026-08-21,623383683,Pleasantville,chart_rank,31,,rank,topmovies:623383683,2026-08-21T08:00:43.129111+00:00
+apple_tv,US-CA,CA,2026-08-21,623383683,Pleasantville,chart_type,,topmovies,,topmovies:623383683,2026-08-21T08:00:43.129117+00:00
+apple_tv,US-CA,CA,2026-08-21,623383683,Pleasantville,category,,Romance,,topmovies:623383683,2026-08-21T08:00:43.129123+00:00
+apple_tv,US-CA,CA,2026-08-21,623383683,Pleasantville,release_date,,1998-09-17T00:00:00-07:00,,topmovies:623383683,2026-08-21T08:00:43.129128+00:00
+apple_tv,US-CA,CA,2026-08-21,623383683,Pleasantville,price,4.99,,local_currency,topmovies:623383683,2026-08-21T08:00:43.129135+00:00
+apple_tv,US-CA,CA,2026-08-21,1688252092,BlackBerry,chart_rank,32,,rank,topmovies:1688252092,2026-08-21T08:00:43.129145+00:00
+apple_tv,US-CA,CA,2026-08-21,1688252092,BlackBerry,chart_type,,topmovies,,topmovies:1688252092,2026-08-21T08:00:43.129151+00:00
+apple_tv,US-CA,CA,2026-08-21,1688252092,BlackBerry,category,,Comedy,,topmovies:1688252092,2026-08-21T08:00:43.129157+00:00
+apple_tv,US-CA,CA,2026-08-21,1688252092,BlackBerry,release_date,,2023-05-12T00:00:00-07:00,,topmovies:1688252092,2026-08-21T08:00:43.129163+00:00
+apple_tv,US-CA,CA,2026-08-21,1688252092,BlackBerry,price,4.99,,local_currency,topmovies:1688252092,2026-08-21T08:00:43.129170+00:00
+apple_tv,US-CA,CA,2026-08-21,1243195844,Spider-Man: Homecoming,chart_rank,33,,rank,topmovies:1243195844,2026-08-21T08:00:43.129179+00:00
+apple_tv,US-CA,CA,2026-08-21,1243195844,Spider-Man: Homecoming,chart_type,,topmovies,,topmovies:1243195844,2026-08-21T08:00:43.129185+00:00
+apple_tv,US-CA,CA,2026-08-21,1243195844,Spider-Man: Homecoming,category,,Action & Adventure,,topmovies:1243195844,2026-08-21T08:00:43.129190+00:00
+apple_tv,US-CA,CA,2026-08-21,1243195844,Spider-Man: Homecoming,release_date,,2017-09-26T00:00:00-07:00,,topmovies:1243195844,2026-08-21T08:00:43.129196+00:00
+apple_tv,US-CA,CA,2026-08-21,1243195844,Spider-Man: Homecoming,price,17.99,,local_currency,topmovies:1243195844,2026-08-21T08:00:43.129202+00:00
+apple_tv,US-CA,CA,2026-08-21,1799080407,Seven Psychopaths,chart_rank,34,,rank,topmovies:1799080407,2026-08-21T08:00:43.129210+00:00
+apple_tv,US-CA,CA,2026-08-21,1799080407,Seven Psychopaths,chart_type,,topmovies,,topmovies:1799080407,2026-08-21T08:00:43.129215+00:00
+apple_tv,US-CA,CA,2026-08-21,1799080407,Seven Psychopaths,category,,Comedy,,topmovies:1799080407,2026-08-21T08:00:43.129221+00:00
+apple_tv,US-CA,CA,2026-08-21,1799080407,Seven Psychopaths,release_date,,2012-10-12T00:00:00-07:00,,topmovies:1799080407,2026-08-21T08:00:43.129226+00:00
+apple_tv,US-CA,CA,2026-08-21,1799080407,Seven Psychopaths,price,4.99,,local_currency,topmovies:1799080407,2026-08-21T08:00:43.129233+00:00
+apple_tv,US-CA,CA,2026-08-21,282572461,Ocean's Eleven (2001),chart_rank,35,,rank,topmovies:282572461,2026-08-21T08:00:43.129242+00:00
+apple_tv,US-CA,CA,2026-08-21,282572461,Ocean's Eleven (2001),chart_type,,topmovies,,topmovies:282572461,2026-08-21T08:00:43.129248+00:00
+apple_tv,US-CA,CA,2026-08-21,282572461,Ocean's Eleven (2001),category,,Comedy,,topmovies:282572461,2026-08-21T08:00:43.129254+00:00
+apple_tv,US-CA,CA,2026-08-21,282572461,Ocean's Eleven (2001),release_date,,2016-06-27T00:00:00-07:00,,topmovies:282572461,2026-08-21T08:00:43.129261+00:00
+apple_tv,US-CA,CA,2026-08-21,282572461,Ocean's Eleven (2001),price,4.99,,local_currency,topmovies:282572461,2026-08-21T08:00:43.129268+00:00
+apple_tv,US-CA,CA,2026-08-21,687505681,We're the Millers (2013),chart_rank,36,,rank,topmovies:687505681,2026-08-21T08:00:43.129275+00:00
+apple_tv,US-CA,CA,2026-08-21,687505681,We're the Millers (2013),chart_type,,topmovies,,topmovies:687505681,2026-08-21T08:00:43.129281+00:00
+apple_tv,US-CA,CA,2026-08-21,687505681,We're the Millers (2013),category,,Comedy,,topmovies:687505681,2026-08-21T08:00:43.129287+00:00
+apple_tv,US-CA,CA,2026-08-21,687505681,We're the Millers (2013),release_date,,2013-08-09T00:00:00-07:00,,topmovies:687505681,2026-08-21T08:00:43.129293+00:00
+apple_tv,US-CA,CA,2026-08-21,687505681,We're the Millers (2013),price,4.99,,local_currency,topmovies:687505681,2026-08-21T08:00:43.129300+00:00
+apple_tv,US-CA,CA,2026-08-21,6785782991,Evil Dead Burn,chart_rank,37,,rank,topmovies:6785782991,2026-08-21T08:00:43.129309+00:00
+apple_tv,US-CA,CA,2026-08-21,6785782991,Evil Dead Burn,chart_type,,topmovies,,topmovies:6785782991,2026-08-21T08:00:43.129315+00:00
+apple_tv,US-CA,CA,2026-08-21,6785782991,Evil Dead Burn,category,,Horror,,topmovies:6785782991,2026-08-21T08:00:43.129321+00:00
+apple_tv,US-CA,CA,2026-08-21,6785782991,Evil Dead Burn,release_date,,2026-07-10T00:00:00-07:00,,topmovies:6785782991,2026-08-21T08:00:43.129327+00:00
+apple_tv,US-CA,CA,2026-08-21,6785782991,Evil Dead Burn,price,29.99,,local_currency,topmovies:6785782991,2026-08-21T08:00:43.129334+00:00
+apple_tv,US-CA,CA,2026-08-21,588712758,White Chicks,chart_rank,38,,rank,topmovies:588712758,2026-08-21T08:00:43.129342+00:00
+apple_tv,US-CA,CA,2026-08-21,588712758,White Chicks,chart_type,,topmovies,,topmovies:588712758,2026-08-21T08:00:43.129348+00:00
+apple_tv,US-CA,CA,2026-08-21,588712758,White Chicks,category,,Comedy,,topmovies:588712758,2026-08-21T08:00:43.129354+00:00
+apple_tv,US-CA,CA,2026-08-21,588712758,White Chicks,release_date,,2006-06-20T00:00:00-07:00,,topmovies:588712758,2026-08-21T08:00:43.129359+00:00
+apple_tv,US-CA,CA,2026-08-21,588712758,White Chicks,price,4.99,,local_currency,topmovies:588712758,2026-08-21T08:00:43.129366+00:00
+apple_tv,US-CA,CA,2026-08-21,1896684453,Busboys,chart_rank,39,,rank,topmovies:1896684453,2026-08-21T08:00:43.129374+00:00
+apple_tv,US-CA,CA,2026-08-21,1896684453,Busboys,chart_type,,topmovies,,topmovies:1896684453,2026-08-21T08:00:43.129380+00:00
+apple_tv,US-CA,CA,2026-08-21,1896684453,Busboys,category,,Comedy,,topmovies:1896684453,2026-08-21T08:00:43.129385+00:00
+apple_tv,US-CA,CA,2026-08-21,1896684453,Busboys,release_date,,2026-04-17T00:00:00-07:00,,topmovies:1896684453,2026-08-21T08:00:43.129391+00:00
+apple_tv,US-CA,CA,2026-08-21,1896684453,Busboys,price,19.99,,local_currency,topmovies:1896684453,2026-08-21T08:00:43.129398+00:00
+apple_tv,US-CA,CA,2026-08-21,1896631017,The Breadwinner,chart_rank,40,,rank,topmovies:1896631017,2026-08-21T08:00:43.129405+00:00
+apple_tv,US-CA,CA,2026-08-21,1896631017,The Breadwinner,chart_type,,topmovies,,topmovies:1896631017,2026-08-21T08:00:43.129411+00:00
+apple_tv,US-CA,CA,2026-08-21,1896631017,The Breadwinner,category,,Comedy,,topmovies:1896631017,2026-08-21T08:00:43.129417+00:00
+apple_tv,US-CA,CA,2026-08-21,1896631017,The Breadwinner,release_date,,2026-05-29T00:00:00-07:00,,topmovies:1896631017,2026-08-21T08:00:43.129423+00:00
+apple_tv,US-CA,CA,2026-08-21,1896631017,The Breadwinner,price,14.99,,local_currency,topmovies:1896631017,2026-08-21T08:00:43.129429+00:00
+apple_tv,US-CA,CA,2026-08-21,1896874962,The Furious,chart_rank,41,,rank,topmovies:1896874962,2026-08-21T08:00:43.129437+00:00
+apple_tv,US-CA,CA,2026-08-21,1896874962,The Furious,chart_type,,topmovies,,topmovies:1896874962,2026-08-21T08:00:43.129447+00:00
+apple_tv,US-CA,CA,2026-08-21,1896874962,The Furious,category,,Action & Adventure,,topmovies:1896874962,2026-08-21T08:00:43.129453+00:00
+apple_tv,US-CA,CA,2026-08-21,1896874962,The Furious,release_date,,2026-06-12T00:00:00-07:00,,topmovies:1896874962,2026-08-21T08:00:43.129459+00:00
+apple_tv,US-CA,CA,2026-08-21,1896874962,The Furious,price,14.99,,local_currency,topmovies:1896874962,2026-08-21T08:00:43.129465+00:00
+apple_tv,US-CA,CA,2026-08-21,294011171,Network,chart_rank,42,,rank,topmovies:294011171,2026-08-21T08:00:43.129473+00:00
+apple_tv,US-CA,CA,2026-08-21,294011171,Network,chart_type,,topmovies,,topmovies:294011171,2026-08-21T08:00:43.129479+00:00
+apple_tv,US-CA,CA,2026-08-21,294011171,Network,category,,Drama,,topmovies:294011171,2026-08-21T08:00:43.129485+00:00
+apple_tv,US-CA,CA,2026-08-21,294011171,Network,release_date,,1976-11-27T00:00:00-07:00,,topmovies:294011171,2026-08-21T08:00:43.129491+00:00
+apple_tv,US-CA,CA,2026-08-21,294011171,Network,price,4.99,,local_currency,topmovies:294011171,2026-08-21T08:00:43.129497+00:00
+apple_tv,US-CA,CA,2026-08-21,954947435,Horrible Bosses 2 (Extended Cut),chart_rank,43,,rank,topmovies:954947435,2026-08-21T08:00:43.129505+00:00
+apple_tv,US-CA,CA,2026-08-21,954947435,Horrible Bosses 2 (Extended Cut),chart_type,,topmovies,,topmovies:954947435,2026-08-21T08:00:43.129511+00:00
+apple_tv,US-CA,CA,2026-08-21,954947435,Horrible Bosses 2 (Extended Cut),category,,Comedy,,topmovies:954947435,2026-08-21T08:00:43.129517+00:00
+apple_tv,US-CA,CA,2026-08-21,954947435,Horrible Bosses 2 (Extended Cut),release_date,,2014-11-26T00:00:00-07:00,,topmovies:954947435,2026-08-21T08:00:43.129523+00:00
+apple_tv,US-CA,CA,2026-08-21,954947435,Horrible Bosses 2 (Extended Cut),price,4.99,,local_currency,topmovies:954947435,2026-08-21T08:00:43.129530+00:00
+apple_tv,US-CA,CA,2026-08-21,293475016,The Replacements,chart_rank,44,,rank,topmovies:293475016,2026-08-21T08:00:43.129539+00:00
+apple_tv,US-CA,CA,2026-08-21,293475016,The Replacements,chart_type,,topmovies,,topmovies:293475016,2026-08-21T08:00:43.129986+00:00
+apple_tv,US-CA,CA,2026-08-21,293475016,The Replacements,category,,Comedy,,topmovies:293475016,2026-08-21T08:00:43.129993+00:00
+apple_tv,US-CA,CA,2026-08-21,293475016,The Replacements,release_date,,2000-08-11T00:00:00-07:00,,topmovies:293475016,2026-08-21T08:00:43.129999+00:00
+apple_tv,US-CA,CA,2026-08-21,293475016,The Replacements,price,4.99,,local_currency,topmovies:293475016,2026-08-21T08:00:43.130006+00:00
+apple_tv,US-CA,CA,2026-08-21,878366011,Blended (2014),chart_rank,45,,rank,topmovies:878366011,2026-08-21T08:00:43.130014+00:00
+apple_tv,US-CA,CA,2026-08-21,878366011,Blended (2014),chart_type,,topmovies,,topmovies:878366011,2026-08-21T08:00:43.130020+00:00
+apple_tv,US-CA,CA,2026-08-21,878366011,Blended (2014),category,,Comedy,,topmovies:878366011,2026-08-21T08:00:43.130026+00:00
+apple_tv,US-CA,CA,2026-08-21,878366011,Blended (2014),release_date,,2014-05-23T00:00:00-07:00,,topmovies:878366011,2026-08-21T08:00:43.130031+00:00
+apple_tv,US-CA,CA,2026-08-21,878366011,Blended (2014),price,4.99,,local_currency,topmovies:878366011,2026-08-21T08:00:43.130037+00:00
+apple_tv,US-CA,CA,2026-08-21,6781416586,Stop! That! Train!,chart_rank,46,,rank,topmovies:6781416586,2026-08-21T08:00:43.130045+00:00
+apple_tv,US-CA,CA,2026-08-21,6781416586,Stop! That! Train!,chart_type,,topmovies,,topmovies:6781416586,2026-08-21T08:00:43.130051+00:00
+apple_tv,US-CA,CA,2026-08-21,6781416586,Stop! That! Train!,category,,Comedy,,topmovies:6781416586,2026-08-21T08:00:43.130057+00:00
+apple_tv,US-CA,CA,2026-08-21,6781416586,Stop! That! Train!,release_date,,2026-06-12T00:00:00-07:00,,topmovies:6781416586,2026-08-21T08:00:43.130063+00:00
+apple_tv,US-CA,CA,2026-08-21,6781416586,Stop! That! Train!,price,14.99,,local_currency,topmovies:6781416586,2026-08-21T08:00:43.130069+00:00
+apple_tv,US-CA,CA,2026-08-21,1789604398,Red One,chart_rank,47,,rank,topmovies:1789604398,2026-08-21T08:00:43.130077+00:00
+apple_tv,US-CA,CA,2026-08-21,1789604398,Red One,chart_type,,topmovies,,topmovies:1789604398,2026-08-21T08:00:43.130083+00:00
+apple_tv,US-CA,CA,2026-08-21,1789604398,Red One,category,,Comedy,,topmovies:1789604398,2026-08-21T08:00:43.130088+00:00
+apple_tv,US-CA,CA,2026-08-21,1789604398,Red One,release_date,,2025-02-11T00:00:00-07:00,,topmovies:1789604398,2026-08-21T08:00:43.130096+00:00
+apple_tv,US-CA,CA,2026-08-21,1789604398,Red One,price,4.99,,local_currency,topmovies:1789604398,2026-08-21T08:00:43.130103+00:00
+apple_tv,US-CA,CA,2026-08-21,1028001760,Heat (1995),chart_rank,48,,rank,topmovies:1028001760,2026-08-21T08:00:43.130110+00:00
+apple_tv,US-CA,CA,2026-08-21,1028001760,Heat (1995),chart_type,,topmovies,,topmovies:1028001760,2026-08-21T08:00:43.130116+00:00
+apple_tv,US-CA,CA,2026-08-21,1028001760,Heat (1995),category,,Thriller,,topmovies:1028001760,2026-08-21T08:00:43.130122+00:00
+apple_tv,US-CA,CA,2026-08-21,1028001760,Heat (1995),release_date,,1995-12-15T00:00:00-07:00,,topmovies:1028001760,2026-08-21T08:00:43.130128+00:00
+apple_tv,US-CA,CA,2026-08-21,1028001760,Heat (1995),price,4.99,,local_currency,topmovies:1028001760,2026-08-21T08:00:43.130135+00:00
+apple_tv,US-CA,CA,2026-08-21,472616473,Margin Call,chart_rank,49,,rank,topmovies:472616473,2026-08-21T08:00:43.130143+00:00
+apple_tv,US-CA,CA,2026-08-21,472616473,Margin Call,chart_type,,topmovies,,topmovies:472616473,2026-08-21T08:00:43.130149+00:00
+apple_tv,US-CA,CA,2026-08-21,472616473,Margin Call,category,,Drama,,topmovies:472616473,2026-08-21T08:00:43.130155+00:00
+apple_tv,US-CA,CA,2026-08-21,472616473,Margin Call,release_date,,2011-12-20T00:00:00-07:00,,topmovies:472616473,2026-08-21T08:00:43.130161+00:00
+apple_tv,US-CA,CA,2026-08-21,472616473,Margin Call,price,9.99,,local_currency,topmovies:472616473,2026-08-21T08:00:43.130168+00:00
+apple_tv,US-CA,CA,2026-08-21,960891136,Interstellar,chart_rank,50,,rank,topmovies:960891136,2026-08-21T08:00:43.130176+00:00
+apple_tv,US-CA,CA,2026-08-21,960891136,Interstellar,chart_type,,topmovies,,topmovies:960891136,2026-08-21T08:00:43.130182+00:00
+apple_tv,US-CA,CA,2026-08-21,960891136,Interstellar,category,,Sci-Fi & Fantasy,,topmovies:960891136,2026-08-21T08:00:43.130188+00:00
+apple_tv,US-CA,CA,2026-08-21,960891136,Interstellar,release_date,,2014-11-07T00:00:00-07:00,,topmovies:960891136,2026-08-21T08:00:43.130194+00:00
+apple_tv,US-CA,CA,2026-08-21,960891136,Interstellar,price,6.99,,local_currency,topmovies:960891136,2026-08-21T08:00:43.130201+00:00

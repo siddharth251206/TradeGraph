@@ -443,7 +443,13 @@ class RecommendationPipeline:
         t0 = time.perf_counter()
 
         safe_territory = brief.territory or "UNKNOWN"
-        demand_map = load_demand_features(eligible_ids, safe_territory, self._db)
+        strict_terr = getattr(brief, "strict_territory_demand", False)
+        demand_map = load_demand_features(
+            eligible_ids,
+            safe_territory,
+            self._db,
+            strict_territory_demand=strict_terr,
+        )
 
         # Seller-controlled buyer history toggle (Iteration 1).
         # When include_buyer_history=False (default), pipeline runs cold-start
@@ -766,7 +772,13 @@ class RecommendationPipeline:
                     ]
 
         if slate.bundle:
-            total_price = sum(float(c.price) for c in slate.titles if c.price and c.currency == brief.budget_currency)
+            currencies = [c.currency for c in slate.titles if c.price and c.currency]
+            if currencies:
+                from collections import Counter
+                bundle_currency = Counter(currencies).most_common(1)[0][0]
+                total_price = sum(float(c.price) for c in slate.titles if c.price and c.currency == bundle_currency)
+            else:
+                total_price = 0.0
             slate.bundle_pitch = generate_bundle_pitch(brief, slate.titles, total_price)
 
         result.stage5_ms = int((time.perf_counter() - t0) * 1000)

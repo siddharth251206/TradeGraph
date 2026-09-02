@@ -1,0 +1,10 @@
+source,status,row_count,error
+google_trends,ok,18,
+youtube,ok,865,
+tvmaze,ok,180,
+apple_tv,ok,500,
+rotten_tomatoes,ok,88,
+justwatch,ok,586,
+reddit,skipped,0,
+letterboxd,empty,0,
+remittance,ok,11,
